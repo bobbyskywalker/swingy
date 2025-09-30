@@ -14,7 +14,7 @@ public class Player {
     private boolean helmEquipped = false;
     private String name;
     private String classType;
-    private Coordinates coordinates = new Coordinates(0, 0);
+    private Coordinates coordinates = new Coordinates(0, 0); // TODO: center of the map
 
 
     public Player(final int pLevel, final int pAttackPower,
@@ -26,6 +26,11 @@ public class Player {
         hitPoints = pHitPoints;
         name = pName;
         classType = pClassType;
+    }
+
+    public void move(final int valX, final int valY) {
+        coordinates.setX(coordinates.getX() + valX);
+        coordinates.setY(coordinates.getY() + valY);
     }
 
     public int getLevel() {
