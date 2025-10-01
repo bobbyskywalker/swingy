@@ -4,7 +4,7 @@ import com.warsaw42.swingy.map.Map;
 
 public interface View {
     Map map = null;
-    void showMenu();
+    void drawMenu();
     void updateMenu();
     void renderMap();
     void displayHUD();
