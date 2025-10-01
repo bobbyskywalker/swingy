@@ -23,6 +23,6 @@ public class Main {
                 break;
         }
         GamePanel.setCurrentView(currentView);
-        GamePanel.runMenu();
+        GamePanel.handleGameState();
     }
 }
