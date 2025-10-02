@@ -28,6 +28,11 @@ public class MenuController implements KeyListener {
                 break;
 
             case KeyEvent.VK_ENTER:
+                int selectedOption = menuRef.getSelectedOption();
+                if (selectedOption == 0)
+                    menuRef.updateGameState("HERO_CREATION");
+                else if (selectedOption == 1)
+                    menuRef.updateGameState("HERO_SELECTION");
                 break;
 
             case KeyEvent.VK_ESCAPE:

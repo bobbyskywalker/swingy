@@ -11,9 +11,7 @@ public class GamePanel {
     private static Player player;
 
     public static void runMenu() {
-        currentView.updateMenu();
         currentView.drawMenu();
-        currentView.getInput();
     }
 
     public static void handleGameState() {

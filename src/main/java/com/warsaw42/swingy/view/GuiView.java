@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.menu.MainMenu;
 
 import javax.swing.*;
@@ -33,50 +34,30 @@ public class GuiView implements View {
         menu.repaint();
     }
 
+    @Override
+    public void renderMap() { }
 
     @Override
-    public void updateMenu() {
-
-    }
+    public void displayHUD() { }
 
     @Override
-    public void renderMap() {
-
-    }
+    public void update() { }
 
     @Override
-    public void displayHUD() {
-
-    }
+    public void updateMap() { }
 
     @Override
-    public void update() {
-
-    }
+    public void updateHUD() { }
 
     @Override
-    public void updateMap() {
-
-    }
+    public void displayMessages() { }
 
     @Override
-    public void updateHUD() {
-
-    }
+    public void updateMessages() { }
 
     @Override
-    public void displayMessages() {
-
-    }
-
-    @Override
-    public void updateMessages() {
-
-    }
-
-    @Override
-    public void getInput() {
-
+    public void updateGameStateOffInput(String newState) {
+        GamePanel.setCurrentGameState(newState);
     }
 
     public int getScreenWidth() {

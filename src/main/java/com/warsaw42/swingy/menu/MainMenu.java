@@ -30,6 +30,12 @@ public class MainMenu extends JPanel {
         addKeyListener(new MenuController(this));
     }
 
+    void updateGameState(final String newState) {
+        viewRef.updateGameStateOffInput(newState);
+    }
+
+    /* SECTION: Drawing */
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -39,7 +45,6 @@ public class MainMenu extends JPanel {
                     RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             drawTitle(g2);
             drawMenu(g2);
-            // TODO : other paints :)
         } finally {
             g2.dispose();
         }
@@ -98,6 +103,8 @@ public class MainMenu extends JPanel {
             g2.drawString(option, textX, textY);
         }
     }
+
+    /* SECTION: Accessors */
 
     public void setSelectedOption(int newOption) {
         selectedOption = newOption;

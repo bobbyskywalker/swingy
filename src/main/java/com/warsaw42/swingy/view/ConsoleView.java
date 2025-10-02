@@ -42,10 +42,9 @@ public class ConsoleView implements View {
         System.out.println("Welcome to swingy!");
         System.out.println("Type commands to perform actions!");
         System.out.println(" N) New Hero\n L) Load Hero\n Q) Quit");
-    }
 
-    @Override
-    public void updateMenu() { /* console view does not utilise this mechanism */ }
+        getInput();
+    }
 
     @Override
     public void renderMap() {
@@ -82,6 +81,11 @@ public class ConsoleView implements View {
 
     }
 
+    @Override
+    public void updateGameStateOffInput(String newState) {
+        GamePanel.setCurrentGameState(newState);
+    }
+
     private void handleMenuInput(String normalized) {
         MenuInput req = new MenuInput(normalized);
 
@@ -94,11 +98,11 @@ public class ConsoleView implements View {
         switch (normalized) {
             case "N" -> {
                 System.out.println(AnsiCodes.GREEN + "Starting a new hero..." + AnsiCodes.RESET);
-                GamePanel.setCurrentGameState("HERO_CREATION");
+                updateGameStateOffInput("HERO_CREATION");
             }
             case "L" -> {
                 System.out.println(AnsiCodes.YELLOW + "Loading a hero..." + AnsiCodes.RESET);
-                GamePanel.setCurrentGameState("HERO_SELECTION");
+                updateGameStateOffInput("HERO_SELECTION");
             }
             case "Q" -> {
                 System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
@@ -110,8 +114,7 @@ public class ConsoleView implements View {
         }
     }
 
-    @Override
-    public void getInput() {
+    private void getInput() {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
