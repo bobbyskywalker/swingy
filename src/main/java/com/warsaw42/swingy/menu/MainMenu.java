@@ -27,7 +27,7 @@ public class MainMenu extends JPanel {
         setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
         setBackground(BACKGROUND_COLOR);
         setFocusable(true);
-//        addKeyListener(this);
+        addKeyListener(new MenuController(this));
     }
 
     @Override
@@ -99,5 +99,16 @@ public class MainMenu extends JPanel {
         }
     }
 
+    public void setSelectedOption(int newOption) {
+        selectedOption = newOption;
+    }
+
+    public int getSelectedOption() {
+        return (selectedOption);
+    }
+
+    public String[] getMenuOptions() {
+        return menuOptions;
+    }
 
 }
