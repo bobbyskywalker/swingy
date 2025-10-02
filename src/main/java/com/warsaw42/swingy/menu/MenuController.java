@@ -1,15 +1,9 @@
 package com.warsaw42.swingy.menu;
 
-import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-public class MenuController implements KeyListener {
-    private final MainMenu menuRef;
-
-    MenuController(MainMenu pMenuRef) {
-        menuRef = pMenuRef;
-    }
+public record MenuController(MainMenu menuRef) implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
