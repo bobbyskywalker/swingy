@@ -23,8 +23,7 @@ public class MainMenu extends JPanel {
     private int selectedOption = 0;
     private final transient GuiView viewRef;
 
-    public MainMenu(JFrame pParentFrame, GuiView pViewRef) {
-        parentFrame = pParentFrame;
+    public MainMenu(GuiView pViewRef) {
         viewRef = pViewRef;
         setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
         setBackground(BACKGROUND_COLOR);

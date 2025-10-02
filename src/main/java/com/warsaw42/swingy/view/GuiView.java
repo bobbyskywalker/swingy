@@ -11,7 +11,7 @@ public class GuiView implements View {
     private static final int SCREEN_HEIGHT = 600;
 
     JFrame window = new JFrame();
-    MainMenu menu = new MainMenu(window, this);
+    MainMenu menu = new MainMenu(this);
 
     public GuiView() {
         initUI();
