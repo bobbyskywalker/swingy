@@ -6,8 +6,9 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainMenu extends JPanel {
-    Font buttonFont = new Font("SansSerif", Font.ITALIC | Font.PLAIN, 20);
     Font titleFont = new Font("Serif", Font.BOLD | Font.ITALIC, 64);
+    Font signatureFont = new Font("Serif", Font.BOLD | Font.ITALIC, 10);
+    Font buttonFont = new Font("SansSerif", Font.ITALIC | Font.PLAIN, 20);
 
     private static final Color BACKGROUND_COLOR = new Color(29, 51, 79);
     private static final Color TITLE_COLOR = new Color(0, 0, 0, 100);
@@ -16,6 +17,8 @@ public class MainMenu extends JPanel {
     private static final int BUTTON_SPACING = 20;
 
     private final String[] menuOptions = {"New Hero", "Load Hero", "Quit"};
+    private static final String signatureOne = "Created by agarbacz";
+    private static final String signatureTwo = "42 Warsaw 2025";
     private int selectedOption = 0;
     private final JFrame parentFrame;
 
@@ -41,9 +44,15 @@ public class MainMenu extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         try {
-            g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
-                    RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            Paint oldPaint = g2.getPaint();
+            GradientPaint gradient = new GradientPaint(
+                    0, 0, new Color(20, 30, 60),               // top color (dark navy)
+                    0, getHeight(), BACKGROUND_COLOR); // bottom color (blueish)
+            g2.setPaint(gradient);
+            g2.fillRect(0, 0, getWidth(), getHeight());
+            g2.setPaint(oldPaint);
             drawTitle(g2);
+            drawSignature(g2);
             drawMenu(g2);
         } finally {
             g2.dispose();
@@ -66,11 +75,36 @@ public class MainMenu extends JPanel {
         g2.drawString(title, titleX, titleY);
     }
 
+    private void drawSignature(Graphics2D g2) {
+        g2.setFont(signatureFont);
+
+        FontMetrics fm = g2.getFontMetrics();
+        int signatureOneWidth = fm.stringWidth(signatureOne);
+        int signatureTwoWidth = fm.stringWidth(signatureTwo);
+
+        int signatureOneX = (getWidth() - signatureOneWidth) / 2;
+        int signatureTwoX = (getWidth() - signatureTwoWidth) / 2;
+
+        int signatureOneY = (getHeight() / 20) * 18;
+        int signatureTwoY = (getHeight() / 20) * 19;
+
+        // Draw shadows
+        g2.setColor(TITLE_COLOR);
+        g2.drawString(signatureOne, signatureOneX + 3, signatureOneY + 3);
+        g2.drawString(signatureTwo, signatureTwoX + 3, signatureTwoY + 3);
+
+        // Draw text
+        g2.setColor(Color.WHITE);
+        g2.drawString(signatureOne, signatureOneX, signatureOneY);
+        g2.drawString(signatureTwo, signatureTwoX, signatureTwoY);
+    }
+
+
     private void drawButtonBackgrounds(Graphics2D g2, int i, int buttonX, int buttonY) {
         if (i == selectedOption) {
-            g2.setColor(new Color(100, 150, 255, 150));
+            g2.setColor(new Color(16, 147, 87, 255));
             g2.fillRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
-            g2.setColor(new Color(100, 150, 255));
+            g2.setColor(new Color(100, 255, 185));
             g2.setStroke(new BasicStroke(3));
             g2.drawRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
 
