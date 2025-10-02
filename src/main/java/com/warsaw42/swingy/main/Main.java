@@ -2,6 +2,7 @@ package com.warsaw42.swingy.main;
 
 import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.view.ConsoleView;
+import com.warsaw42.swingy.view.GuiView;
 import com.warsaw42.swingy.view.View;
 
 public class Main {
@@ -13,7 +14,7 @@ public class Main {
         View currentView = null;
         switch (args[0]) {
             case "gui":
-//                View currentView = guiView;
+                currentView = new GuiView();
                 break;
             case "console":
                 currentView = new ConsoleView();

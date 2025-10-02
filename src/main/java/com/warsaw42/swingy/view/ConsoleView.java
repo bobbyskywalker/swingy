@@ -45,9 +45,7 @@ public class ConsoleView implements View {
     }
 
     @Override
-    public void updateMenu() {
-
-    }
+    public void updateMenu() { /* console view does not utilise this mechanism */ }
 
     @Override
     public void renderMap() {
@@ -100,7 +98,7 @@ public class ConsoleView implements View {
             }
             case "L" -> {
                 System.out.println(AnsiCodes.YELLOW + "Loading a hero..." + AnsiCodes.RESET);
-                GamePanel.setCurrentGameState("GAMEPLAY");
+                GamePanel.setCurrentGameState("HERO_SELECTION");
             }
             case "Q" -> {
                 System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
