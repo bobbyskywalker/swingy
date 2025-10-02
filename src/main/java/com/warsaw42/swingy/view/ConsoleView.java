@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.menu.HeroCreationInput;
 import com.warsaw42.swingy.menu.MenuInput;
 import com.warsaw42.swingy.util.AnsiCodes;
 import jakarta.validation.ConstraintViolation;
@@ -49,7 +50,25 @@ public class ConsoleView implements View {
     @Override
     public void runHeroCreation() {
         System.out.println(AnsiCodes.CYAN + "Select hero class by typing its name:" + AnsiCodes.RESET +
-                AnsiCodes.UNDERLINE + "\n* KNIGHT\n* ROGUE\n* NECROMANCER\n" + AnsiCodes.RESET);
+                AnsiCodes.UNDERLINE +
+                "\n* KNIGHT" + AnsiCodes.RESET + " → Balanced fighter, excels in defense." +
+                "\n    • Attack: 3*" +
+                "\n    • Defense: 5*" +
+                "\n    • Hit Points: 4*" +
+
+                AnsiCodes.UNDERLINE +
+                "\n* ROGUE" + AnsiCodes.RESET + " → Fast and cunning, high damage but fragile." +
+                "\n    • Attack: 5*" +
+                "\n    • Defense: 2*" +
+                "\n    • Hit Points: 3*" +
+
+                AnsiCodes.UNDERLINE +
+                "\n* NECROMANCER" + AnsiCodes.RESET + " → Master of dark arts, lower defense, high HP." +
+                "\n    • Attack: 4*" +
+                "\n    • Defense: 2*" +
+                "\n    • Hit Points: 5*" +
+
+                "\n\n" + AnsiCodes.RESET);
 
         getInput();
     }
@@ -122,6 +141,41 @@ public class ConsoleView implements View {
         }
     }
 
+    private void handleHeroCreationInput(String classInput) {
+        /* ARCHETYPE validation */
+        Set<ConstraintViolation<HeroCreationInput>> violations =
+                VALIDATOR.validateValue(HeroCreationInput.class, "heroClass", classInput);
+
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            return;
+        }
+
+        System.out.println(AnsiCodes.CYAN + "Class selected! Now enter your hero's name:" + AnsiCodes.RESET);
+        String raw = IN.nextLine();
+        String normalizedName = raw == null ? "" : raw.trim();
+
+        /* NAME validation */
+        violations = VALIDATOR.validateValue(HeroCreationInput.class, "heroName", normalizedName);
+
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            return;
+        }
+
+        HeroCreationInput fullInput = new HeroCreationInput(classInput, normalizedName);
+
+        System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
+                + fullInput.getHeroName() + " the "
+                + fullInput.getHeroClass() + AnsiCodes.RESET);
+
+        // TODO: actually instantiate Player, move to gameplay
+        updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
+    }
+
+
     private void getInput() {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
@@ -129,6 +183,9 @@ public class ConsoleView implements View {
         switch (GamePanel.getCurrentGameState()) {
             case MENU:
                 handleMenuInput(normalized);
+                break;
+            case HERO_CREATION:
+                handleHeroCreationInput(normalized);
                 break;
             default:
                 break;
