@@ -3,6 +3,12 @@ package com.warsaw42.swingy.player;
 import com.warsaw42.swingy.coordinates.Coordinates;
 
 public class Player {
+    public enum Archetype {
+        KNIGHT,
+        ROGUE,
+        NECROMANCER
+    }
+
     private int level;
     private int currentXP = 0;
     private int requiredXP = 1000;
@@ -13,13 +19,13 @@ public class Player {
     private boolean armorEquipped = false;
     private boolean helmEquipped = false;
     private String name;
-    private String classType;
+    private Archetype classType;
     private Coordinates coordinates = new Coordinates(0, 0); // TODO: center of the map
 
 
     public Player(final int pLevel, final int pAttackPower,
                   final int pDefensePoints, final int pHitPoints,
-                  final String pName, final String pClassType) {
+                  final String pName, final Archetype pClassType) {
         level = pLevel;
         attackPower = pAttackPower;
         defensePoints = pDefensePoints;
@@ -113,11 +119,11 @@ public class Player {
         this.name = name;
     }
 
-    public String getClassType() {
+    public Archetype getClassType() {
         return classType;
     }
 
-    public void setClassType(String classType) {
+    public void setClassType(Archetype classType) {
         this.classType = classType;
     }
 

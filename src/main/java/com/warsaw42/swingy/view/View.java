@@ -6,6 +6,7 @@ import com.warsaw42.swingy.map.Map;
 public interface View {
     Map map = null;
     void drawMenu();
+    void runHeroCreation();
     void renderMap();
     void displayHUD();
     void update();

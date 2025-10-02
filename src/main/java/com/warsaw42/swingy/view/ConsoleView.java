@@ -47,6 +47,14 @@ public class ConsoleView implements View {
     }
 
     @Override
+    public void runHeroCreation() {
+        System.out.println(AnsiCodes.CYAN + "Select hero class by typing its name:" + AnsiCodes.RESET +
+                AnsiCodes.UNDERLINE + "\n* KNIGHT\n* ROGUE\n* NECROMANCER\n" + AnsiCodes.RESET);
+
+        getInput();
+    }
+
+    @Override
     public void renderMap() {
 
     }
@@ -97,7 +105,7 @@ public class ConsoleView implements View {
 
         switch (normalized) {
             case "N" -> {
-                System.out.println(AnsiCodes.GREEN + "Starting a new hero..." + AnsiCodes.RESET);
+                System.out.println(AnsiCodes.GREEN + "Starting a new hero...\n" + AnsiCodes.RESET);
                 updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
             }
             case "L" -> {

@@ -16,8 +16,12 @@ public class GamePanel {
     private static View currentView;
     private static Player player;
 
-    public static void runMenu() {
+    private static void runMenu() {
         currentView.drawMenu();
+    }
+
+    private static void runHeroCreation() {
+        currentView.runHeroCreation();
     }
 
     public static void handleGameState() {
@@ -27,6 +31,7 @@ public class GamePanel {
                     runMenu();
                     break;
                 case HERO_CREATION:
+                    runHeroCreation();
                     break;
                 default:
                     break;

@@ -35,6 +35,11 @@ public class GuiView implements View {
     }
 
     @Override
+    public void runHeroCreation() {
+
+    }
+
+    @Override
     public void renderMap() { }
 
     @Override
