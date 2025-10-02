@@ -18,11 +18,9 @@ public class MainMenu extends JPanel {
     private static final int BUTTON_SPACING = 20;
 
     private final String[] menuOptions = {"New Hero", "Load Hero", "Quit"};
-    private static final String signatureOne = "Created by agarbacz";
-    private static final String signatureTwo = "42 Warsaw 2025";
+    private static final String SIGNATURE_ONE = "Created by agarbacz";
+    private static final String SIGNATURE_TWO = "42 Warsaw 2025";
     private int selectedOption = 0;
-    private final JFrame parentFrame;
-
     private final transient GuiView viewRef;
 
     public MainMenu(JFrame pParentFrame, GuiView pViewRef) {
@@ -80,8 +78,8 @@ public class MainMenu extends JPanel {
         g2.setFont(signatureFont);
 
         FontMetrics fm = g2.getFontMetrics();
-        int signatureOneWidth = fm.stringWidth(signatureOne);
-        int signatureTwoWidth = fm.stringWidth(signatureTwo);
+        int signatureOneWidth = fm.stringWidth(SIGNATURE_ONE);
+        int signatureTwoWidth = fm.stringWidth(SIGNATURE_TWO);
 
         int signatureOneX = (getWidth() - signatureOneWidth) / 2;
         int signatureTwoX = (getWidth() - signatureTwoWidth) / 2;
@@ -91,13 +89,13 @@ public class MainMenu extends JPanel {
 
         // Draw shadows
         g2.setColor(TITLE_COLOR);
-        g2.drawString(signatureOne, signatureOneX + 3, signatureOneY + 3);
-        g2.drawString(signatureTwo, signatureTwoX + 3, signatureTwoY + 3);
+        g2.drawString(SIGNATURE_ONE, signatureOneX + 3, signatureOneY + 3);
+        g2.drawString(SIGNATURE_TWO, signatureTwoX + 3, signatureTwoY + 3);
 
         // Draw text
         g2.setColor(Color.WHITE);
-        g2.drawString(signatureOne, signatureOneX, signatureOneY);
-        g2.drawString(signatureTwo, signatureTwoX, signatureTwoY);
+        g2.drawString(SIGNATURE_ONE, signatureOneX, signatureOneY);
+        g2.drawString(SIGNATURE_TWO, signatureTwoX, signatureTwoY);
     }
 
 

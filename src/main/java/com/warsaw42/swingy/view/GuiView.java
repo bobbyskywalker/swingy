@@ -4,7 +4,6 @@ import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.menu.MainMenu;
 
 import javax.swing.*;
-import java.awt.*;
 
 public class GuiView implements View {
 
