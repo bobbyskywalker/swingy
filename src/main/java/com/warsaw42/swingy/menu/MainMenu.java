@@ -6,21 +6,26 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainMenu extends JPanel {
-    Font f = new Font("sans-serif", Font.PLAIN, 10);
-    private static final int BUTTON_WIDTH = 200;
-    private static final int BUTTON_HEIGHT = 200;
-    private static final int BUTTON_SPACING = 200;
+    Font buttonFont = new Font("SansSerif", Font.ITALIC | Font.PLAIN, 20);
+    Font titleFont = new Font("Serif", Font.BOLD | Font.ITALIC, 64);
+
+    private static final Color BACKGROUND_COLOR = new Color(29, 51, 79);
+    private static final Color TITLE_COLOR = new Color(0, 0, 0, 100);
+    private static final int BUTTON_WIDTH = 250;
+    private static final int BUTTON_HEIGHT = 50;
+    private static final int BUTTON_SPACING = 20;
+
     private final String[] menuOptions = {"New Hero", "Load Hero", "Quit"};
     private int selectedOption = 0;
     private final JFrame parentFrame;
 
-    private GuiView viewRef;
+    private final transient GuiView viewRef;
 
     public MainMenu(JFrame pParentFrame, GuiView pViewRef) {
         parentFrame = pParentFrame;
         viewRef = pViewRef;
         setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
-        setBackground(new Color(20, 20, 40));
+        setBackground(BACKGROUND_COLOR);
         setFocusable(true);
 //        addKeyListener(this);
     }
@@ -33,28 +38,66 @@ public class MainMenu extends JPanel {
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                     RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             drawTitle(g2);
+            drawMenu(g2);
             // TODO : other paints :)
         } finally {
             g2.dispose();
         }
     }
 
-
     private void drawTitle(Graphics2D g2) {
-        g2.setFont(f);
-        g2.setColor(Color.WHITE);
+        g2.setFont(titleFont);
 
         String title = "Swingy";
         FontMetrics fm = g2.getFontMetrics();
         int titleWidth = fm.stringWidth(title);
         int titleX = (getWidth() - titleWidth) / 2;
-        int titleY = 150;
+        int titleY = (getHeight() / 4);
 
-        g2.setColor(new Color(0, 0, 0, 100));
+        g2.setColor(TITLE_COLOR);
         g2.drawString(title, titleX + 3, titleY + 3);
 
         g2.setColor(Color.WHITE);
         g2.drawString(title, titleX, titleY);
     }
+
+    private void drawButtonBackgrounds(Graphics2D g2, int i, int buttonX, int buttonY) {
+        if (i == selectedOption) {
+            g2.setColor(new Color(100, 150, 255, 150));
+            g2.fillRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+            g2.setColor(new Color(100, 150, 255));
+            g2.setStroke(new BasicStroke(3));
+            g2.drawRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+
+        } else {
+            g2.setColor(new Color(70, 70, 100, 100));
+            g2.fillRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+            g2.setColor(new Color(150, 150, 150));
+            g2.setStroke(new BasicStroke(2));
+            g2.drawRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+        }
+    }
+
+    private void drawMenu(Graphics2D g2) {
+        g2.setFont(buttonFont);
+        FontMetrics fm = g2.getFontMetrics();
+
+        int startY = getHeight() / 2;
+
+        for (int i = 0; i < menuOptions.length; i++) {
+            String option = menuOptions[i];
+            int buttonX = (getWidth() - BUTTON_WIDTH) / 2;
+            int buttonY = startY + i * (BUTTON_HEIGHT + BUTTON_SPACING);
+
+            drawButtonBackgrounds(g2, i, buttonX, buttonY);
+
+            g2.setColor(i == selectedOption ? Color.WHITE : new Color(200, 200, 200));
+
+            int textX = buttonX + (BUTTON_WIDTH - fm.stringWidth(option)) / 2;
+            int textY = buttonY + ((BUTTON_HEIGHT - fm.getHeight()) / 2) + fm.getAscent();
+            g2.drawString(option, textX, textY);
+        }
+    }
+
 
 }
