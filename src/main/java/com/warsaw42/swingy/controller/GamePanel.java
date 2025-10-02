@@ -4,9 +4,15 @@ import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
 
 public class GamePanel {
-    private static final String[] gameStates = {"MENU", "HERO_CREATION", "HERO_SELECTION", "GAMEPLAY", "GAME_OVER"};
+    public enum GameState {
+        MENU,
+        HERO_CREATION,
+        HERO_SELECTION,
+        GAMEPLAY,
+        GAME_OVER
+    }
     private static boolean running = true;
-    private static String currentGameState = gameStates[0];
+    private static GameState currentGameState = GameState.MENU;
     private static View currentView;
     private static Player player;
 
@@ -17,8 +23,10 @@ public class GamePanel {
     public static void handleGameState() {
         while (running) {
             switch (currentGameState) {
-                case "MENU":
+                case MENU:
                     runMenu();
+                    break;
+                case HERO_CREATION:
                     break;
                 default:
                     break;
@@ -30,11 +38,11 @@ public class GamePanel {
         GamePanel.currentView = currentView;
     }
 
-    public static String getCurrentGameState() {
+    public static GameState getCurrentGameState() {
         return currentGameState;
     }
 
-    public static void setCurrentGameState(String newGameState) {
+    public static void setCurrentGameState(GameState newGameState) {
         currentGameState = newGameState;
     }
 }

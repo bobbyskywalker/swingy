@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.menu;
 
+import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
 import javax.swing.*;
@@ -33,7 +34,7 @@ public class MainMenu extends JPanel {
         addKeyListener(new MenuController(this));
     }
 
-    void updateGameState(final String newState) {
+    void updateGameState(final GamePanel.GameState newState) {
         viewRef.updateGameStateOffInput(newState);
     }
 

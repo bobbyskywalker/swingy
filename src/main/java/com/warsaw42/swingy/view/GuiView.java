@@ -56,7 +56,7 @@ public class GuiView implements View {
     public void updateMessages() { }
 
     @Override
-    public void updateGameStateOffInput(String newState) {
+    public void updateGameStateOffInput(GamePanel.GameState newState) {
         GamePanel.setCurrentGameState(newState);
     }
 

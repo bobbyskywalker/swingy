@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.map.Map;
 
 public interface View {
@@ -12,5 +13,5 @@ public interface View {
     void updateHUD();
     void displayMessages();
     void updateMessages();
-    void updateGameStateOffInput(String newState); // Note: to be called by the controller
+    void updateGameStateOffInput(GamePanel.GameState newState); // Note: to be called by the controller
 }

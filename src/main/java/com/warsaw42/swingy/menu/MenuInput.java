@@ -1,7 +1,9 @@
-package com.warsaw42.swingy.input;
+package com.warsaw42.swingy.menu;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+
+/* DESIGNED FOR CONSOLE VIEW */
 
 public final class MenuInput {
         @NotBlank(message = "Please type something.")

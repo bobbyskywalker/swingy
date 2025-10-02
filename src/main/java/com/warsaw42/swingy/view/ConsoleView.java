@@ -1,7 +1,7 @@
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.GamePanel;
-import com.warsaw42.swingy.input.MenuInput;
+import com.warsaw42.swingy.menu.MenuInput;
 import com.warsaw42.swingy.util.AnsiCodes;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -82,7 +82,7 @@ public class ConsoleView implements View {
     }
 
     @Override
-    public void updateGameStateOffInput(String newState) {
+    public void updateGameStateOffInput(GamePanel.GameState newState) {
         GamePanel.setCurrentGameState(newState);
     }
 
@@ -98,11 +98,11 @@ public class ConsoleView implements View {
         switch (normalized) {
             case "N" -> {
                 System.out.println(AnsiCodes.GREEN + "Starting a new hero..." + AnsiCodes.RESET);
-                updateGameStateOffInput("HERO_CREATION");
+                updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
             }
             case "L" -> {
                 System.out.println(AnsiCodes.YELLOW + "Loading a hero..." + AnsiCodes.RESET);
-                updateGameStateOffInput("HERO_SELECTION");
+                updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
             }
             case "Q" -> {
                 System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
@@ -119,7 +119,7 @@ public class ConsoleView implements View {
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
         switch (GamePanel.getCurrentGameState()) {
-            case "MENU":
+            case MENU:
                 handleMenuInput(normalized);
                 break;
             default:
