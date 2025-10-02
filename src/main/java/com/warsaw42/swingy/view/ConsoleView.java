@@ -3,6 +3,7 @@ package com.warsaw42.swingy.view;
 import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.menu.HeroCreationInput;
 import com.warsaw42.swingy.menu.MenuInput;
+import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -167,11 +168,14 @@ public class ConsoleView implements View {
 
         HeroCreationInput fullInput = new HeroCreationInput(classInput, normalizedName);
 
-        System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
-                + fullInput.getHeroName() + " the "
-                + fullInput.getHeroClass() + AnsiCodes.RESET);
+        String heroName = fullInput.getHeroName();
+        String heroClass = fullInput.getHeroClass();
 
-        // TODO: actually instantiate Player, move to gameplay
+        System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
+                + heroName + " the "
+                + heroClass + AnsiCodes.RESET);
+
+        GamePanel.setPlayer(new Player(heroName, heroClass));
         updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
     }
 

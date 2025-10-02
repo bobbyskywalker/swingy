@@ -10,28 +10,65 @@ public class Player {
     }
 
     private int level;
-    private int currentXP = 0;
-    private int requiredXP = 1000;
+    private int currentXP;
+    private int requiredXP;
     private int attackPower;
     private int defensePoints;
     private int hitPoints;
-    private boolean weaponEquipped = false;
-    private boolean armorEquipped = false;
-    private boolean helmEquipped = false;
+    private boolean weaponEquipped;
+    private boolean armorEquipped;
+    private boolean helmEquipped;
     private String name;
     private Archetype classType;
-    private Coordinates coordinates = new Coordinates(0, 0); // TODO: center of the map
+    private Coordinates coordinates;
 
+    private void buildStats() {
+        switch (classType) {
+            case KNIGHT:
+                attackPower = 3;
+                defensePoints = 5;
+                hitPoints = 4;
+                break;
+            case ROGUE:
+                attackPower = 5;
+                defensePoints = 2;
+                hitPoints = 3;
+                break;
+            case NECROMANCER:
+                attackPower = 4;
+                defensePoints = 2;
+                hitPoints = 5;
+                break;
+        }
+    }
 
-    public Player(final int pLevel, final int pAttackPower,
-                  final int pDefensePoints, final int pHitPoints,
-                  final String pName, final Archetype pClassType) {
-        level = pLevel;
-        attackPower = pAttackPower;
-        defensePoints = pDefensePoints;
-        hitPoints = pHitPoints;
+    private void identifyClassType(String pClassType) {
+        switch (pClassType) {
+            case "KNIGHT":
+                classType = Archetype.KNIGHT;
+                break;
+            case "ROGUE":
+                classType = Archetype.ROGUE;
+                break;
+            case "NECROMANCER":
+                classType = Archetype.NECROMANCER;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public Player(final String pName, final String pClassType) {
+        level = 0;
+        currentXP = 0;
+        requiredXP = 1000;
+        armorEquipped = false;
+        helmEquipped = false;
+        weaponEquipped = false;
         name = pName;
-        classType = pClassType;
+        coordinates = new Coordinates(19, 19);
+        identifyClassType(pClassType);
+        buildStats();
     }
 
     public void move(final int valX, final int valY) {

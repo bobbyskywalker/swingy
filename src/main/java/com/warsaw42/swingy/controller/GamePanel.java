@@ -50,4 +50,8 @@ public class GamePanel {
     public static void setCurrentGameState(GameState newGameState) {
         currentGameState = newGameState;
     }
+
+    public static void setPlayer(Player newPlayer) {
+        player = newPlayer;
+    }
 }
