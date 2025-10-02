@@ -33,6 +33,8 @@ public class MenuController implements KeyListener {
                     menuRef.updateGameState("HERO_CREATION");
                 else if (selectedOption == 1)
                     menuRef.updateGameState("HERO_SELECTION");
+                else if (selectedOption == 2)
+                    System.exit(1);
                 break;
 
             case KeyEvent.VK_ESCAPE:
