@@ -1,10 +1,17 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.menu.MainMenu;
+
 import javax.swing.*;
+import java.awt.*;
 
 public class GuiView implements View {
 
+    private static final int SCREEN_WIDTH = 800;
+    private static final int SCREEN_HEIGHT = 600;
+
     JFrame window = new JFrame();
+    MainMenu menu = new MainMenu(window, this);
 
     public GuiView() {
         initUI();
@@ -14,15 +21,18 @@ public class GuiView implements View {
         window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setTitle("swingy");
-        window.setSize(800, 600);
+
+        window.setContentPane(menu);
+        window.pack();
         window.setLocationRelativeTo(null);
         window.setVisible(true);
     }
 
     @Override
     public void drawMenu() {
-
+        menu.repaint();
     }
+
 
     @Override
     public void updateMenu() {
@@ -67,5 +77,13 @@ public class GuiView implements View {
     @Override
     public void getInput() {
 
+    }
+
+    public int getScreenWidth() {
+        return SCREEN_WIDTH;
+    }
+
+    public int getScreenHeight() {
+        return SCREEN_HEIGHT;
     }
 }
