@@ -61,7 +61,7 @@ public class HeroCreationMenu extends JPanel {
         setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
         setBackground(BACKGROUND_COLOR);
         setFocusable(true);
-//        addKeyListener(new MenuController(this));
+        addKeyListener(new HeroCreationController(this));
     }
 
     void updateGameState(final GamePanel.GameState newState) {
