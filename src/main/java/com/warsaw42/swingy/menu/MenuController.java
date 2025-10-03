@@ -42,6 +42,7 @@ public record MenuController(MainMenu menuRef) implements KeyListener {
             default:
                 break;
         }
+        menuRef.repaint();
     }
 
     @Override

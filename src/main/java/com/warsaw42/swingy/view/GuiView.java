@@ -1,9 +1,11 @@
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.menu.HeroCreationMenu;
 import com.warsaw42.swingy.menu.MainMenu;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class GuiView implements View {
 
@@ -11,7 +13,10 @@ public class GuiView implements View {
     private static final int SCREEN_HEIGHT = 600;
 
     JFrame window = new JFrame();
+    JPanel cards = new JPanel(new CardLayout());
     MainMenu menu = new MainMenu(this);
+
+    HeroCreationMenu heroCreationMenu = new HeroCreationMenu(this);
 
     public GuiView() {
         initUI();
@@ -22,7 +27,10 @@ public class GuiView implements View {
         window.setResizable(false);
         window.setTitle("swingy");
 
-        window.setContentPane(menu);
+        cards.add(menu, "MENU");
+        cards.add(heroCreationMenu, "HERO_CREATION");
+
+        window.setContentPane(cards);
         window.pack();
         window.setLocationRelativeTo(null);
         window.setVisible(true);
@@ -30,12 +38,15 @@ public class GuiView implements View {
 
     @Override
     public void drawMenu() {
-        menu.repaint();
+        ((CardLayout) cards.getLayout()).show(cards, "MENU");
+        menu.requestFocusInWindow();
     }
 
     @Override
     public void runHeroCreation() {
-
+        ((CardLayout) cards.getLayout()).show(cards, "HERO_CREATION");
+        heroCreationMenu.requestFocusInWindow();
+        heroCreationMenu.repaint();
     }
 
     @Override

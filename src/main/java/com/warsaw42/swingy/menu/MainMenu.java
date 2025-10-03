@@ -44,8 +44,8 @@ public class MainMenu extends JPanel {
         try {
             Paint oldPaint = g2.getPaint();
             GradientPaint gradient = new GradientPaint(
-                    0, 0, new Color(20, 30, 60),               // top color (dark navy)
-                    0, getHeight(), BACKGROUND_COLOR); // bottom color (blueish)
+                    0, 0, new Color(20, 30, 60),
+                    0, getHeight(), BACKGROUND_COLOR);
             g2.setPaint(gradient);
             g2.fillRect(0, 0, getWidth(), getHeight());
             g2.setPaint(oldPaint);
