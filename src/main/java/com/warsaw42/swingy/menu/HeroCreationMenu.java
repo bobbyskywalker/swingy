@@ -18,17 +18,16 @@ public class HeroCreationMenu extends JPanel {
     private static final Color TITLE_COLOR = new Color(0, 0, 0, 100);
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 50;
-    private static final int BUTTON_SPACING = 20;
+    private static final int SPRITE_SPACING = 40;
     private final String[] menuOptions = {"Rogue", "Knight", "Necromancer"};
     private int selectedOption = 0;
+    private static final int SCALED_WIDTH = 128;
+    private static final int SCALED_HEIGHT = 128;
     private final transient GuiView viewRef;
 
     private BufferedImage necromancerSprite;
     private BufferedImage rogueSprite;
     private BufferedImage knightSprite;
-
-    int scaledWidth = 128;
-    int scaledHeight = 128;
 
     private void loadArchetypeImages() throws IOException {
         necromancerSprite = ImageIO.read(
@@ -81,13 +80,24 @@ public class HeroCreationMenu extends JPanel {
     private void drawNameInputBox() {}
 
     private void drawClassImages(Graphics2D g2) {
-        g2.drawImage(knightSprite, viewRef.getScreenWidth()/2, viewRef.getScreenHeight()/2, scaledWidth, scaledHeight, this);
-//        g2.drawImage(rogueSprite, 60, 30, null);
-//        g2.drawImage(necromancerSprite, 90, 30, null);
+        int panelWidth = viewRef.getScreenWidth();
+        int panelHeight = viewRef.getScreenHeight();
+
+        int numSprites = 3;
+        int totalRowWidth = (numSprites * SCALED_WIDTH) + ((numSprites - 1) * SPRITE_SPACING);
+
+        int startX = (panelWidth - totalRowWidth) / 2;
+        int y = panelHeight / 6;
+
+        g2.drawImage(knightSprite, startX, y, SCALED_WIDTH, SCALED_HEIGHT, this);
+        g2.drawImage(rogueSprite, startX + (SCALED_WIDTH + SPRITE_SPACING), y, SCALED_WIDTH, SCALED_HEIGHT, this);
+        g2.drawImage(necromancerSprite, startX + 2 * (SCALED_WIDTH + SPRITE_SPACING), y, SCALED_WIDTH, SCALED_HEIGHT, this);
     }
+
 
     private void drawClassSelect(Graphics2D g2) {
         drawClassImages(g2);
+        drawClassStrings(g2);
     }
 
     /* SECTION: Accessors */
