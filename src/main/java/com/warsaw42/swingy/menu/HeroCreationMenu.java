@@ -11,23 +11,31 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class HeroCreationMenu extends JPanel {
+    private final transient GuiView viewRef;
+
+    /* SECTION: fonts */
     Font titleFont = new Font("Serif", Font.BOLD | Font.ITALIC, 64);
     Font buttonFont = new Font("SansSerif", Font.ITALIC | Font.PLAIN, 20);
 
+    /* SECTION: Constants */
     private static final Color BACKGROUND_COLOR = new Color(29, 51, 79);
-    private static final Color TITLE_COLOR = new Color(0, 0, 0, 100);
-    private static final int BUTTON_WIDTH = 250;
-    private static final int BUTTON_HEIGHT = 50;
-    private static final int SPRITE_SPACING = 40;
-    private final String[] menuOptions = {"Rogue", "Knight", "Necromancer"};
-    private int selectedOption = 0;
+    private final int panelWidth;
+    private final int panelHeight;
     private static final int SCALED_WIDTH = 128;
     private static final int SCALED_HEIGHT = 128;
-    private final transient GuiView viewRef;
+    private static final int BUTTON_HEIGHT = 50;
+    private static final int BUTTON_WIDTH = 122;
+    private static final int BUTTON_SPACING = 50;
+    private static final int SPRITE_SPACING = 40;
+    private static final String[] menuOptions = {"Knight", "Rogue", "Necromancer"};
+    private static final int NUM_SPRITES = menuOptions.length;
+    private static final int TOTAL_ROW_WIDTH = (NUM_SPRITES * SCALED_WIDTH) + ((NUM_SPRITES - 1) * SPRITE_SPACING);
+    private transient BufferedImage necromancerSprite;
+    private transient BufferedImage rogueSprite;
+    private transient BufferedImage knightSprite;
 
-    private BufferedImage necromancerSprite;
-    private BufferedImage rogueSprite;
-    private BufferedImage knightSprite;
+    /* SECTION: dynamic elements */
+    private int selectedOption = 0;
 
     private void loadArchetypeImages() throws IOException {
         necromancerSprite = ImageIO.read(
@@ -43,6 +51,8 @@ public class HeroCreationMenu extends JPanel {
 
     public HeroCreationMenu(GuiView pViewRef) {
         viewRef = pViewRef;
+        panelWidth = viewRef.getScreenWidth();
+        panelHeight = viewRef.getScreenHeight();
         try {
             loadArchetypeImages();
         } catch (IOException e) {
@@ -77,16 +87,8 @@ public class HeroCreationMenu extends JPanel {
         }
     }
 
-    private void drawNameInputBox() {}
-
     private void drawClassImages(Graphics2D g2) {
-        int panelWidth = viewRef.getScreenWidth();
-        int panelHeight = viewRef.getScreenHeight();
-
-        int numSprites = 3;
-        int totalRowWidth = (numSprites * SCALED_WIDTH) + ((numSprites - 1) * SPRITE_SPACING);
-
-        int startX = (panelWidth - totalRowWidth) / 2;
+        int startX = (panelWidth - TOTAL_ROW_WIDTH) / 2;
         int y = panelHeight / 6;
 
         g2.drawImage(knightSprite, startX, y, SCALED_WIDTH, SCALED_HEIGHT, this);
@@ -94,11 +96,50 @@ public class HeroCreationMenu extends JPanel {
         g2.drawImage(necromancerSprite, startX + 2 * (SCALED_WIDTH + SPRITE_SPACING), y, SCALED_WIDTH, SCALED_HEIGHT, this);
     }
 
+    private void drawButtonBackgrounds(Graphics2D g2, int i, int buttonX, int buttonY) {
+        if (i == selectedOption) {
+            g2.setColor(new Color(16, 147, 87, 255));
+            g2.fillRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+            g2.setColor(new Color(100, 255, 185));
+            g2.setStroke(new BasicStroke(3));
+            g2.drawRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+
+        } else {
+            g2.setColor(new Color(70, 70, 100, 100));
+            g2.fillRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+            g2.setColor(new Color(150, 150, 150));
+            g2.setStroke(new BasicStroke(2));
+            g2.drawRoundRect(buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT, 15, 15);
+        }
+    }
+
+    private void drawClassButtons(Graphics2D g2) {
+        g2.setFont(buttonFont);
+        FontMetrics fm = g2.getFontMetrics();
+
+        int startX = (panelWidth - TOTAL_ROW_WIDTH) / 2;
+
+        for (int i = 0; i < menuOptions.length; i++) {
+            String option = menuOptions[i];
+            int buttonX = startX + i * (BUTTON_WIDTH + BUTTON_SPACING);
+            int buttonY = (getHeight() - BUTTON_HEIGHT) / 2;
+
+            drawButtonBackgrounds(g2, i, buttonX, buttonY);
+
+            g2.setColor(i == selectedOption ? Color.WHITE : new Color(200, 200, 200));
+
+            int textX = buttonX + (BUTTON_WIDTH - fm.stringWidth(option)) / 2;
+            int textY = buttonY + ((BUTTON_HEIGHT - fm.getHeight()) / 2) + fm.getAscent();
+            g2.drawString(option, textX, textY);
+        }
+    }
 
     private void drawClassSelect(Graphics2D g2) {
         drawClassImages(g2);
-        drawClassStrings(g2);
+        drawClassButtons(g2);
     }
+
+    private void drawNameInputBox() {}
 
     /* SECTION: Accessors */
     public void setSelectedOption(int newOption) {
