@@ -8,8 +8,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
 
-public class HeroCreationMenu extends Menu {
-    /* SECTION: Constants */
+public class HeroCreationMenu extends AbstractMenu {
     private final int panelWidth;
     private final int panelHeight;
     private static final int SCALED_WIDTH = 128;
@@ -73,7 +72,7 @@ public class HeroCreationMenu extends Menu {
             int buttonX = startX + i * (BUTTON_WIDTH + BUTTON_SPACING);
             int buttonY = (getHeight() - BUTTON_HEIGHT) / 2;
 
-            drawMenuButton(g2, fm, option, i, buttonX, buttonY);
+            drawMenuButton(g2, fm, option, i, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         }
     }
 

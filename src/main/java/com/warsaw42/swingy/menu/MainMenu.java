@@ -4,7 +4,7 @@ import com.warsaw42.swingy.view.GuiView;
 
 import java.awt.*;
 
-public class MainMenu extends Menu {
+public class MainMenu extends AbstractMenu {
     private static final int BUTTON_WIDTH = 250;
     private static final int BUTTON_HEIGHT = 50;
     private static final int BUTTON_SPACING = 20;
@@ -74,7 +74,7 @@ public class MainMenu extends Menu {
             int buttonX = (getWidth() - BUTTON_WIDTH) / 2;
             int buttonY = startY + i * (BUTTON_HEIGHT + BUTTON_SPACING);
 
-            drawMenuButton(g2, fm, option, i, buttonX, buttonY);
+            drawMenuButton(g2, fm, option, i, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
         }
     }
 

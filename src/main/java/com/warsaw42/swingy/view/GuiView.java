@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.menu.AbstractMenu;
 import com.warsaw42.swingy.menu.HeroCreationMenu;
 import com.warsaw42.swingy.menu.MainMenu;
 
@@ -18,9 +19,8 @@ public class GuiView implements View {
 
     JFrame window = new JFrame();
     JPanel cards = new JPanel(new CardLayout());
-    MainMenu menu = new MainMenu(this);
-
-    HeroCreationMenu heroCreationMenu = new HeroCreationMenu(this);
+    AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
+    AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
 
     public GuiView() {
         initUI();
@@ -31,8 +31,8 @@ public class GuiView implements View {
         window.setResizable(false);
         window.setTitle("swingy");
 
-        cards.add(menu, "MENU");
-        cards.add(heroCreationMenu, "HERO_CREATION");
+        cards.add(mainMenu, "MAIN_MENU");
+        cards.add(heroCreationMenu, "HERO_CREATION_MENU");
 
         window.setContentPane(cards);
         window.pack();
@@ -43,12 +43,12 @@ public class GuiView implements View {
     @Override
     public void drawMenu() {
         ((CardLayout) cards.getLayout()).show(cards, "MENU");
-        menu.requestFocusInWindow();
+        mainMenu.requestFocusInWindow();
     }
 
     @Override
     public void runHeroCreation() {
-        ((CardLayout) cards.getLayout()).show(cards, "HERO_CREATION");
+        ((CardLayout) cards.getLayout()).show(cards, "HERO_CREATION_MENU");
         heroCreationMenu.requestFocusInWindow();
         heroCreationMenu.repaint();
     }
