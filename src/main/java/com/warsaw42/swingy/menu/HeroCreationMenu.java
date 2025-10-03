@@ -1,10 +1,8 @@
 package com.warsaw42.swingy.menu;
 
-import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
 import javax.imageio.ImageIO;
-import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -39,8 +37,8 @@ public class HeroCreationMenu extends Menu {
                         "/archetypes/knight.png")));
     }
 
-    public HeroCreationMenu(GuiView pViewRef) {
-        viewRef = pViewRef;
+    public HeroCreationMenu(GuiView pViewRef, GuiView.menuID pMenuID) {
+        super(pViewRef, pMenuID);
         panelWidth = viewRef.getScreenWidth();
         panelHeight = viewRef.getScreenHeight();
         try {
@@ -48,10 +46,6 @@ public class HeroCreationMenu extends Menu {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
-        setBackground(BACKGROUND_COLOR);
-        setFocusable(true);
-        addKeyListener(new HeroCreationController(this));
     }
 
     protected void drawMenuComponents(Graphics2D g2) {

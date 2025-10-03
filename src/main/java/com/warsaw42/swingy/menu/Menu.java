@@ -7,6 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public abstract class Menu extends JPanel {
+    protected final GuiView.menuID menuId;
     protected static final Font titleFont = new Font("Serif", Font.BOLD | Font.ITALIC, 64);
     protected static final Font signatureFont = new Font("Serif", Font.BOLD | Font.ITALIC, 10);
     protected static final Font buttonFont = new Font("SansSerif", Font.ITALIC | Font.PLAIN, 20);
@@ -17,6 +18,14 @@ public abstract class Menu extends JPanel {
     protected int selectedOption = 0;
     protected transient GuiView viewRef = null; // NOTE: to be assigned in the constructor
 
+    protected Menu(GuiView pViewRef, GuiView.menuID pMenuID) {
+        viewRef = pViewRef;
+        this.menuId = pMenuID;
+        setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
+        setBackground(BACKGROUND_COLOR);
+        setFocusable(true);
+        addKeyListener(new MenuController(this));
+    }
 
     void updateGameState(final GamePanel.GameState newState) {
         viewRef.updateGameStateOffInput(newState);

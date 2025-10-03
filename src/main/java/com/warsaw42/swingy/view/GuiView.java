@@ -8,6 +8,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class GuiView implements View {
+    public enum menuID {
+        MAIN_MENU,
+        HERO_CREATION_MENU
+    }
 
     private static final int SCREEN_WIDTH = 800;
     private static final int SCREEN_HEIGHT = 600;

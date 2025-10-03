@@ -7,7 +7,7 @@ import java.awt.event.KeyListener;
 
 /* DESIGNED FOR GUI VIEW */
 
-public record MenuController(MainMenu menuRef) implements KeyListener {
+public record MenuController(MainMenu menuRef, String menuID) implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {

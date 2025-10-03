@@ -1,9 +1,7 @@
 package com.warsaw42.swingy.menu;
 
-import com.warsaw42.swingy.controller.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
-import javax.swing.*;
 import java.awt.*;
 
 public class MainMenu extends Menu {
@@ -14,12 +12,8 @@ public class MainMenu extends Menu {
     private static final String SIGNATURE_ONE = "Created by agarbacz";
     private static final String SIGNATURE_TWO = "42 Warsaw 2025";
 
-    public MainMenu(GuiView pViewRef) {
-        viewRef = pViewRef;
-        setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
-        setBackground(BACKGROUND_COLOR);
-        setFocusable(true);
-        addKeyListener(new MenuController(this));
+    public MainMenu(GuiView pViewRef, GuiView.menuID pMenuID) {
+        super(pViewRef, pMenuID);
     }
 
     /* SECTION: Drawing */
@@ -80,13 +74,7 @@ public class MainMenu extends Menu {
             int buttonX = (getWidth() - BUTTON_WIDTH) / 2;
             int buttonY = startY + i * (BUTTON_HEIGHT + BUTTON_SPACING);
 
-            drawButtonBackgrounds(g2, i, buttonX, buttonY);
-
-            g2.setColor(i == selectedOption ? Color.WHITE : new Color(200, 200, 200));
-
-            int textX = buttonX + (BUTTON_WIDTH - fm.stringWidth(option)) / 2;
-            int textY = buttonY + ((BUTTON_HEIGHT - fm.getHeight()) / 2) + fm.getAscent();
-            g2.drawString(option, textX, textY);
+            drawMenuButton(g2, fm, option, i, buttonX, buttonY);
         }
     }
 
