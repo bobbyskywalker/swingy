@@ -33,6 +33,10 @@ public class GamePanel {
                 case HERO_CREATION:
                     runHeroCreation();
                     break;
+                case HERO_SELECTION:
+                    break;
+                case GAMEPLAY:
+
                 default:
                     break;
             }

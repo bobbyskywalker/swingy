@@ -1,5 +1,7 @@
-package com.warsaw42.swingy.menu;
+package com.warsaw42.swingy.controller;
 
+import com.warsaw42.swingy.ui.menu.AbstractMenu;
+import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.GuiView;
@@ -122,8 +124,8 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
     }
 
     @Override
-    public void keyReleased(KeyEvent keyEvent) { /* Unused in the main menu */ }
+    public void keyReleased(KeyEvent keyEvent) { /* Unused in the menus */ }
 
     @Override
-    public void keyTyped(KeyEvent keyEvent) { /* Unused in the main menu */ }
+    public void keyTyped(KeyEvent keyEvent) { /* Unused in the menus */ }
 }

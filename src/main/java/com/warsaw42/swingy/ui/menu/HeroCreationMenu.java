@@ -1,4 +1,4 @@
-package com.warsaw42.swingy.menu;
+package com.warsaw42.swingy.ui.menu;
 
 import com.warsaw42.swingy.view.GuiView;
 

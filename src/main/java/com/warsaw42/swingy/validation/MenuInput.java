@@ -1,4 +1,4 @@
-package com.warsaw42.swingy.menu;
+package com.warsaw42.swingy.validation;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

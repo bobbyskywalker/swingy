@@ -1,8 +1,8 @@
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.menu.HeroCreationInput;
-import com.warsaw42.swingy.menu.MenuInput;
+import com.warsaw42.swingy.validation.HeroCreationInput;
+import com.warsaw42.swingy.validation.MenuInput;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
 import jakarta.validation.ConstraintViolation;

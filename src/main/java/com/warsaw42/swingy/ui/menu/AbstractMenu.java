@@ -1,5 +1,6 @@
-package com.warsaw42.swingy.menu;
+package com.warsaw42.swingy.ui.menu;
 
+import com.warsaw42.swingy.controller.MenuController;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
@@ -25,7 +26,7 @@ public abstract class AbstractMenu extends JPanel {
         addKeyListener(new MenuController(this));
     }
 
-    void updateGameState(final GamePanel.GameState newState) {
+    public void updateGameState(final GamePanel.GameState newState) {
         viewRef.updateGameStateOffInput(newState);
     }
 
