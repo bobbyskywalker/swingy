@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.menu;
 
-import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.panel.GamePanel;
+import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.GuiView;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -90,7 +91,7 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
                 String name = JOptionPane.showInputDialog(null, "Enter your hero's name:");
                 String selectedArchetype = verifySelectedArchetype(selectedOption);
                 if (validatePlayerName(selectedArchetype, name)) {
-                    // TODO: instaniate player
+                    GamePanel.setPlayer(new Player(name, selectedArchetype));
                     menuRef.updateGameState(GamePanel.GameState.GAMEPLAY);
                 }
                 break;

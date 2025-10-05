@@ -1,4 +1,4 @@
-package com.warsaw42.swingy.controller;
+package com.warsaw42.swingy.panel;
 
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;

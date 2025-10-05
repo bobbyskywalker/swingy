@@ -1,6 +1,6 @@
 package com.warsaw42.swingy.view;
 
-import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.menu.HeroCreationInput;
 import com.warsaw42.swingy.menu.MenuInput;
 import com.warsaw42.swingy.player.Player;

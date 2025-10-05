@@ -56,7 +56,6 @@ public class HeroCreationMenu extends AbstractMenu {
 
     protected void drawMenuComponents(Graphics2D g2) {
         drawClassSelect(g2);
-        drawNameInputBox();
         drawClassDescriptions(g2);
     }
 
