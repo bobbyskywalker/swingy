@@ -1,14 +1,52 @@
 package com.warsaw42.swingy.menu;
 
 import com.warsaw42.swingy.controller.GamePanel;
+import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.view.GuiView;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 
+import javax.swing.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.Set;
 
 /* DESIGNED FOR GUI VIEW */
 
 public record MenuController(AbstractMenu menuRef) implements KeyListener {
+
+    private static final Validator VALIDATOR;
+    static {
+        try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
+            VALIDATOR = factory.getValidator();
+        }
+    }
+
+    private String verifySelectedArchetype(int selectedOption) {
+        if (selectedOption == 0)
+            return "KNIGHT";
+        else if (selectedOption == 1)
+            return "ROGUE";
+        else if (selectedOption == 2)
+            return "NECROMANCER";
+        return null;
+    }
+
+    private boolean validatePlayerName(String archetype, String name) {
+        String normalizedName = name == null ? "" : name.trim().toUpperCase();
+        HeroCreationInput req = new HeroCreationInput(archetype, normalizedName);
+
+        Set<ConstraintViolation<HeroCreationInput>> violations = VALIDATOR.validate(req);
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            JOptionPane.showMessageDialog(null, msg, "Error!", JOptionPane.INFORMATION_MESSAGE);
+            return false;
+        }
+        return true;
+    }
 
     void handleMainMenuInput(final int keyCode, final int numOptions) {
         switch (keyCode) {
@@ -50,14 +88,13 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
                 break;
 
             case KeyEvent.VK_ENTER:
-                // TODO: update the game state or handle errors
-//                int selectedOption = menuRef.getSelectedOption();
-//                if (selectedOption == 0)
-//                    return;
-//                else if (selectedOption == 1)
-//                    return ;
-//                else if (selectedOption == 2)
-//                    return ;
+                int selectedOption = menuRef.getSelectedOption();
+                String name = JOptionPane.showInputDialog(null, "Enter your hero's name:");
+                String selectedArchetype = verifySelectedArchetype(selectedOption);
+                if (validatePlayerName(selectedArchetype, name)) {
+                    // TODO: instaniate player
+                    menuRef.updateGameState(GamePanel.GameState.GAMEPLAY);
+                }
                 break;
 
             case KeyEvent.VK_ESCAPE:
