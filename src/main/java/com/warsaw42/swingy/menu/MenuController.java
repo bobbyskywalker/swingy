@@ -1,8 +1,6 @@
 package com.warsaw42.swingy.menu;
 
 import com.warsaw42.swingy.controller.GamePanel;
-import com.warsaw42.swingy.player.Player;
-import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.view.GuiView;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;

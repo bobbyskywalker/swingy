@@ -120,8 +120,6 @@ public class HeroCreationMenu extends AbstractMenu {
         drawClassButtons(g2);
     }
 
-    private void drawNameInputBox() {}
-
     /* SECTION: Accessors */
     public String[] getMenuOptions() {
         return menuOptions;
