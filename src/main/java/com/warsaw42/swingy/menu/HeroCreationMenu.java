@@ -20,6 +20,12 @@ public class HeroCreationMenu extends AbstractMenu {
     private static final String[] menuOptions = {"Knight", "Rogue", "Necromancer"};
     private static final int NUM_SPRITES = menuOptions.length;
     private static final int TOTAL_ROW_WIDTH = (NUM_SPRITES * SCALED_WIDTH) + ((NUM_SPRITES - 1) * SPRITE_SPACING);
+
+    private final int descriptionY;
+    private static final String KNIGHT_DESCRIPTION = "Balanced fighter, excels in defense.";
+    private static final String ROGUE_DESCRIPTION = "Fast and cunning, high damage but fragile.";
+    private static final String NECROMANCER_DESCRIPTION = "Master of dark arts, lower defense, high HP.";
+
     private transient BufferedImage necromancerSprite;
     private transient BufferedImage rogueSprite;
     private transient BufferedImage knightSprite;
@@ -40,6 +46,7 @@ public class HeroCreationMenu extends AbstractMenu {
         super(pViewRef, pMenuID);
         panelWidth = viewRef.getScreenWidth();
         panelHeight = viewRef.getScreenHeight();
+        descriptionY = panelHeight / 3 * 2;
         try {
             loadArchetypeImages();
         } catch (IOException e) {
@@ -50,6 +57,38 @@ public class HeroCreationMenu extends AbstractMenu {
     protected void drawMenuComponents(Graphics2D g2) {
         drawClassSelect(g2);
         drawNameInputBox();
+        drawClassDescriptions(g2);
+    }
+
+    private void drawClassDescriptions(Graphics2D g2) {
+        g2.setFont(buttonFont);
+        FontMetrics fm = g2.getFontMetrics();
+        String description;
+        String stats;
+
+        switch (selectedOption) {
+            case 0:
+                description = KNIGHT_DESCRIPTION;
+                stats = "Attack: 3, Defense: 5, Hit Points: 4";
+                break;
+            case 1:
+                description = ROGUE_DESCRIPTION;
+                stats = "Attack: 5, Defense: 2, HP: 3";
+                break;
+            case 2:
+                description = NECROMANCER_DESCRIPTION;
+                stats = "Attack: 4, Defense: 2, HP: 5";
+                break;
+            default:
+                return;
+        }
+
+        int centeredX = (panelWidth - fm.stringWidth(description)) / 2;
+        g2.drawString(description, centeredX, descriptionY);
+
+        int statsX = (panelWidth - fm.stringWidth(stats)) / 2;
+        int statsY = descriptionY + fm.getHeight() + 10;
+        g2.drawString(stats, statsX, statsY);
     }
 
     private void drawClassImages(Graphics2D g2) {
