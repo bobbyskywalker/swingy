@@ -1,6 +1,8 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
+import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.menu.HeroCreationMenu;
 import com.warsaw42.swingy.ui.menu.MainMenu;
@@ -52,6 +54,9 @@ public class GuiView implements View {
         heroCreationMenu.requestFocusInWindow();
         heroCreationMenu.repaint();
     }
+
+    @Override
+    public void runGame(Player player, Map currentMap) {}
 
     @Override
     public void renderMap() { }

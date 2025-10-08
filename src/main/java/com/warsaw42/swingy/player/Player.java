@@ -59,14 +59,14 @@ public class Player {
     }
 
     public Player(final String pName, final String pClassType) {
-        level = 0;
+        level = 1;
         currentXP = 0;
         requiredXP = 1000;
         armorEquipped = false;
         helmEquipped = false;
         weaponEquipped = false;
         name = pName;
-        coordinates = new Coordinates(19, 19);
+        coordinates = new Coordinates(5, 5);
         identifyClassType(pClassType);
         buildStats();
     }

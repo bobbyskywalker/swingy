@@ -1,5 +1,7 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.validation.MenuInput;
@@ -71,6 +73,22 @@ public class ConsoleView implements View {
 
                 "\n\n" + AnsiCodes.RESET);
 
+        getInput();
+    }
+
+    private void displayPlayerStats(Player player, Map currentMap) {
+        System.out.println(AnsiCodes.PURPLE + player.getName() + ", the " + player.getClassType() + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.GREEN + "LEVEL " + player.getLevel() + " (" + player.getCurrentXP() + " / " + player.getRequiredXP() + "XP)" + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.CYAN + "Attack: " + player.getAttackPower() + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.CYAN + "Defense: " + player.getDefensePoints() + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.CYAN + "HP: " + player.getHitPoints() + AnsiCodes.RESET);
+        Coordinates coords = player.getCoordinates();
+        System.out.println(AnsiCodes.BOLD + "CURRENT MAP SIZE: " + currentMap.getSize() + " | " + "HERO POSITION: " + coords.getX() + ", " + coords.getY());
+    }
+
+    @Override
+    public void runGame(Player player, Map currentMap) {
+        displayPlayerStats(player, currentMap);
         getInput();
     }
 
@@ -173,7 +191,7 @@ public class ConsoleView implements View {
 
         System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
                 + heroName + " the "
-                + heroClass + AnsiCodes.RESET);
+                + heroClass + AnsiCodes.RESET + "\n\n");
 
         GamePanel.setPlayer(new Player(heroName, heroClass));
         updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);

@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.panel;
 
+import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
 
@@ -15,6 +16,7 @@ public class GamePanel {
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
     private static Player player;
+    private static Map currentMap;
 
     private static void runMenu() {
         currentView.drawMenu();
@@ -22,6 +24,11 @@ public class GamePanel {
 
     private static void runHeroCreation() {
         currentView.runHeroCreation();
+    }
+
+    private static void runGame() {
+        currentMap = new Map(9);
+        currentView.runGame(player, currentMap);
     }
 
     public static void handleGameState() {
@@ -36,7 +43,8 @@ public class GamePanel {
                 case HERO_SELECTION:
                     break;
                 case GAMEPLAY:
-
+                    runGame();
+                    break;
                 default:
                     break;
             }
