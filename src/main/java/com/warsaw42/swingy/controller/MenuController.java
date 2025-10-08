@@ -15,8 +15,10 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Set;
 
-/* DESIGNED FOR GUI VIEW */
-
+/**
+ * Key Input based Menu controller.
+ * DESIGNED FOR GUI VIEW
+ */
 public record MenuController(AbstractMenu menuRef) implements KeyListener {
 
     private static final Validator VALIDATOR;
@@ -49,7 +51,13 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
         return true;
     }
 
-    void handleMainMenuInput(final int keyCode, final int numOptions) {
+    /**
+     * Handles main menu key input.
+     *
+     * @param keyCode    the key code
+     * @param numOptions the number of available options in the main menu
+     */
+    public void handleMainMenuInput(final int keyCode, final int numOptions) {
         switch (keyCode) {
             case KeyEvent.VK_UP:
                 menuRef.setSelectedOption((menuRef.getSelectedOption() - 1 + numOptions) % numOptions);
@@ -78,7 +86,13 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
-    void handleHeroCreationInput(final int keyCode, final int numOptions) {
+    /**
+     * Handles Hero Creation menu key input.
+     *
+     * @param keyCode    the key code
+     * @param numOptions the number of available options in the Hero Creation menu
+     */
+    public void handleHeroCreationInput(final int keyCode, final int numOptions) {
         switch (keyCode) {
             case KeyEvent.VK_LEFT:
                 menuRef.setSelectedOption((menuRef.getSelectedOption() - 1 + numOptions) % numOptions);

@@ -16,8 +16,10 @@ import jakarta.validation.ValidatorFactory;
 import java.util.Scanner;
 import java.util.Set;
 
-/* DESIGNED FOR CONSOLE VIEW */
-
+/**
+ * The type Console input handler.
+ * DESIGNED FOR CONSOLE VIEW
+ */
 public record ConsoleInputHandler(View viewRef, Scanner IN) {
 
     private static final Validator VALIDATOR;
@@ -28,6 +30,11 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         }
     }
 
+    /**
+     * Handle menu input by validating & updating the game state if necessary.
+     *
+     * @param normalized the normalized input string
+     */
     public void handleMenuInput(final String normalized) {
         MenuInput req = new MenuInput(normalized);
 
@@ -56,6 +63,12 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         }
     }
 
+
+    /**
+     * Handle hero creation input by validating and initializing the Player instance.
+     *
+     * @param classInput the normalized archetype ID input string
+     */
     public void handleHeroCreationInput(final String classInput) {
         /* ARCHETYPE validation */
         Set<ConstraintViolation<HeroCreationInput>> violations =
@@ -93,6 +106,9 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         viewRef.updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
     }
 
+    /**
+     * Interface element of handleGameplayInput()
+     */
     private void handleMovementInput(Player player, String normalized) {
         Set<ConstraintViolation<MovementInput>> violations =
                 VALIDATOR.validateValue(MovementInput.class, "heroMovementDir", normalized);
@@ -120,6 +136,12 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         player.setCoordinates(newPos);
     }
 
+    /**
+     * Handle gameplay input during all game states.
+     *
+     * @param normalized the normalized input String
+     * @param player     the player instance
+     */
     public void handleGameplayInput(final String normalized, Player player) {
         if (!player.isInFight())
             handleMovementInput(player, normalized);

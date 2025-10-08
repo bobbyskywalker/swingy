@@ -4,6 +4,11 @@ import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
 
+/**
+ * The highest level interface for the game.
+ * Serves as the MVC controller.
+ * Delegates logic to the selected view.
+ */
 public class GamePanel {
     public enum GameState {
         MENU,
@@ -31,6 +36,9 @@ public class GamePanel {
         currentView.runGame(player, currentMap);
     }
 
+    /**
+     * The game state handler, delegates the logic to the currently selected View instance.
+     */
     public static void handleGameState() {
         while (running) {
             switch (currentGameState) {

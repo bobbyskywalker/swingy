@@ -1,5 +1,8 @@
 package com.warsaw42.swingy.coordinates;
 
+/**
+ * Player class attribute utility.
+ */
 public class Coordinates {
     private int x;
     private int y;

@@ -7,6 +7,11 @@ import com.warsaw42.swingy.view.GuiView;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * The type Abstract menu.
+ * Serves as an interface for drawing and accessing menu-specific contents.
+ * Is utilized by all the UI components in the GUI view.
+ */
 public abstract class AbstractMenu extends JPanel {
     protected final GuiView.menuID menuId;
     protected static final Font titleFont = new Font("Serif", Font.BOLD | Font.ITALIC, 64);

@@ -123,6 +123,10 @@ public class ConsoleView implements View {
         GamePanel.setCurrentGameState(newState);
     }
 
+    /**
+     * Gets & validates the input
+     * Performs the suitable actions & updates by delegating the logic to the InputHandler.
+     */
     private void getInput(@Nullable Player player) {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
