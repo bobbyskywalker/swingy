@@ -13,7 +13,7 @@ public class Map {
     }
 
     public void spawnVillains() {
-        // TODO: randomly spawn villains on the map
+
     }
 
     public int getSize() {

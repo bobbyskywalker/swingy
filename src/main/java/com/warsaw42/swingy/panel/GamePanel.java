@@ -23,6 +23,12 @@ public class GamePanel {
     private static Player player;
     private static Map currentMap;
 
+    public static void generateMap() {
+        int playerLevel = player.getLevel();
+        int mapSize = (playerLevel - 1) * 5 + 10 - (playerLevel % 2);
+        currentMap = new Map(mapSize);
+    }
+
     private static void runMenu() {
         currentView.drawMenu();
     }
@@ -32,7 +38,7 @@ public class GamePanel {
     }
 
     private static void runGame() {
-        currentMap = new Map(9);
+        generateMap();
         currentView.runGame(player, currentMap);
     }
 
