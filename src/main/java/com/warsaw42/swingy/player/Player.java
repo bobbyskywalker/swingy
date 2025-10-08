@@ -3,6 +3,14 @@ package com.warsaw42.swingy.player;
 import com.warsaw42.swingy.coordinates.Coordinates;
 
 public class Player {
+    public boolean isInFight() {
+        return inFight;
+    }
+
+    public void setInFight(boolean inFight) {
+        this.inFight = inFight;
+    }
+
     public enum Archetype {
         KNIGHT,
         ROGUE,

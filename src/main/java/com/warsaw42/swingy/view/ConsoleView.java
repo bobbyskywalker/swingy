@@ -12,6 +12,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Scanner;
 import java.util.Set;
@@ -44,7 +45,7 @@ public class ConsoleView implements View {
         System.out.println("Type commands to perform actions!");
         System.out.println(" N) New Hero\n L) Load Hero\n Q) Quit");
 
-        getInput();
+        getInput(null);
     }
 
     @Override
@@ -70,7 +71,7 @@ public class ConsoleView implements View {
 
                 "\n\n" + AnsiCodes.RESET);
 
-        getInput();
+        getInput(null);
     }
 
     private void displayPlayerStats(Player player, Map currentMap) {
@@ -86,7 +87,7 @@ public class ConsoleView implements View {
     @Override
     public void runGame(Player player, Map currentMap) {
         displayPlayerStats(player, currentMap);
-        getInput();
+        getInput(player);
     }
 
     @Override
@@ -129,7 +130,7 @@ public class ConsoleView implements View {
         GamePanel.setCurrentGameState(newState);
     }
 
-    private void getInput() {
+    private void getInput(@Nullable Player player) {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
@@ -141,6 +142,8 @@ public class ConsoleView implements View {
                 inputHandler.handleHeroCreationInput(normalized);
                 break;
             case GAMEPLAY:
+                assert player != null;
+                inputHandler.handleGameplayInput(normalized, player);
                 break;
             default:
                 break;

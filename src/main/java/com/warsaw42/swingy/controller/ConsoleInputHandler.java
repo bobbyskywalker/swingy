@@ -1,10 +1,12 @@
 package com.warsaw42.swingy.controller;
 
+import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.validation.MenuInput;
+import com.warsaw42.swingy.validation.MovementInput;
 import com.warsaw42.swingy.view.View;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -24,7 +26,7 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         }
     }
 
-    public void handleMenuInput(String normalized) {
+    public void handleMenuInput(final String normalized) {
         MenuInput req = new MenuInput(normalized);
 
         Set<ConstraintViolation<MenuInput>> violations = VALIDATOR.validate(req);
@@ -52,7 +54,7 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         }
     }
 
-    public void handleHeroCreationInput(String classInput) {
+    public void handleHeroCreationInput(final String classInput) {
         /* ARCHETYPE validation */
         Set<ConstraintViolation<HeroCreationInput>> violations =
                 VALIDATOR.validateValue(HeroCreationInput.class, "heroClass", classInput);
@@ -89,4 +91,53 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         viewRef.updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
     }
 
+    public void handleGameplayInput(final String normalized, Player player) {
+        if (!player.isInFight()) {
+            Set<ConstraintViolation<MovementInput>> violations =
+                    VALIDATOR.validateValue(MovementInput.class, "heroMovementDir", normalized);
+
+            if (!violations.isEmpty()) {
+                String msg = violations.iterator().next().getMessage();
+                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+                return;
+            }
+
+            MovementInput dirInput = new MovementInput(normalized);
+            String dir = dirInput.getHeroMovementDir();
+            int x, y;
+            switch (dir) {
+                case "n":
+                    y = 1;
+                    x = 0;
+                    break;
+                case "s":
+                    y = -1;
+                    x = 0;
+                    break;
+                case "w":
+                    x = -1;
+                    y = 0;
+                    break;
+                case "e":
+                    x = 0;
+                    y = -1;
+                    break;
+                default:
+                    x = y = 0;
+            }
+
+            Coordinates playerPos = player.getCoordinates();
+            player.setCoordinates(new Coordinates(playerPos.getX() + x, playerPos.getY() + y));
+        }
+        // TODO: in fight controls and handler
+//        else {
+//            Set<ConstraintViolation<FightInput>> violations =
+//                    VALIDATOR.validateValue(HeroCreationInput.class, "heroClass", classInput);
+//
+//            if (!violations.isEmpty()) {
+//                String msg = violations.iterator().next().getMessage();
+//                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+//            }
+//        }
+    }
 }
