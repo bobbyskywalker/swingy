@@ -4,18 +4,11 @@ import com.warsaw42.swingy.controller.ConsoleInputHandler;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.validation.HeroCreationInput;
-import com.warsaw42.swingy.validation.MenuInput;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
-import jakarta.validation.ConstraintViolation;
-import jakarta.validation.Validation;
-import jakarta.validation.Validator;
-import jakarta.validation.ValidatorFactory;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Scanner;
-import java.util.Set;
 
 public class ConsoleView implements View {
     private static final String GAME_SIGNATURE = """

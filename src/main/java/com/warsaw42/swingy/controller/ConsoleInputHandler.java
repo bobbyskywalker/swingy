@@ -104,30 +104,19 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
 
             MovementInput dirInput = new MovementInput(normalized);
             String dir = dirInput.getHeroMovementDir();
-            int x, y;
-            switch (dir) {
-                case "n":
-                    y = 1;
-                    x = 0;
-                    break;
-                case "s":
-                    y = -1;
-                    x = 0;
-                    break;
-                case "w":
-                    x = -1;
-                    y = 0;
-                    break;
-                case "e":
-                    x = 0;
-                    y = -1;
-                    break;
-                default:
-                    x = y = 0;
-            }
+            int[] delta = switch (dir) {
+                case "N" -> new int[]{0, 1};
+                case "S" -> new int[]{0, -1};
+                case "W" -> new int[]{-1, 0};
+                case "E" -> new int[]{1, 0};
+                default -> new int[]{0, 0};
+            };
+            int x = delta[0];
+            int y = delta[1];
 
             Coordinates playerPos = player.getCoordinates();
-            player.setCoordinates(new Coordinates(playerPos.getX() + x, playerPos.getY() + y));
+            Coordinates newPos = new Coordinates(playerPos.getX() + x, playerPos.getY() + y);
+            player.setCoordinates(newPos);
         }
         // TODO: in fight controls and handler
 //        else {
