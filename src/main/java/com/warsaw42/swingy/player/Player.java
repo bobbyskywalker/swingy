@@ -18,6 +18,7 @@ public class Player {
     private boolean weaponEquipped;
     private boolean armorEquipped;
     private boolean helmEquipped;
+    private boolean inFight;
     private String name;
     private Archetype classType;
     private Coordinates coordinates;
@@ -65,6 +66,7 @@ public class Player {
         armorEquipped = false;
         helmEquipped = false;
         weaponEquipped = false;
+        inFight = false;
         name = pName;
         coordinates = new Coordinates(5, 5);
         identifyClassType(pClassType);

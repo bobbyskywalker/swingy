@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.controller.ConsoleInputHandler;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
@@ -34,11 +35,7 @@ public class ConsoleView implements View {
     """;
 
     private static final Scanner IN = new Scanner(System.in);
-    private static final Validator VALIDATOR;
-    static {
-        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-        VALIDATOR = factory.getValidator();
-    }
+    private final ConsoleInputHandler inputHandler = new ConsoleInputHandler(this, IN);
 
     @Override
     public void drawMenu() {
@@ -132,82 +129,18 @@ public class ConsoleView implements View {
         GamePanel.setCurrentGameState(newState);
     }
 
-    private void handleMenuInput(String normalized) {
-        MenuInput req = new MenuInput(normalized);
-
-        Set<ConstraintViolation<MenuInput>> violations = VALIDATOR.validate(req);
-        if (!violations.isEmpty()) {
-            String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-        }
-
-        switch (normalized) {
-            case "N" -> {
-                System.out.println(AnsiCodes.GREEN + "Starting a new hero...\n" + AnsiCodes.RESET);
-                updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
-            }
-            case "L" -> {
-                System.out.println(AnsiCodes.YELLOW + "Loading a hero..." + AnsiCodes.RESET);
-                updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
-            }
-            case "Q" -> {
-                System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
-                System.exit(1);
-            }
-            default -> {
-                break;
-            }
-        }
-    }
-
-    private void handleHeroCreationInput(String classInput) {
-        /* ARCHETYPE validation */
-        Set<ConstraintViolation<HeroCreationInput>> violations =
-                VALIDATOR.validateValue(HeroCreationInput.class, "heroClass", classInput);
-
-        if (!violations.isEmpty()) {
-            String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-            return;
-        }
-
-        System.out.println(AnsiCodes.CYAN + "Class selected! Now enter your hero's name:" + AnsiCodes.RESET);
-        String raw = IN.nextLine();
-        String normalizedName = raw == null ? "" : raw.trim();
-
-        /* NAME validation */
-        violations = VALIDATOR.validateValue(HeroCreationInput.class, "heroName", normalizedName);
-
-        if (!violations.isEmpty()) {
-            String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-            return;
-        }
-
-        HeroCreationInput fullInput = new HeroCreationInput(classInput, normalizedName);
-
-        String heroName = fullInput.getHeroName();
-        String heroClass = fullInput.getHeroClass();
-
-        System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
-                + heroName + " the "
-                + heroClass + AnsiCodes.RESET + "\n\n");
-
-        GamePanel.setPlayer(new Player(heroName, heroClass));
-        updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
-    }
-
-
     private void getInput() {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
         switch (GamePanel.getCurrentGameState()) {
             case MENU:
-                handleMenuInput(normalized);
+                inputHandler.handleMenuInput(normalized);
                 break;
             case HERO_CREATION:
-                handleHeroCreationInput(normalized);
+                inputHandler.handleHeroCreationInput(normalized);
+                break;
+            case GAMEPLAY:
                 break;
             default:
                 break;
