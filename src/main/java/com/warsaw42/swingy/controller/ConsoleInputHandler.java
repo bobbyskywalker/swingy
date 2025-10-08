@@ -16,6 +16,8 @@ import jakarta.validation.ValidatorFactory;
 import java.util.Scanner;
 import java.util.Set;
 
+/* DESIGNED FOR CONSOLE VIEW */
+
 public record ConsoleInputHandler(View viewRef, Scanner IN) {
 
     private static final Validator VALIDATOR;
@@ -91,42 +93,38 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         viewRef.updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
     }
 
-    public void handleGameplayInput(final String normalized, Player player) {
-        if (!player.isInFight()) {
-            Set<ConstraintViolation<MovementInput>> violations =
-                    VALIDATOR.validateValue(MovementInput.class, "heroMovementDir", normalized);
+    private void handleMovementInput(Player player, String normalized) {
+        Set<ConstraintViolation<MovementInput>> violations =
+                VALIDATOR.validateValue(MovementInput.class, "heroMovementDir", normalized);
 
-            if (!violations.isEmpty()) {
-                String msg = violations.iterator().next().getMessage();
-                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-                return;
-            }
-
-            MovementInput dirInput = new MovementInput(normalized);
-            String dir = dirInput.getHeroMovementDir();
-            int[] delta = switch (dir) {
-                case "N" -> new int[]{0, 1};
-                case "S" -> new int[]{0, -1};
-                case "W" -> new int[]{-1, 0};
-                case "E" -> new int[]{1, 0};
-                default -> new int[]{0, 0};
-            };
-            int x = delta[0];
-            int y = delta[1];
-
-            Coordinates playerPos = player.getCoordinates();
-            Coordinates newPos = new Coordinates(playerPos.getX() + x, playerPos.getY() + y);
-            player.setCoordinates(newPos);
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            return;
         }
+
+        MovementInput dirInput = new MovementInput(normalized);
+        String dir = dirInput.getHeroMovementDir();
+        int[] delta = switch (dir) {
+            case "N" -> new int[]{0, 1};
+            case "S" -> new int[]{0, -1};
+            case "W" -> new int[]{-1, 0};
+            case "E" -> new int[]{1, 0};
+            default -> new int[]{0, 0};
+        };
+        int x = delta[0];
+        int y = delta[1];
+
+        Coordinates playerPos = player.getCoordinates();
+        Coordinates newPos = new Coordinates(playerPos.getX() + x, playerPos.getY() + y);
+        player.setCoordinates(newPos);
+    }
+
+    public void handleGameplayInput(final String normalized, Player player) {
+        if (!player.isInFight())
+            handleMovementInput(player, normalized);
         // TODO: in fight controls and handler
-//        else {
-//            Set<ConstraintViolation<FightInput>> violations =
-//                    VALIDATOR.validateValue(HeroCreationInput.class, "heroClass", classInput);
-//
-//            if (!violations.isEmpty()) {
-//                String msg = violations.iterator().next().getMessage();
-//                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-//            }
-//        }
+//        else
+//            handleFightInput();
     }
 }
