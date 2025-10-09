@@ -3,6 +3,7 @@ package com.warsaw42.swingy.panel;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
+import com.warsaw42.swingy.villain.Villain;
 
 import java.util.Random;
 
@@ -75,9 +76,41 @@ public class GamePanel {
         }
     }
 
+    /**
+     * @return true means successful run, false means fight
+     */
     public static boolean simPlayerRun() {
         return randomGen.nextBoolean();
     }
+
+    /**
+     * @return true means fight won, false - lost
+     */
+    public static boolean simFight(Player player, Villain villain) {
+        int playerAttack = player.getAttackPower();
+        int playerDefense = player.getDefensePoints();
+        int playerLevel = player.getLevel();
+
+        int villainPower = villain.getPower();
+
+        double playerLuck = 0.8 + (randomGen.nextDouble() * 0.4);
+        double villainLuck = 0.8 + (randomGen.nextDouble() * 0.4);
+
+        double playerCombatPower = (playerAttack * 1.5 + playerDefense) * playerLevel * playerLuck;
+        double villainCombatPower = villainPower * 2.0 * villainLuck;
+
+        // extra rand
+        playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
+        villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
+
+        System.out.printf(
+                "Fight breakdown: Hero %.2f vs Villain %.2f%n",
+                playerCombatPower, villainCombatPower
+        );
+
+        return playerCombatPower >= villainCombatPower;
+    }
+
 
     public static void setCurrentView(View currentView) {
         GamePanel.currentView = currentView;
