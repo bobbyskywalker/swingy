@@ -137,49 +137,56 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         player.move(x, y);
     }
 
-    // TODO: remove villain after win | FIX THE position return after lost fight
-    private void simulateFight(Player player, Villain villain, Coordinates prevPos) {
+    private void simulateFight(Player player, Villain villain, Coordinates prevPos, Map currentMap) {
         if (GamePanel.simFight(player, villain)) {
-            // TODO: simulate item drop
+            // TODO: simulate item drop and increase XP
             System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained X experience." + AnsiCodes.RESET);
+            currentMap.getVillains().remove(villain);
         } else {
             System.out.println(AnsiCodes.RED + "Defeat! You lose one HP point." + AnsiCodes.RESET);
             player.setCoordinates(prevPos);
         }
     }
 
-    // TODO: fix the pos return after successful run
-    private void handleFightInput(Villain villain, Player player, final Coordinates prevPos) {
-        System.out.println(AnsiCodes.RED + "A villain has attacked you! Do you want to FIGHT or RUN?" + AnsiCodes.RESET);
-        System.out.println(AnsiCodes.UNDERLINE + "Villain power: " + villain.getPower() + AnsiCodes.RESET);
-        String raw = IN.nextLine();
-        String normalized = raw == null ? "" : raw.trim().toUpperCase();
+    private void handleFightInput(Villain villain, Player player, final Coordinates prevPos, Map currentMap) {
+        boolean fightResolved = false;
 
-        Set<ConstraintViolation<FightInput>> violations =
-                VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+        while (!fightResolved) {
+            System.out.println(AnsiCodes.RED + "A villain has attacked you! Do you want to FIGHT or RUN?" + AnsiCodes.RESET);
+            System.out.println(AnsiCodes.UNDERLINE + "Villain power: " + villain.getPower() + AnsiCodes.RESET);
+            String raw = IN.nextLine();
+            String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
-        if (!violations.isEmpty()) {
-            String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-        }
+            Set<ConstraintViolation<FightInput>> violations =
+                    VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
 
-        FightInput fightInput = new FightInput(normalized);
-        String cmd = fightInput.getHeroFightCommand();
-        switch (cmd) {
-            case "RUN":
-                if (GamePanel.simPlayerRun()) {
-                    System.out.println(AnsiCodes.BLUE + "You sucessfully ran away!" + AnsiCodes.RESET);
-                    player.setCoordinates(prevPos);
-                } else {
-                    System.out.println(AnsiCodes.BLUE + "You failed to run away, you need to fight!" + AnsiCodes.RESET);
-                    simulateFight(player, villain, prevPos);
-                }
-                break;
-            case "FIGHT":
-                System.out.println(AnsiCodes.BLUE + "Let the games begin..." + AnsiCodes.RESET);
-                simulateFight(player, villain, prevPos);
-                break;
-            default:
+            if (!violations.isEmpty()) {
+                String msg = violations.iterator().next().getMessage();
+                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            }
+
+            FightInput fightInput = new FightInput(normalized);
+            String cmd = fightInput.getHeroFightCommand();
+            switch (cmd) {
+                case "RUN":
+                    if (GamePanel.simPlayerRun()) {
+                        System.out.println(AnsiCodes.BLUE + "You sucessfully ran away!" + AnsiCodes.RESET);
+                        player.setCoordinates(prevPos);
+                    } else {
+                        System.out.println(AnsiCodes.BLUE + "You failed to run away, you need to fight!" + AnsiCodes.RESET);
+                        simulateFight(player, villain, prevPos, currentMap);
+                    }
+                    fightResolved = true;
+                    player.setInFight(false);
+                    break;
+                case "FIGHT":
+                    System.out.println(AnsiCodes.BLUE + "Let the games begin..." + AnsiCodes.RESET);
+                    simulateFight(player, villain, prevPos, currentMap);
+                    fightResolved = true;
+                    player.setInFight(false);
+                    break;
+                default:
+            }
         }
     }
 
@@ -190,12 +197,13 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
      * @param player     the player instance
      */
     public void handleGameplayInput(final String normalized, Player player, Map currentMap) {
-        Coordinates prevPos = player.getCoordinates();
+        Coordinates pos = player.getCoordinates();
+        Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
 
         if (!player.isInFight())
             handleMovementInput(player, normalized);
         Villain v = currentMap.isPlayerOnEnemyPos(player);
         if (v != null)
-            handleFightInput(v, player, prevPos);
+            handleFightInput(v, player, prevPos, currentMap);
     }
 }
