@@ -21,6 +21,7 @@ public class GamePanel {
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
     private static Player player;
+    private static boolean mapInit = true;
     private static Map currentMap;
 
     public static void generateMap() {
@@ -28,7 +29,6 @@ public class GamePanel {
         int mapSize = (playerLevel - 1) * 5 + 10 - (playerLevel % 2);
         currentMap = new Map(mapSize);
         currentMap.spawnVillains(playerLevel);
-        currentMap.printMap(player.getCoordinates());
     }
 
     private static void runMenu() {
@@ -40,7 +40,11 @@ public class GamePanel {
     }
 
     private static void runGame() {
-        generateMap();
+        if (mapInit) {
+            generateMap();
+            mapInit = false;
+        }
+        currentMap.printMap(player.getCoordinates());
         currentView.runGame(player, currentMap);
     }
 

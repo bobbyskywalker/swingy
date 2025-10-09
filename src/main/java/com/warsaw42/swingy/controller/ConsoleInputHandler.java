@@ -8,6 +8,7 @@ import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.validation.MenuInput;
 import com.warsaw42.swingy.validation.MovementInput;
+import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import jakarta.validation.ConstraintViolation;
@@ -123,8 +124,8 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         MovementInput dirInput = new MovementInput(normalized);
         String dir = dirInput.getHeroMovementDir();
         int[] delta = switch (dir) {
-            case "N" -> new int[]{0, 1};
-            case "S" -> new int[]{0, -1};
+            case "N" -> new int[]{0, -1};
+            case "S" -> new int[]{0, 1};
             case "W" -> new int[]{-1, 0};
             case "E" -> new int[]{1, 0};
             default -> new int[]{0, 0};
@@ -132,29 +133,39 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         int x = delta[0];
         int y = delta[1];
 
-        Coordinates playerPos = player.getCoordinates();
-        Coordinates newPos = new Coordinates(playerPos.getX() + x, playerPos.getY() + y);
-        player.setCoordinates(newPos);
+        player.move(x, y);
     }
 
-    private void handleFightInput(Villain villain, final String normalized) {
-        Set<ConstraintViolation<FightInput>> violations =
-                VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+    private void handleFightInput(Villain villain) {
+        boolean fightResolved = false;
 
-        if (!violations.isEmpty()) {
-            String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-            return;
-        }
+        while (!fightResolved) {
+            System.out.println(AnsiCodes.RED + "A villain has attacked you! Do you want to FIGHT or RUN?" + AnsiCodes.RESET);
+            System.out.println(AnsiCodes.UNDERLINE + "Villain power: " + villain.getPower() + AnsiCodes.RESET);
+            String raw = IN.nextLine();
+            String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
-        FightInput fightInput = new FightInput(normalized);
-        String cmd = fightInput.getHeroFightCommand();
-        switch (cmd) {
-            case "run":
-                break;
-            case "fight":
-                break;
-            default:
+            Set<ConstraintViolation<FightInput>> violations =
+                    VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+
+            if (!violations.isEmpty()) {
+                String msg = violations.iterator().next().getMessage();
+                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            }
+
+            FightInput fightInput = new FightInput(normalized);
+            String cmd = fightInput.getHeroFightCommand();
+            switch (cmd) {
+                case "RUN":
+                    System.out.println("HERO RUNNING");
+                    fightResolved = true;
+                    break;
+                case "FIGHT":
+                    fightResolved = true;
+                    System.out.println("HERO FIGHT");
+                    break;
+                default:
+            }
         }
     }
 
@@ -169,6 +180,6 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
             handleMovementInput(player, normalized);
         Villain v = currentMap.isPlayerOnEnemyPos(player);
         if (v != null)
-            handleFightInput(v, normalized);
+            handleFightInput(v);
     }
 }

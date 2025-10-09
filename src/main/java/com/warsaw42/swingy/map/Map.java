@@ -77,8 +77,10 @@ public class Map {
             Coordinates villainPos = v.getCoordinates();
             int villainX = villainPos.getX();
             int villainY = villainPos.getY();
-            if (playerX == villainX && playerY == villainY)
+            if (playerX == villainX && playerY == villainY) {
+                player.setInFight(true);
                 return v;
+            }
         }
         return null;
     }
