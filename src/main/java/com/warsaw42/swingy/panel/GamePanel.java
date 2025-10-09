@@ -27,6 +27,8 @@ public class GamePanel {
         int playerLevel = player.getLevel();
         int mapSize = (playerLevel - 1) * 5 + 10 - (playerLevel % 2);
         currentMap = new Map(mapSize);
+        currentMap.spawnVillains(playerLevel);
+        currentMap.printMap(player.getCoordinates());
     }
 
     private static void runMenu() {
