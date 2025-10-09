@@ -38,7 +38,7 @@ public class ConsoleView implements View {
         System.out.println("Type commands to perform actions!");
         System.out.println(" N) New Hero\n L) Load Hero\n Q) Quit");
 
-        getInput(null);
+        getInput(null, null);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class ConsoleView implements View {
 
                 "\n\n" + AnsiCodes.RESET);
 
-        getInput(null);
+        getInput(null, null);
     }
 
     private void displayPlayerStats(Player player, Map currentMap) {
@@ -80,7 +80,7 @@ public class ConsoleView implements View {
     @Override
     public void runGame(Player player, Map currentMap) {
         displayPlayerStats(player, currentMap);
-        getInput(player);
+        getInput(player, currentMap);
     }
 
     @Override
@@ -127,7 +127,7 @@ public class ConsoleView implements View {
      * Gets & validates the input
      * Performs the suitable actions & updates by delegating the logic to the InputHandler.
      */
-    private void getInput(@Nullable Player player) {
+    private void getInput(@Nullable Player player, @Nullable Map currentMap) {
         String raw = IN.nextLine();
         String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
@@ -140,7 +140,8 @@ public class ConsoleView implements View {
                 break;
             case GAMEPLAY:
                 assert player != null;
-                inputHandler.handleGameplayInput(normalized, player);
+                assert currentMap != null;
+                inputHandler.handleGameplayInput(normalized, player, currentMap);
                 break;
             default:
                 break;

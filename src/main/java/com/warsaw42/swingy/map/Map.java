@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.map;
 
 import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.villain.Villain;
 
 import java.util.ArrayList;
@@ -65,6 +66,21 @@ public class Map {
                 spawnCount++;
             }
         }
+    }
+
+    public Villain isPlayerOnEnemyPos(Player player) {
+        Coordinates playerPos = player.getCoordinates();
+        int playerX = playerPos.getX();
+        int playerY = playerPos.getY();
+
+        for (Villain v: villains) {
+            Coordinates villainPos = v.getCoordinates();
+            int villainX = villainPos.getX();
+            int villainY = villainPos.getY();
+            if (playerX == villainX && playerY == villainY)
+                return v;
+        }
+        return null;
     }
 
     public int getSize() {

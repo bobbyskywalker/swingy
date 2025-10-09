@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.controller;
 
 import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
@@ -8,6 +9,7 @@ import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.validation.MenuInput;
 import com.warsaw42.swingy.validation.MovementInput;
 import com.warsaw42.swingy.view.View;
+import com.warsaw42.swingy.villain.Villain;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -62,7 +64,6 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
             }
         }
     }
-
 
     /**
      * Handle hero creation input by validating and initializing the Player instance.
@@ -136,17 +137,38 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         player.setCoordinates(newPos);
     }
 
+    private void handleFightInput(Villain villain, final String normalized) {
+        Set<ConstraintViolation<FightInput>> violations =
+                VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            return;
+        }
+
+        FightInput fightInput = new FightInput(normalized);
+        String cmd = fightInput.getHeroFightCommand();
+        switch (cmd) {
+            case "run":
+                break;
+            case "fight":
+                break;
+            default:
+        }
+    }
+
     /**
      * Handle gameplay input during all game states.
      *
      * @param normalized the normalized input String
      * @param player     the player instance
      */
-    public void handleGameplayInput(final String normalized, Player player) {
+    public void handleGameplayInput(final String normalized, Player player, Map currentMap) {
         if (!player.isInFight())
             handleMovementInput(player, normalized);
-        // TODO: in fight controls and handler
-//        else
-//            handleFightInput();
+        Villain v = currentMap.isPlayerOnEnemyPos(player);
+        if (v != null)
+            handleFightInput(v, normalized);
     }
 }
