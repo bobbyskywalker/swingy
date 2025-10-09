@@ -1,6 +1,5 @@
 package com.warsaw42.swingy.controller;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
@@ -157,9 +156,11 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
             String cmd = fightInput.getHeroFightCommand();
             switch (cmd) {
                 case "RUN":
-                    System.out.println("HERO RUNNING");
-                    fightResolved = true;
-                    break;
+                    if (GamePanel.simPlayerRun()) {
+                        fightResolved = true;
+                        // TODO: return to the previous pos
+                        break;
+                    }
                 case "FIGHT":
                     fightResolved = true;
                     System.out.println("HERO FIGHT");

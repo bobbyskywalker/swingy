@@ -4,6 +4,8 @@ import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
 
+import java.util.Random;
+
 /**
  * The highest level interface for the game.
  * Serves as the MVC controller.
@@ -23,6 +25,8 @@ public class GamePanel {
     private static Player player;
     private static boolean mapInit = true;
     private static Map currentMap;
+
+    private static Random randomGen = new Random();
 
     public static void generateMap() {
         int playerLevel = player.getLevel();
@@ -69,6 +73,10 @@ public class GamePanel {
                     break;
             }
         }
+    }
+
+    public static boolean simPlayerRun() {
+        return randomGen.nextBoolean();
     }
 
     public static void setCurrentView(View currentView) {
