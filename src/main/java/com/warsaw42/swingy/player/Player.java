@@ -82,16 +82,22 @@ public class Player {
         if (item != null) {
             switch (item) {
                 case "SWORD":
-                    setWeaponEquipped(true);
-                    setAttackPower(attackPower + 10);
+                    if (!isWeaponEquipped()) {
+                        setWeaponEquipped(true);
+                        setAttackPower(attackPower + 10);
+                    }
                     break;
                 case "ARMOR":
-                    setArmorEquipped(true);
-                    setDefensePoints(defensePoints + 10);
+                    if (!isArmorEquipped()) {
+                        setArmorEquipped(true);
+                        setDefensePoints(defensePoints + 10);
+                    }
                     break;
                 case "HELM":
-                    setHelmEquipped(true);
-                    setHitPoints(hitPoints + 5);
+                    if (!isHelmEquipped()) {
+                        setHelmEquipped(true);
+                        setHitPoints(hitPoints + 5);
+                    }
                     break;
                 default:
             }

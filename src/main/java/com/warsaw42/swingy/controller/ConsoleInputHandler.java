@@ -35,7 +35,7 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
     }
 
     /**
-     * Handle menu input by validating & updating the game state if necessary.
+     * Handle menu input by validating and updating the game state if necessary.
      *
      * @param normalized the normalized input string
      */
@@ -61,9 +61,7 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
                 System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
                 System.exit(1);
             }
-            default -> {
-                break;
-            }
+            default -> { /**/ }
         }
     }
 

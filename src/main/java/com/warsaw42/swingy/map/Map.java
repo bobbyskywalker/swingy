@@ -32,10 +32,11 @@ public class Map {
     }
 
     private int scaleVillainPower(int heroLevel, double distance) {
-        int distanceFactor = (int) (distance / (size / 5.0));
+        int distanceFactor = (int) ((distance / (size / 5.0)) * 0.5);
         int randomness = rand.nextInt(3) - 1;
-        return Math.max(1, (heroLevel * 3) + distanceFactor + randomness);
+        return Math.max(1, (heroLevel * 4) + distanceFactor + randomness);
     }
+
 
     public void spawnVillains(final int heroLevel) {
         int numEnemies = (int) (size * size * 0.05) + heroLevel * 4;

@@ -95,32 +95,32 @@ public class GamePanel {
 
         int villainPower = villain.getPower();
 
-        double playerLuck = 0.8 + (randomGen.nextDouble() * 0.4);
-        double villainLuck = 0.8 + (randomGen.nextDouble() * 0.4);
+        double playerLuck = 0.85 + (randomGen.nextDouble() * 0.3);
+        double villainLuck = 0.85 + (randomGen.nextDouble() * 0.3);
 
-        double playerCombatPower = (playerAttack * 1.5 + playerDefense) * playerLevel * playerLuck;
-        double villainCombatPower = villainPower * 2.0 * villainLuck;
+        double playerCombatPower = (playerAttack * 1.3 + playerDefense * 0.8)
+                * Math.pow(playerLevel, 1.1) * playerLuck;
+        double villainCombatPower = villainPower * 2.4 * villainLuck;
 
-        // extra rand
-        playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
-        villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
+        playerCombatPower *= 0.8 + randomGen.nextDouble() * 0.4;
+        villainCombatPower *= 0.8 + randomGen.nextDouble() * 0.4;
 
-        System.out.printf(
-                "Fight breakdown: Hero %.2f vs Villain %.2f%n",
-                playerCombatPower, villainCombatPower
-        );
+        System.out.printf("Fight breakdown: Hero %.2f vs Villain %.2f%n",
+                playerCombatPower, villainCombatPower);
 
         return playerCombatPower >= villainCombatPower;
     }
 
+
     public static String simItemDrop() {
         final String[] options = {"SWORD", "ARMOR", "HELM"};
-        final int randomOption = randomGen.nextInt(20);
-        if (randomOption < options.length) {
-            return options[randomOption];
+        double dropChance = 0.15;
+        if (randomGen.nextDouble() < dropChance) {
+            return options[randomGen.nextInt(options.length)];
         }
         return null;
     }
+
 
     public static void levelPlayerUp() {
         int newLevel = player.getLevel() + 1;
@@ -135,17 +135,18 @@ public class GamePanel {
         int heroLevel = player.getLevel();
         int villainPower = villain.getPower();
 
-        int baseXP = villainPower * 100;
-        double levelRatio = (double) villainPower / heroLevel;
+        double baseXP = villainPower * 40.0;
 
+        double levelRatio = (double) villainPower / heroLevel;
         double xp = baseXP * levelRatio;
 
         xp *= (0.9 + randomGen.nextDouble() * 0.2);
 
-        xp = Math.max(50, xp);
+        xp = Math.max(20, xp);
 
         return (int) xp;
     }
+
 
 
     public static void setCurrentView(View currentView) {
