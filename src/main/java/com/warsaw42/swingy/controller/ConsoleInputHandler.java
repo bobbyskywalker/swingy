@@ -141,10 +141,16 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
         if (GamePanel.simFight(player, villain)) {
             String item = GamePanel.simItemDrop();
             if (item != null) {
-                System.out.println(AnsiCodes.GREEN + "You got a" + item + "!" + AnsiCodes.RESET);
+                System.out.println(AnsiCodes.CYAN + "You received a " + item + "!" + AnsiCodes.RESET);
                 player.tryEquip(item);
             }
-            System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained X experience." + AnsiCodes.RESET);
+            int xp = GamePanel.calcRewardXP(villain);
+            System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained " + xp + " experience." + AnsiCodes.RESET);
+            player.setCurrentXP(player.getCurrentXP() + xp);
+            if (player.getCurrentXP() >= player.getRequiredXP()) {
+                GamePanel.levelPlayerUp();
+                System.out.println(AnsiCodes.PURPLE + "Congratulations! You reached level " + player.getLevel() + "!" + AnsiCodes.RESET);
+            }
             currentMap.getVillains().remove(villain);
         } else {
             System.out.println(AnsiCodes.RED + "Defeat! You lose one HP point." + AnsiCodes.RESET);

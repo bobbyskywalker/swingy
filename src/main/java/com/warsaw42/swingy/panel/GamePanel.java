@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.panel;
 
+import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
@@ -33,6 +34,7 @@ public class GamePanel {
         int playerLevel = player.getLevel();
         int mapSize = (playerLevel - 1) * 5 + 10 - (playerLevel % 2);
         currentMap = new Map(mapSize);
+        player.setCoordinates(new Coordinates(mapSize / 2, mapSize / 2));
         currentMap.spawnVillains(playerLevel);
     }
 
@@ -123,12 +125,28 @@ public class GamePanel {
     public static void levelPlayerUp() {
         int newLevel = player.getLevel() + 1;
         player.setLevel(newLevel);
-        player.setCurrentXP(0);
         int prod = (newLevel - 1) * (newLevel - 1);
         int newXP = newLevel * 1000 + prod * 450;
         player.setRequiredXP(newXP);
         generateMap();
     }
+
+    public static int calcRewardXP(Villain villain) {
+        int heroLevel = player.getLevel();
+        int villainPower = villain.getPower();
+
+        int baseXP = villainPower * 100;
+        double levelRatio = (double) villainPower / heroLevel;
+
+        double xp = baseXP * levelRatio;
+
+        xp *= (0.9 + randomGen.nextDouble() * 0.2);
+
+        xp = Math.max(50, xp);
+
+        return (int) xp;
+    }
+
 
     public static void setCurrentView(View currentView) {
         GamePanel.currentView = currentView;
