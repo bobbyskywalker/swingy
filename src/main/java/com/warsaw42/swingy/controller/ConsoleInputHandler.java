@@ -139,12 +139,17 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
 
     private void simulateFight(Player player, Villain villain, Coordinates prevPos, Map currentMap) {
         if (GamePanel.simFight(player, villain)) {
-            // TODO: simulate item drop and increase XP
+            String item = GamePanel.simItemDrop();
+            if (item != null) {
+                System.out.println(AnsiCodes.GREEN + "You got a" + item + "!" + AnsiCodes.RESET);
+                player.tryEquip(item);
+            }
             System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained X experience." + AnsiCodes.RESET);
             currentMap.getVillains().remove(villain);
         } else {
             System.out.println(AnsiCodes.RED + "Defeat! You lose one HP point." + AnsiCodes.RESET);
             player.setCoordinates(prevPos);
+            player.setHitPoints(player.getHitPoints() - 1);
         }
     }
 

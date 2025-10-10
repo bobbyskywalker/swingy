@@ -111,6 +111,24 @@ public class GamePanel {
         return playerCombatPower >= villainCombatPower;
     }
 
+    public static String simItemDrop() {
+        final String[] options = {"SWORD", "ARMOR", "HELM"};
+        final int randomOption = randomGen.nextInt(20);
+        if (randomOption < options.length) {
+            return options[randomOption];
+        }
+        return null;
+    }
+
+    public static void levelPlayerUp() {
+        int newLevel = player.getLevel() + 1;
+        player.setLevel(newLevel);
+        player.setCurrentXP(0);
+        int prod = (newLevel - 1) * (newLevel - 1);
+        int newXP = newLevel * 1000 + prod * 450;
+        player.setRequiredXP(newXP);
+        generateMap();
+    }
 
     public static void setCurrentView(View currentView) {
         GamePanel.currentView = currentView;

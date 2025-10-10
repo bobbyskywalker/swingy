@@ -78,6 +78,26 @@ public class Player {
         coordinates.setY(coordinates.getY() + valY);
     }
 
+    public void tryEquip(final String item) {
+        if (item != null) {
+            switch (item) {
+                case "SWORD":
+                    setWeaponEquipped(true);
+                    setAttackPower(attackPower + 10);
+                    break;
+                case "ARMOR":
+                    setArmorEquipped(true);
+                    setDefensePoints(defensePoints + 10);
+                    break;
+                case "HELM":
+                    setHelmEquipped(true);
+                    setHitPoints(hitPoints + 5);
+                    break;
+                default:
+            }
+        }
+    }
+
     public int getLevel() {
         return level;
     }
