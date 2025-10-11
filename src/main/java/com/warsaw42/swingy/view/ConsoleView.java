@@ -70,11 +70,11 @@ public class ConsoleView implements View {
     private void displayPlayerStats(Player player, Map currentMap) {
         System.out.println(AnsiCodes.PURPLE + player.getName() + ", the " + player.getClassType() + AnsiCodes.RESET);
         System.out.println(AnsiCodes.GREEN + "LEVEL " + player.getLevel() + " (" + player.getCurrentXP() + " / " + player.getRequiredXP() + "XP)" + AnsiCodes.RESET);
-        String weaponBonus = player.isWeaponEquipped() ? "(Sword)" : "";
+        String weaponBonus = player.isWeaponEquipped() ? " (Sword)" : "";
         System.out.println(AnsiCodes.CYAN + "Attack: " + player.getAttackPower() + weaponBonus + AnsiCodes.RESET);
-        String armorBonus = player.isArmorEquipped() ? "+(Armor)" : "";
+        String armorBonus = player.isArmorEquipped() ? " (Armor)" : "";
         System.out.println(AnsiCodes.CYAN + "Defense: " + player.getDefensePoints() + armorBonus + AnsiCodes.RESET);
-        String helmBonus = player.isArmorEquipped() ? "(Helm)" : "";
+        String helmBonus = player.isHelmEquipped() ? "(Helm)" : "";
         System.out.println(AnsiCodes.CYAN + "HP: " + player.getHitPoints() + helmBonus + AnsiCodes.RESET);
         Coordinates coords = player.getCoordinates();
         System.out.println(AnsiCodes.BOLD + "CURRENT MAP SIZE: " + currentMap.getSize() + " | " + "HERO POSITION: " + coords.getX() + ", " + coords.getY());

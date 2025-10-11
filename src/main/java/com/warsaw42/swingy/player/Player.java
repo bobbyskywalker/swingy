@@ -78,25 +78,39 @@ public class Player {
         coordinates.setY(coordinates.getY() + valY);
     }
 
+    private int scaledStatBonus(String itemType, int heroLevel) {
+        int scale = (int) Math.round(Math.sqrt(heroLevel + 1) * 2);
+
+        switch (itemType) {
+            case "SWORD": return 2 + scale;
+            case "ARMOR": return 2 + scale;
+            case "HELM":  return 1 + scale;
+            default: return 0;
+        }
+    }
+
     public void tryEquip(final String item) {
+
+        int bonus = scaledStatBonus(item, level);
+
         if (item != null) {
             switch (item) {
                 case "SWORD":
                     if (!isWeaponEquipped()) {
                         setWeaponEquipped(true);
-                        setAttackPower(attackPower + 10);
+                        setAttackPower(attackPower + bonus);
                     }
                     break;
                 case "ARMOR":
                     if (!isArmorEquipped()) {
                         setArmorEquipped(true);
-                        setDefensePoints(defensePoints + 10);
+                        setDefensePoints(defensePoints + bonus);
                     }
                     break;
                 case "HELM":
                     if (!isHelmEquipped()) {
                         setHelmEquipped(true);
-                        setHitPoints(hitPoints + 5);
+                        setHitPoints(hitPoints + bonus);
                     }
                     break;
                 default:

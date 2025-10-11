@@ -92,18 +92,23 @@ public class GamePanel {
         int playerAttack = player.getAttackPower();
         int playerDefense = player.getDefensePoints();
         int playerLevel = player.getLevel();
-
         int villainPower = villain.getPower();
 
-        double playerLuck = 0.85 + (randomGen.nextDouble() * 0.3);
-        double villainLuck = 0.85 + (randomGen.nextDouble() * 0.3);
+        double playerLuck = 0.9 + randomGen.nextDouble() * 0.2;
+        double villainLuck = 0.9 + randomGen.nextDouble() * 0.2;
 
-        double playerCombatPower = (playerAttack * 1.3 + playerDefense * 0.8)
-                * Math.pow(playerLevel, 1.1) * playerLuck;
-        double villainCombatPower = villainPower * 2.4 * villainLuck;
+        // steady growth as they call it
+        double playerScaling = 1.1 + (playerLevel * 0.10);
+        double playerCombatPower = ((playerAttack * 1.1) + (playerDefense * 0.9))
+                * playerScaling * playerLuck;
 
-        playerCombatPower *= 0.8 + randomGen.nextDouble() * 0.4;
-        villainCombatPower *= 0.8 + randomGen.nextDouble() * 0.4;
+        // villain growth
+        double villainScaling = 1.6 + (playerLevel * 0.15);
+        double villainCombatPower = villainPower * villainScaling * villainLuck;
+
+        // unpredictability ;)
+        playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
+        villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
 
         System.out.printf("Fight breakdown: Hero %.2f vs Villain %.2f%n",
                 playerCombatPower, villainCombatPower);
@@ -121,30 +126,37 @@ public class GamePanel {
         return null;
     }
 
-
     public static void levelPlayerUp() {
         int newLevel = player.getLevel() + 1;
         player.setLevel(newLevel);
-        int prod = (newLevel - 1) * (newLevel - 1);
-        int newXP = newLevel * 1000 + prod * 450;
+
+        int newXP = newLevel * 1000 + (newLevel - 1) * (newLevel - 1) * 450;
         player.setRequiredXP(newXP);
+
+        player.setAttackPower(player.getAttackPower() + 3);
+        player.setDefensePoints(player.getDefensePoints() + 3);
+        player.setHitPoints(player.getHitPoints() + 3);
+
         generateMap();
     }
+
 
     public static int calcRewardXP(Villain villain) {
         int heroLevel = player.getLevel();
         int villainPower = villain.getPower();
 
-        double baseXP = villainPower * 40.0;
+        int xpNext = (heroLevel + 1) * 1000 + heroLevel * heroLevel * 450;
+        int xpCurrent = heroLevel * 1000 + (heroLevel - 1) * (heroLevel - 1) * 450;
+        int xpGap = xpNext - xpCurrent;
 
-        double levelRatio = (double) villainPower / heroLevel;
-        double xp = baseXP * levelRatio;
+        // ~(level + 1) fights to level up
+        double baseXP = xpGap / (double) (heroLevel + 1);
 
-        xp *= (0.9 + randomGen.nextDouble() * 0.2);
+        double difficultyFactor = Math.min(1.5, (double) villainPower / (heroLevel * 3.5));
 
-        xp = Math.max(20, xp);
+        double xp = baseXP * difficultyFactor * (0.9 + randomGen.nextDouble() * 0.2);
 
-        return (int) xp;
+        return (int) Math.max(20, xp);
     }
 
 
