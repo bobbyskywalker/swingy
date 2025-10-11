@@ -19,7 +19,8 @@ public class GamePanel {
         HERO_CREATION,
         HERO_SELECTION,
         GAMEPLAY,
-        GAME_OVER
+        GAME_OVER,
+        GAME_WON
     }
     private static boolean running = true;
     private static GameState currentGameState = GameState.MENU;
@@ -51,12 +52,26 @@ public class GamePanel {
             generateMap();
             mapInit = false;
         }
+
+        if (player.getHitPoints() <= 0) {
+            currentGameState = GameState.GAME_OVER;
+            return;
+        }
+
+        Coordinates playerPos = player.getCoordinates();
+        int playerX = playerPos.getX();
+        int playerY = playerPos.getY();
+        if (playerX == 0 || playerY == 0 || playerY == currentMap.getSize() || playerX == currentMap.getSize()) {
+            currentGameState = GameState.GAME_OVER;
+            return;
+        }
+
         currentMap.printMap(player.getCoordinates());
         currentView.runGame(player, currentMap);
     }
 
     /**
-     * The game state handler, delegates the logic to the currently selected View instance.
+     * The game state handler delegates the logic to the currently selected View instance.
      */
     public static void handleGameState() {
         while (running) {
@@ -71,6 +86,10 @@ public class GamePanel {
                     break;
                 case GAMEPLAY:
                     runGame();
+                    break;
+                case GAME_OVER:
+                    break;
+                case GAME_WON:
                     break;
                 default:
                     break;
