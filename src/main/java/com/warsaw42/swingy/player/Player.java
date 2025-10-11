@@ -79,7 +79,7 @@ public class Player {
     }
 
     private int scaledStatBonus(String itemType, int heroLevel) {
-        int scale = (int) Math.round(Math.sqrt(heroLevel + 1) * 2);
+        int scale = (int) Math.round(Math.sqrt(heroLevel + 1.0) * 2.0);
 
         switch (itemType) {
             case "SWORD": return 2 + scale;

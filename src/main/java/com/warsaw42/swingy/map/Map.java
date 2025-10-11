@@ -32,7 +32,6 @@ public class Map {
         return (int) Math.max(1, base * distFactor * randFactor);
     }
 
-
     public void spawnVillains(final int heroLevel) {
         int center = size / 2;
 

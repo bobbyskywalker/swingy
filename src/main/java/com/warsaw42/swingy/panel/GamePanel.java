@@ -116,7 +116,6 @@ public class GamePanel {
         return playerCombatPower >= villainCombatPower;
     }
 
-
     public static String simItemDrop() {
         final String[] options = {"SWORD", "ARMOR", "HELM"};
         double dropChance = 0.15;
@@ -152,14 +151,12 @@ public class GamePanel {
         // ~(level + 1) fights to level up
         double baseXP = xpGap / (double) (heroLevel + 1);
 
-        double difficultyFactor = Math.min(1.5, (double) villainPower / (heroLevel * 3.5));
+        double difficultyFactor = Math.min(1.5, villainPower / (heroLevel * 3.5));
 
         double xp = baseXP * difficultyFactor * (0.9 + randomGen.nextDouble() * 0.2);
 
         return (int) Math.max(20, xp);
     }
-
-
 
     public static void setCurrentView(View currentView) {
         GamePanel.currentView = currentView;
