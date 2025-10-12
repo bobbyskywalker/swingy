@@ -80,8 +80,27 @@ public class ConsoleView implements View {
         System.out.println(AnsiCodes.BOLD + "CURRENT MAP SIZE: " + currentMap.getSize() + " | " + "HERO POSITION: " + coords.getX() + ", " + coords.getY());
     }
 
+    private void displayMap(Player player, Map currentMap) {
+        final int mapSize = currentMap.getSize();
+        final Coordinates playerPos = player.getCoordinates();
+        final int pX = playerPos.getX();
+        final int pY = playerPos.getY();
+
+        for (int y = 0; y < mapSize; y++) {
+            for (int x = 0; x < mapSize; x++) {
+                if (pY == y && pX == x) {
+                    System.out.print("H ");
+                } else {
+                    System.out.print(". ");
+                }
+            }
+            System.out.println();
+        }
+    }
+
     @Override
     public void runGame(Player player, Map currentMap) {
+        displayMap(player, currentMap);
         displayPlayerStats(player, currentMap);
         getInput(player, currentMap);
     }

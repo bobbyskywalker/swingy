@@ -29,7 +29,7 @@ public class GamePanel {
     private static boolean mapInit = true;
     private static Map currentMap;
 
-    private static Random randomGen = new Random();
+    private static final Random randomGen = new Random();
 
     public static void generateMap() {
         int playerLevel = player.getLevel();
@@ -65,31 +65,21 @@ public class GamePanel {
             currentGameState = GameState.GAME_WON;
             return;
         }
-
-        currentMap.printMap(player.getCoordinates());
         currentView.runGame(player, currentMap);
     }
 
-    private static void runGameWon() {
-        try {
-            currentView.runGameWon(player);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+    private static void runGameWon() throws InterruptedException {
+        currentView.runGameWon(player);
     }
 
-    private static void runGameOver() {
-        try {
-            currentView.runGameOver(player);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+    private static void runGameOver() throws InterruptedException {
+        currentView.runGameOver(player);
     }
 
     /**
      * The game state handler delegates the logic to the currently selected View instance.
      */
-    public static void handleGameState() {
+    public static void handleGameState() throws InterruptedException {
         while (running) {
             switch (currentGameState) {
                 case MENU:

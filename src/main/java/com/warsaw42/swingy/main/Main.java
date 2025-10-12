@@ -24,6 +24,10 @@ public class Main {
                 break;
         }
         GamePanel.setCurrentView(currentView);
-        GamePanel.handleGameState();
+        try {
+            GamePanel.handleGameState();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

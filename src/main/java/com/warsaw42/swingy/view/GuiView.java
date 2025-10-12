@@ -6,6 +6,7 @@ import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.menu.HeroCreationMenu;
 import com.warsaw42.swingy.ui.menu.MainMenu;
+import com.warsaw42.swingy.ui.play.PlayWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -23,6 +24,7 @@ public class GuiView implements View {
     JPanel cards = new JPanel(new CardLayout());
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
+    PlayWindow playWindow = new PlayWindow();
 
     public GuiView() {
         initUI();
@@ -56,7 +58,9 @@ public class GuiView implements View {
     }
 
     @Override
-    public void runGame(Player player, Map currentMap) {}
+    public void runGame(Player player, Map currentMap) {
+        ((CardLayout) cards.getLayout()).show(cards, "GAMEPLAY VIEW");
+    }
 
     @Override
     public void runGameWon(Player player) throws InterruptedException {
