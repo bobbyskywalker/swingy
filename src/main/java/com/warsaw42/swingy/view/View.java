@@ -9,12 +9,7 @@ public interface View {
     void drawMenu();
     void runHeroCreation();
     void runGame(Player player, Map currentMap);
-    void renderMap();
-    void displayHUD();
-    void update();
-    void updateMap();
-    void updateHUD();
-    void displayMessages();
-    void updateMessages();
+    void runGameWon(Player player) throws InterruptedException;
+    void runGameOver(Player player) throws InterruptedException;
     void updateGameStateOffInput(GamePanel.GameState newState); // Note: to be called by the controller
 }

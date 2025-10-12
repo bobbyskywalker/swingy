@@ -87,38 +87,21 @@ public class ConsoleView implements View {
     }
 
     @Override
-    public void renderMap() {
-
+    public void runGameWon(Player player) throws InterruptedException {
+        System.out.println(AnsiCodes.BOLD + "After years of journey " + player.getName() + " has finally reached his new home....." + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.GREEN + "Congratulations! You have completed the game." + AnsiCodes.RESET);
+        System.out.println("Credits: https://github.com/bobbyskywalker");
+        Thread.sleep(6000);
+        updateGameStateOffInput(GamePanel.GameState.MENU);
     }
 
     @Override
-    public void displayHUD() {
-
-    }
-
-    @Override
-    public void update() {
-
-    }
-
-    @Override
-    public void updateMap() {
-
-    }
-
-    @Override
-    public void updateHUD() {
-
-    }
-
-    @Override
-    public void displayMessages() {
-
-    }
-
-    @Override
-    public void updateMessages() {
-
+    public void runGameOver(Player player) throws InterruptedException {
+        System.out.println(AnsiCodes.BOLD + "Unfortunately, " + player.getName() + " has fallen into the void of eternity...." + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.RED + "GAME OVER" + AnsiCodes.RESET);
+        System.out.println("Credits: https://github.com/bobbyskywalker");
+        Thread.sleep(6000);
+        updateGameStateOffInput(GamePanel.GameState.MENU);
     }
 
     @Override

@@ -61,13 +61,29 @@ public class GamePanel {
         Coordinates playerPos = player.getCoordinates();
         int playerX = playerPos.getX();
         int playerY = playerPos.getY();
-        if (playerX == 0 || playerY == 0 || playerY == currentMap.getSize() || playerX == currentMap.getSize()) {
-            currentGameState = GameState.GAME_OVER;
+        if (playerX == 0 || playerY == 0 || playerY == currentMap.getSize() - 1 || playerX == currentMap.getSize() - 1) {
+            currentGameState = GameState.GAME_WON;
             return;
         }
 
         currentMap.printMap(player.getCoordinates());
         currentView.runGame(player, currentMap);
+    }
+
+    private static void runGameWon() {
+        try {
+            currentView.runGameWon(player);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void runGameOver() {
+        try {
+            currentView.runGameOver(player);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -88,8 +104,12 @@ public class GamePanel {
                     runGame();
                     break;
                 case GAME_OVER:
+                    runGameOver();
+                    mapInit = true;
                     break;
                 case GAME_WON:
+                    runGameWon();
+                    mapInit = true;
                     break;
                 default:
                     break;

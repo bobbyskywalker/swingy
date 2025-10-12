@@ -59,25 +59,14 @@ public class GuiView implements View {
     public void runGame(Player player, Map currentMap) {}
 
     @Override
-    public void renderMap() { }
+    public void runGameWon(Player player) throws InterruptedException {
+
+    }
 
     @Override
-    public void displayHUD() { }
+    public void runGameOver(Player player) throws InterruptedException {
 
-    @Override
-    public void update() { }
-
-    @Override
-    public void updateMap() { }
-
-    @Override
-    public void updateHUD() { }
-
-    @Override
-    public void displayMessages() { }
-
-    @Override
-    public void updateMessages() { }
+    }
 
     @Override
     public void updateGameStateOffInput(GamePanel.GameState newState) {
