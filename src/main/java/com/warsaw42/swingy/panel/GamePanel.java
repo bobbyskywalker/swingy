@@ -108,14 +108,14 @@ public class GamePanel {
     }
 
     /**
-     * @return true means successful run, false means fight
+     * @return true means a successful run, false means fight
      */
     public static boolean simPlayerRun() {
         return randomGen.nextBoolean();
     }
 
     /**
-     * @return true means fight won, false - lost
+     * @return true means a fight won, false - lost
      */
     public static boolean simFight(Player player, Villain villain) {
         int playerAttack = player.getAttackPower();
@@ -197,6 +197,14 @@ public class GamePanel {
 
     public static void setCurrentGameState(GameState newGameState) {
         currentGameState = newGameState;
+    }
+
+    public static Map getCurrentMap() {
+        return currentMap;
+    }
+
+    public static Player getPlayer() {
+        return player;
     }
 
     public static void setPlayer(Player newPlayer) {

@@ -25,7 +25,7 @@ public class GuiView implements View {
     JPanel cards = new JPanel(new CardLayout());
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
-    PlayWindow playWindow = new PlayWindow(this, menuID.PLAY_WINDOW);
+    PlayWindow playWindow = null;
 
     public GuiView() {
         initUI();
@@ -55,11 +55,15 @@ public class GuiView implements View {
     public void runHeroCreation() {
         ((CardLayout) cards.getLayout()).show(cards, "HERO_CREATION_MENU");
         heroCreationMenu.requestFocusInWindow();
-        heroCreationMenu.repaint();
     }
 
     @Override
     public void runGame(Player player, Map currentMap) {
+        if (playWindow == null) {
+            playWindow = new PlayWindow(this, menuID.PLAY_WINDOW, GamePanel.getPlayer(), GamePanel.getCurrentMap());
+            cards.add(playWindow, "PLAY_WINDOW");
+        }
+
         ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
         playWindow.requestFocusInWindow();
         playWindow.repaint();

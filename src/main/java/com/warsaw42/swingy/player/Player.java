@@ -81,40 +81,37 @@ public class Player {
     private int scaledStatBonus(String itemType, int heroLevel) {
         int scale = (int) Math.round(Math.sqrt(heroLevel + 1.0) * 2.0);
 
-        switch (itemType) {
-            case "SWORD": return 2 + scale;
-            case "ARMOR": return 2 + scale;
-            case "HELM":  return 1 + scale;
-            default: return 0;
-        }
+        return switch (itemType) {
+            case "SWORD", "ARMOR" -> 2 + scale;
+            case "HELM" -> 1 + scale;
+            default -> 0;
+        };
     }
 
     public void tryEquip(final String item) {
 
         int bonus = scaledStatBonus(item, level);
 
-        if (item != null) {
-            switch (item) {
-                case "SWORD":
-                    if (!isWeaponEquipped()) {
-                        setWeaponEquipped(true);
-                        setAttackPower(attackPower + bonus);
-                    }
-                    break;
-                case "ARMOR":
-                    if (!isArmorEquipped()) {
-                        setArmorEquipped(true);
-                        setDefensePoints(defensePoints + bonus);
-                    }
-                    break;
-                case "HELM":
-                    if (!isHelmEquipped()) {
-                        setHelmEquipped(true);
-                        setHitPoints(hitPoints + bonus);
-                    }
-                    break;
-                default:
-            }
+        switch (item) {
+            case "SWORD":
+                if (!isWeaponEquipped()) {
+                    setWeaponEquipped(true);
+                    setAttackPower(attackPower + bonus);
+                }
+                break;
+            case "ARMOR":
+                if (!isArmorEquipped()) {
+                    setArmorEquipped(true);
+                    setDefensePoints(defensePoints + bonus);
+                }
+                break;
+            case "HELM":
+                if (!isHelmEquipped()) {
+                    setHelmEquipped(true);
+                    setHitPoints(hitPoints + bonus);
+                }
+                break;
+            default:
         }
     }
 

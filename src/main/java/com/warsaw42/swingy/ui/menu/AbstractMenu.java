@@ -20,7 +20,7 @@ public abstract class AbstractMenu extends JPanel {
     protected static final Color BACKGROUND_COLOR = new Color(29, 51, 79);
     protected static final Color TITLE_COLOR = new Color(0, 0, 0, 100);
     protected int selectedOption = 0;
-    protected transient GuiView viewRef = null; // NOTE: to be assigned in the constructor
+    protected transient GuiView viewRef = null;
 
     protected AbstractMenu(GuiView pViewRef, GuiView.menuID pMenuID) {
         viewRef = pViewRef;
