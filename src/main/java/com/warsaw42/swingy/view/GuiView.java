@@ -14,7 +14,8 @@ import java.awt.*;
 public class GuiView implements View {
     public enum menuID {
         MAIN_MENU,
-        HERO_CREATION_MENU
+        HERO_CREATION_MENU,
+        PLAY_WINDOW,
     }
 
     private static final int SCREEN_WIDTH = 800;
@@ -24,7 +25,7 @@ public class GuiView implements View {
     JPanel cards = new JPanel(new CardLayout());
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
-    PlayWindow playWindow = new PlayWindow();
+    PlayWindow playWindow = new PlayWindow(this, menuID.PLAY_WINDOW);
 
     public GuiView() {
         initUI();
@@ -59,7 +60,9 @@ public class GuiView implements View {
 
     @Override
     public void runGame(Player player, Map currentMap) {
-        ((CardLayout) cards.getLayout()).show(cards, "GAMEPLAY VIEW");
+        ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
+        playWindow.requestFocusInWindow();
+        playWindow.repaint();
     }
 
     @Override
