@@ -19,8 +19,10 @@ public class PlayWindow extends AbstractMenu {
     private final transient Player player;
     private final transient Map currentMap;
 
-    JTextArea inputBox = new JTextArea(10, 10);
-    JScrollPane scrollBox = new JScrollPane(inputBox);
+    private final JTextArea inputBox = new JTextArea(10, 10);
+    private final JScrollPane scrollBox = new JScrollPane(inputBox);
+
+    private int lastInputPosition = 0;
 
     // fonts
     private static final Font MAP_FONT = new Font("Serif", Font.BOLD, 18);
@@ -263,7 +265,11 @@ public class PlayWindow extends AbstractMenu {
                 BorderFactory.createEmptyBorder(5, 5, 5, 5)
         ));
         inputBox.requestFocusInWindow();
-        inputBox.append("\n>");
+
+        if (inputBox.getText().isEmpty()) {
+            inputBox.append("> ");
+            lastInputPosition = inputBox.getText().length();
+        }
     }
 
     protected void drawMenuComponents(Graphics2D g2) {
@@ -278,5 +284,13 @@ public class PlayWindow extends AbstractMenu {
 
     public JTextArea getInputBox() {
         return inputBox;
+    }
+
+    public int getLastInputPosition() {
+        return lastInputPosition;
+    }
+
+    public void setLastInputPosition(int pos) {
+        this.lastInputPosition = pos;
     }
 }
