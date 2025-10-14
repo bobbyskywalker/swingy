@@ -26,7 +26,6 @@ public class GuiView implements View {
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
     PlayWindow playWindow = null;
-    boolean tmp = true;
 
     public GuiView() {
         initUI();
