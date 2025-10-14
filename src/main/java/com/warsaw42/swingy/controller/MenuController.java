@@ -1,11 +1,14 @@
 package com.warsaw42.swingy.controller;
 
+import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.GuiView;
+import com.warsaw42.swingy.villain.Villain;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -122,12 +125,34 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
+    private void handleMovementInput(Player player, final String input) {
+
+    }
+
+    private void handleFightInput(Villain v, Player player, Coordinates prevPos, Map currentMap) {
+
+    }
+
+    private void handleGameplayInput(final String input) {
+        Player player = GamePanel.getPlayer();
+        Map currentMap = GamePanel.getCurrentMap();
+        Coordinates pos = player.getCoordinates();
+        Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
+
+        if (!player.isInFight())
+            handleMovementInput(player, input);
+        Villain v = currentMap.isPlayerOnEnemyPos(player);
+        if (v != null)
+            handleFightInput(v, player, prevPos, currentMap);
+    }
+
     private void handleInputBox(int keyCode) {
         JTextArea inputBox = ((PlayWindow) menuRef).getInputBox();
 
         if (keyCode == KeyEvent.VK_ENTER) {
             String input = inputBox.getText().trim();
-            inputBox.setText("");
+            handleGameplayInput(input);
+            inputBox.setCaretPosition(inputBox.getDocument().getLength());
             menuRef.repaint();
         }
     }

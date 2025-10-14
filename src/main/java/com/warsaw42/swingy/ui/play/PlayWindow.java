@@ -68,7 +68,9 @@ public class PlayWindow extends AbstractMenu {
 
         setLayout(null);
         inputBox.setEditable(true);
-        this.add(inputBox);
+        inputBox.setLineWrap(true);
+        inputBox.setWrapStyleWord(true);
+        this.add(scrollBox);
 
         inputBox.addKeyListener(new KeyAdapter() {
             @Override
@@ -251,16 +253,17 @@ public class PlayWindow extends AbstractMenu {
         int inputWidth = getWidth() / 2;
         int inputHeight = getHeight() / 2 - 40;
 
-        inputBox.setBounds(inputX, inputY, inputWidth, inputHeight);
+        scrollBox.setBounds(inputX, inputY, inputWidth, inputHeight);
         inputBox.setBackground(INPUT_BG_COLOR);
         inputBox.setForeground(INPUT_FG_COLOR);
         inputBox.setCaretColor(CARET_COLOR);
         inputBox.setFont(INPUT_FONT);
-        inputBox.setBorder(BorderFactory.createCompoundBorder(
+        scrollBox.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(218, 165, 32), 2),
                 BorderFactory.createEmptyBorder(5, 5, 5, 5)
         ));
         inputBox.requestFocusInWindow();
+        inputBox.append("\n>");
     }
 
     protected void drawMenuComponents(Graphics2D g2) {
