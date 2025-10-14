@@ -7,21 +7,20 @@ import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.coordinates.Coordinates;
 
 import javax.imageio.ImageIO;
+import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
-
-/* TODO
-    * Input Panel
-    * Change the repaint() call to happen on event
-    * Refactor the menus to contain appropriate macros for colors and fonts
-* */
 
 public class PlayWindow extends AbstractMenu {
 
     private final transient Player player;
     private final transient Map currentMap;
+
+    JTextArea inputBox = new JTextArea(10, 10);
+    JScrollPane scrollBox = new JScrollPane(inputBox);
 
     // fonts
     private static final Font MAP_FONT = new Font("Serif", Font.BOLD, 18);
@@ -33,6 +32,7 @@ public class PlayWindow extends AbstractMenu {
     private static final Font XP_FONT = new Font("SansSerif", Font.PLAIN, 12);
     private static final Font STAT_FONT = new Font("SansSerif", Font.BOLD, 13);
     private static final Font POS_FONT = new Font("SansSerif", Font.ITALIC, 11);
+    private static final Font INPUT_FONT = new Font("Monospaced", Font.PLAIN, 12);
 
     // map colors
     private static final Color MAP_BORDER_CELL_COLOR = new Color(139, 69, 19, 180);
@@ -56,10 +56,38 @@ public class PlayWindow extends AbstractMenu {
     private static final Color STATS_HP_COLOR = new Color(50, 205, 50);
     private static final Color STATS_POSITION_COLOR = new Color(169, 169, 169);
 
+    // input box colors
+    private static final Color INPUT_BG_COLOR = new Color(25, 15, 35, 220);
+    private static final Color INPUT_FG_COLOR = new Color(180, 255, 180);
+    private static final Color CARET_COLOR = new Color(255, 215, 0);
+
     public PlayWindow(GuiView pViewRef, GuiView.menuID pMenuID, Player pPlayer, Map pCurrentMap) {
         super(pViewRef, pMenuID);
         player = pPlayer;
         currentMap = pCurrentMap;
+
+        setLayout(null);
+        inputBox.setEditable(true);
+        this.add(inputBox);
+
+        inputBox.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    e.consume();
+                    for (KeyListener listener : PlayWindow.this.getKeyListeners()) {
+                        listener.keyPressed(e);
+                    }
+                }
+            }
+        });
+
+        this.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                inputBox.requestFocusInWindow();
+            }
+        });
     }
 
     private BufferedImage loadArchetypeImage() {
@@ -217,7 +245,23 @@ public class PlayWindow extends AbstractMenu {
         g2.drawString("Position: (" + coords.getX() + ", " + coords.getY() + ")", statsX, statsY);
     }
 
-    private void drawInputBox() {}
+    private void drawInputBox() {
+        int inputX = getWidth() / 4;
+        int inputY = getHeight() / 2 + 20;
+        int inputWidth = getWidth() / 2;
+        int inputHeight = getHeight() / 2 - 40;
+
+        inputBox.setBounds(inputX, inputY, inputWidth, inputHeight);
+        inputBox.setBackground(INPUT_BG_COLOR);
+        inputBox.setForeground(INPUT_FG_COLOR);
+        inputBox.setCaretColor(CARET_COLOR);
+        inputBox.setFont(INPUT_FONT);
+        inputBox.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(218, 165, 32), 2),
+                BorderFactory.createEmptyBorder(5, 5, 5, 5)
+        ));
+        inputBox.requestFocusInWindow();
+    }
 
     protected void drawMenuComponents(Graphics2D g2) {
         drawMap(g2);
@@ -227,5 +271,9 @@ public class PlayWindow extends AbstractMenu {
 
     public String[] getMenuOptions() {
         return new String[0];
+    }
+
+    public JTextArea getInputBox() {
+        return inputBox;
     }
 }

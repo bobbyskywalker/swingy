@@ -26,6 +26,7 @@ public class GuiView implements View {
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
     PlayWindow playWindow = null;
+    boolean tmp = true;
 
     public GuiView() {
         initUI();
@@ -62,11 +63,10 @@ public class GuiView implements View {
         if (playWindow == null) {
             playWindow = new PlayWindow(this, menuID.PLAY_WINDOW, GamePanel.getPlayer(), GamePanel.getCurrentMap());
             cards.add(playWindow, "PLAY_WINDOW");
+            ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
+            playWindow.requestFocusInWindow();
+            playWindow.repaint();
         }
-
-        ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
-        playWindow.requestFocusInWindow();
-        playWindow.repaint();
     }
 
     @Override

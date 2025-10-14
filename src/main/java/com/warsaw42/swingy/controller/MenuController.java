@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.controller;
 
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
+import com.warsaw42.swingy.ui.play.PlayWindow;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
@@ -16,7 +17,7 @@ import java.awt.event.KeyListener;
 import java.util.Set;
 
 /**
- * Key Input based Menu controller.
+ * Key Input-based Menu controller.
  * DESIGNED FOR GUI VIEW
  */
 public record MenuController(AbstractMenu menuRef) implements KeyListener {
@@ -57,7 +58,7 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
      * @param keyCode    the key code
      * @param numOptions the number of available options in the main menu
      */
-    public void handleMainMenuInput(final int keyCode, final int numOptions) {
+    private void handleMainMenuInput(final int keyCode, final int numOptions) {
         switch (keyCode) {
             case KeyEvent.VK_UP:
                 menuRef.setSelectedOption((menuRef.getSelectedOption() - 1 + numOptions) % numOptions);
@@ -92,7 +93,7 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
      * @param keyCode    the key code
      * @param numOptions the number of available options in the Hero Creation menu
      */
-    public void handleHeroCreationInput(final int keyCode, final int numOptions) {
+    private void handleHeroCreationInput(final int keyCode, final int numOptions) {
         switch (keyCode) {
             case KeyEvent.VK_LEFT:
                 menuRef.setSelectedOption((menuRef.getSelectedOption() - 1 + numOptions) % numOptions);
@@ -121,6 +122,16 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
+    private void handleInputBox(int keyCode) {
+        JTextArea inputBox = ((PlayWindow) menuRef).getInputBox();
+
+        if (keyCode == KeyEvent.VK_ENTER) {
+            String input = inputBox.getText().trim();
+            inputBox.setText("");
+            menuRef.repaint();
+        }
+    }
+
     @Override
     public void keyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
@@ -134,6 +145,8 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
             handleMainMenuInput(keyCode, numOptions);
         else if (id == GuiView.menuID.HERO_CREATION_MENU)
             handleHeroCreationInput(keyCode, numOptions);
+        else if (id == GuiView.menuID.PLAY_WINDOW)
+            handleInputBox(keyCode);
         menuRef.repaint();
     }
 
