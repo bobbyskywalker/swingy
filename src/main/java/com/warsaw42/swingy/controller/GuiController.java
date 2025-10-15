@@ -4,6 +4,8 @@ import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
+import com.warsaw42.swingy.util.AnsiCodes;
+import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
@@ -24,7 +26,7 @@ import java.util.Set;
  * Key Input-based Menu controller.
  * DESIGNED FOR GUI VIEW
  */
-public record MenuController(AbstractMenu menuRef) implements KeyListener {
+public record GuiController(AbstractMenu menuRef) implements KeyListener {
 
     private static final Validator VALIDATOR;
     static {
@@ -126,50 +128,77 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
-    private void printTextAreaGameMsg(final String msg, JTextArea inputBox) {
+    public void printTextAreaGameMsg(final String msg) {
+        JTextArea inputBox = ((PlayWindow) menuRef).getInputBox();
         inputBox.append("\n" + msg);
         ((PlayWindow) menuRef).setLastInputPosition(inputBox.getText().length());
         inputBox.setCaretPosition(inputBox.getDocument().getLength());
     }
 
-    private void handleMovementInput(Player player, final String normalized, JTextArea inputBox) {
+    private void handleMovementInput(Player player, final String normalized) {
         Set<ConstraintViolation<MovementInput>> violations =
                 VALIDATOR.validateValue(MovementInput.class, "heroMovementDir", normalized);
 
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            printTextAreaGameMsg(msg, inputBox);
+            printTextAreaGameMsg(msg);
             return;
         }
 
-        // TODO: move to a GameplayController
-        MovementInput dirInput = new MovementInput(normalized);
-        String dir = dirInput.getHeroMovementDir();
-        int[] delta = switch (dir) {
-            case "N" -> new int[]{0, -1};
-            case "S" -> new int[]{0, 1};
-            case "W" -> new int[]{-1, 0};
-            case "E" -> new int[]{1, 0};
-            default -> new int[]{0, 0};
-        };
-        int x = delta[0];
-        int y = delta[1];
-
-        player.move(x, y);
+        GameplayController.heroMove(player, normalized);
     }
 
-    private void handleFightInput(Villain v, Player player, Coordinates prevPos, Map currentMap) {
+    private void handleFightInput(Villain villain, Player player, Coordinates prevPos, Map currentMap) {
+        boolean fightResolved = false;
+        JTextArea inputBox = ((PlayWindow) menuRef).getInputBox();
 
+        while (!fightResolved) {
+            printTextAreaGameMsg( "A villain has attacked you! Do you want to FIGHT or RUN?");
+            printTextAreaGameMsg("Villain power: " + villain.getPower());
+            String raw = inputBox.getText().substring(((PlayWindow) menuRef).getLastInputPosition());
+            String normalized = raw == null ? "" : raw.trim().toUpperCase();
+
+            Set<ConstraintViolation<FightInput>> violations =
+                    VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+
+            if (!violations.isEmpty()) {
+                String msg = violations.iterator().next().getMessage();
+                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            }
+
+            FightInput fightInput = new FightInput(normalized);
+            String cmd = fightInput.getHeroFightCommand();
+            switch (cmd) {
+                case "RUN":
+                    if (GamePanel.simPlayerRun()) {
+                        printTextAreaGameMsg("You successfully ran away!");
+                        player.setCoordinates(prevPos);
+                    } else {
+                        printTextAreaGameMsg("You failed to run away, you need to fight!");
+                        GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
+                    }
+                    fightResolved = true;
+                    player.setInFight(false);
+                    break;
+                case "FIGHT":
+                    printTextAreaGameMsg("Let the games begin...");
+                    GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
+                    fightResolved = true;
+                    player.setInFight(false);
+                    break;
+                default:
+            }
+        }
     }
 
-    private void handleGameplayInput(final String input, JTextArea inputBox) {
+    private void handleGameplayInput(final String input) {
         Player player = GamePanel.getPlayer();
         Map currentMap = GamePanel.getCurrentMap();
         Coordinates pos = player.getCoordinates();
         Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
 
         if (!player.isInFight())
-            handleMovementInput(player, input, inputBox);
+            handleMovementInput(player, input);
         Villain v = currentMap.isPlayerOnEnemyPos(player);
         if (v != null)
             handleFightInput(v, player, prevPos, currentMap);
@@ -183,8 +212,8 @@ public record MenuController(AbstractMenu menuRef) implements KeyListener {
             String fullText = inputBox.getText();
             int lastPos = playWindow.getLastInputPosition();
 
-            String input = fullText.substring(lastPos).trim();
-            handleGameplayInput(input, inputBox);
+            String input = fullText.substring(lastPos).trim().toUpperCase();
+            handleGameplayInput(input);
 
             inputBox.append("\n> ");
             playWindow.setLastInputPosition(inputBox.getText().length());

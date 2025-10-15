@@ -1,6 +1,6 @@
 package com.warsaw42.swingy.ui.menu;
 
-import com.warsaw42.swingy.controller.MenuController;
+import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
@@ -28,7 +28,7 @@ public abstract class AbstractMenu extends JPanel {
         setPreferredSize(new Dimension(viewRef.getScreenWidth(), viewRef.getScreenHeight()));
         setBackground(BACKGROUND_COLOR);
         setFocusable(true);
-        addKeyListener(new MenuController(this));
+        addKeyListener(new GuiController(this));
     }
 
     public void updateGameState(final GamePanel.GameState newState) {

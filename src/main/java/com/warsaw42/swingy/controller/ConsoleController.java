@@ -23,7 +23,7 @@ import java.util.Set;
  * The type Console input handler.
  * DESIGNED FOR CONSOLE VIEW
  */
-public record ConsoleInputHandler(View viewRef, Scanner IN) {
+public record ConsoleController(View viewRef, Scanner IN) {
 
     private static final Validator VALIDATOR;
 
@@ -119,41 +119,7 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
             return;
         }
 
-        MovementInput dirInput = new MovementInput(normalized);
-        String dir = dirInput.getHeroMovementDir();
-        int[] delta = switch (dir) {
-            case "N" -> new int[]{0, -1};
-            case "S" -> new int[]{0, 1};
-            case "W" -> new int[]{-1, 0};
-            case "E" -> new int[]{1, 0};
-            default -> new int[]{0, 0};
-        };
-        int x = delta[0];
-        int y = delta[1];
-
-        player.move(x, y);
-    }
-
-    private void simulateFight(Player player, Villain villain, Coordinates prevPos, Map currentMap) {
-        if (GamePanel.simFight(player, villain)) {
-            String item = GamePanel.simItemDrop();
-            if (item != null) {
-                System.out.println(AnsiCodes.CYAN + "You received a " + item + "!" + AnsiCodes.RESET);
-                player.tryEquip(item);
-            }
-            int xp = GamePanel.calcRewardXP(villain);
-            System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained " + xp + " experience." + AnsiCodes.RESET);
-            player.setCurrentXP(player.getCurrentXP() + xp);
-            if (player.getCurrentXP() >= player.getRequiredXP()) {
-                GamePanel.levelPlayerUp();
-                System.out.println(AnsiCodes.PURPLE + "Congratulations! You reached level " + player.getLevel() + "!" + AnsiCodes.RESET);
-            }
-            currentMap.getVillains().remove(villain);
-        } else {
-            System.out.println(AnsiCodes.RED + "Defeat! You lose one HP point." + AnsiCodes.RESET);
-            player.setCoordinates(prevPos);
-            player.setHitPoints(player.getHitPoints() - 1);
-        }
+       GameplayController.heroMove(player, normalized);
     }
 
     private void handleFightInput(Villain villain, Player player, final Coordinates prevPos, Map currentMap) {
@@ -182,14 +148,14 @@ public record ConsoleInputHandler(View viewRef, Scanner IN) {
                         player.setCoordinates(prevPos);
                     } else {
                         System.out.println(AnsiCodes.BLUE + "You failed to run away, you need to fight!" + AnsiCodes.RESET);
-                        simulateFight(player, villain, prevPos, currentMap);
+                        GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
                     }
                     fightResolved = true;
                     player.setInFight(false);
                     break;
                 case "FIGHT":
                     System.out.println(AnsiCodes.BLUE + "Let the games begin..." + AnsiCodes.RESET);
-                    simulateFight(player, villain, prevPos, currentMap);
+                    GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
                     fightResolved = true;
                     player.setInFight(false);
                     break;

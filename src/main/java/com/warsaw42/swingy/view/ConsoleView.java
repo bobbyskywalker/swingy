@@ -1,6 +1,6 @@
 package com.warsaw42.swingy.view;
 
-import com.warsaw42.swingy.controller.ConsoleInputHandler;
+import com.warsaw42.swingy.controller.ConsoleController;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
@@ -29,7 +29,7 @@ public class ConsoleView implements View {
     """;
 
     private static final Scanner IN = new Scanner(System.in);
-    private final ConsoleInputHandler inputHandler = new ConsoleInputHandler(this, IN);
+    private final ConsoleController inputHandler = new ConsoleController(this, IN);
 
     @Override
     public void drawMenu() {
