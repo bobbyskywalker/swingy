@@ -1,10 +1,13 @@
 package com.warsaw42.swingy.panel;
 
+import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Random;
 
@@ -117,7 +120,7 @@ public class GamePanel {
     /**
      * @return true means a fight won, false - lost
      */
-    public static boolean simFight(Player player, Villain villain) {
+    public static boolean simFight(Player player, Villain villain, @Nullable GuiController parent) {
         int playerAttack = player.getAttackPower();
         int playerDefense = player.getDefensePoints();
         int playerLevel = player.getLevel();
@@ -139,8 +142,14 @@ public class GamePanel {
         playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
         villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
 
-        System.out.printf("Fight breakdown: Hero %.2f vs Villain %.2f%n",
+        String fightBreakdown = String.format("Fight breakdown: Hero %.2f vs Villain %.2f",
                 playerCombatPower, villainCombatPower);
+
+        if (parent == null) {
+            System.out.printf(fightBreakdown);
+        } else {
+            parent.printTextAreaGameMsg(fightBreakdown);
+        }
 
         return playerCombatPower >= villainCombatPower;
     }
