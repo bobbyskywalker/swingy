@@ -11,6 +11,12 @@ import com.warsaw42.swingy.ui.play.PlayWindow;
 import javax.swing.*;
 import java.awt.*;
 
+
+/* TODO:
+     * game over & game won popups
+     * different colors for the input box
+     * bigger map scaling
+*/
 public class GuiView implements View {
     public enum menuID {
         MAIN_MENU,
