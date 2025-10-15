@@ -36,9 +36,9 @@ public class GameplayController {
             if (item != null) {
 
                 if (parent == null)
-                    System.out.println(AnsiCodes.CYAN + "You received a " + item + "!" + AnsiCodes.RESET);
+                    System.out.println(AnsiCodes.CYAN + "You obtain a " + item + "!" + AnsiCodes.RESET);
                 else
-                    parent.printTextAreaGameMsg("You successfully ran away!");
+                    parent.printTextAreaGameMsg("You obtain a " + item + "!");
 
                 player.tryEquip(item);
             }

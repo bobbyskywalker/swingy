@@ -4,7 +4,6 @@ import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
-import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
@@ -148,46 +147,41 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         GameplayController.heroMove(player, normalized);
     }
 
-    private void handleFightInput(Villain villain, Player player, Coordinates prevPos, Map currentMap) {
-        boolean fightResolved = false;
-        JTextArea inputBox = ((PlayWindow) menuRef).getInputBox();
+    private void printFightMsg(Villain villain) {
+        printTextAreaGameMsg("A villain has attacked you! Do you want to FIGHT or RUN?");
+        printTextAreaGameMsg("Villain power: " + villain.getPower());
+    }
 
-        while (!fightResolved) {
-            printTextAreaGameMsg( "A villain has attacked you! Do you want to FIGHT or RUN?");
-            printTextAreaGameMsg("Villain power: " + villain.getPower());
-            String raw = inputBox.getText().substring(((PlayWindow) menuRef).getLastInputPosition());
-            String normalized = raw == null ? "" : raw.trim().toUpperCase();
+    private void processFightCommand(String normalized, Villain villain, Player player, Coordinates prevPos, Map currentMap) {
+        Set<ConstraintViolation<FightInput>> violations =
+                VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
 
-            Set<ConstraintViolation<FightInput>> violations =
-                    VALIDATOR.validateValue(FightInput.class, "heroFightCommand", normalized);
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            printTextAreaGameMsg(msg);
+            return;
+        }
 
-            if (!violations.isEmpty()) {
-                String msg = violations.iterator().next().getMessage();
-                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
-            }
-
-            FightInput fightInput = new FightInput(normalized);
-            String cmd = fightInput.getHeroFightCommand();
-            switch (cmd) {
-                case "RUN":
-                    if (GamePanel.simPlayerRun()) {
-                        printTextAreaGameMsg("You successfully ran away!");
-                        player.setCoordinates(prevPos);
-                    } else {
-                        printTextAreaGameMsg("You failed to run away, you need to fight!");
-                        GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
-                    }
-                    fightResolved = true;
-                    player.setInFight(false);
-                    break;
-                case "FIGHT":
-                    printTextAreaGameMsg("Let the games begin...");
+        FightInput fightInput = new FightInput(normalized);
+        String cmd = fightInput.getHeroFightCommand();
+        switch (cmd) {
+            case "RUN":
+                if (GamePanel.simPlayerRun()) {
+                    printTextAreaGameMsg("You successfully ran away!");
+                    player.setCoordinates(prevPos);
+                } else {
+                    printTextAreaGameMsg("You failed to run away, you need to fight!");
                     GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
-                    fightResolved = true;
-                    player.setInFight(false);
-                    break;
-                default:
-            }
+                }
+                player.setInFight(false);
+                break;
+            case "FIGHT":
+                printTextAreaGameMsg("Let the games begin...");
+                GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
+                player.setInFight(false);
+                break;
+            default:
+                printTextAreaGameMsg("Invalid command. Please enter FIGHT or RUN.");
         }
     }
 
@@ -197,11 +191,20 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         Coordinates pos = player.getCoordinates();
         Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
 
-        if (!player.isInFight())
+        if (player.isInFight()) {
+            Villain v = currentMap.isPlayerOnEnemyPos(player);
+            if (v != null) {
+                processFightCommand(input, v, player, prevPos, currentMap);
+            } else {
+                player.setInFight(false);
+            }
+        } else {
             handleMovementInput(player, input);
-        Villain v = currentMap.isPlayerOnEnemyPos(player);
-        if (v != null)
-            handleFightInput(v, player, prevPos, currentMap);
+            Villain v = currentMap.isPlayerOnEnemyPos(player);
+            if (v != null) {
+                printFightMsg(v);
+            }
+        }
     }
 
     private void handleInputBox(int keyCode) {

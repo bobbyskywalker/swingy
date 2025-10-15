@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.ui.play;
 
+import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.view.GuiView;
 import com.warsaw42.swingy.player.Player;
@@ -15,9 +16,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class PlayWindow extends AbstractMenu {
-
-    private final transient Player player;
-    private final transient Map currentMap;
+    private final Player player;
 
     private final JTextArea inputBox = new JTextArea(10, 10);
     private final JScrollPane scrollBox = new JScrollPane(inputBox);
@@ -63,10 +62,9 @@ public class PlayWindow extends AbstractMenu {
     private static final Color INPUT_FG_COLOR = new Color(180, 255, 180);
     private static final Color CARET_COLOR = new Color(255, 215, 0);
 
-    public PlayWindow(GuiView pViewRef, GuiView.menuID pMenuID, Player pPlayer, Map pCurrentMap) {
+    public PlayWindow(GuiView pViewRef, GuiView.menuID pMenuID, Player pPlayer) {
         super(pViewRef, pMenuID);
         player = pPlayer;
-        currentMap = pCurrentMap;
 
         setLayout(null);
         inputBox.setEditable(true);
@@ -114,6 +112,8 @@ public class PlayWindow extends AbstractMenu {
     }
 
     private void drawMap(Graphics2D g2) {
+        Map currentMap = GamePanel.getCurrentMap();
+
         int mapAreaWidth = getWidth() / 2;
         int mapAreaHeight = getHeight() / 2;
         int mapPadding = 20;

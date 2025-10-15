@@ -60,7 +60,7 @@ public class GuiView implements View {
     @Override
     public void runGame(Player player, Map currentMap) {
         if (playWindow == null) {
-            playWindow = new PlayWindow(this, menuID.PLAY_WINDOW, GamePanel.getPlayer(), GamePanel.getCurrentMap());
+            playWindow = new PlayWindow(this, menuID.PLAY_WINDOW, GamePanel.getPlayer());
             cards.add(playWindow, "PLAY_WINDOW");
             ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
             playWindow.requestFocusInWindow();
