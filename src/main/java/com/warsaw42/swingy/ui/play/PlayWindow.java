@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class PlayWindow extends AbstractMenu {
-    private final Player player;
+    private final transient Player player;
 
     private final JTextArea inputBox = new JTextArea(10, 10);
     private final JScrollPane scrollBox = new JScrollPane(inputBox);
@@ -75,7 +75,9 @@ public class PlayWindow extends AbstractMenu {
         inputBox.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER || e.getKeyCode() == KeyEvent.VK_BACK_SPACE || e.getKeyCode() == KeyEvent.VK_DELETE) {
+                int keycode = e.getKeyCode();
+                boolean isLetter = (keycode >= KeyEvent.VK_A && keycode <= KeyEvent.VK_Z);
+                if (!isLetter) {
                     e.consume();
                     for (KeyListener listener : PlayWindow.this.getKeyListeners()) {
                         listener.keyPressed(e);
