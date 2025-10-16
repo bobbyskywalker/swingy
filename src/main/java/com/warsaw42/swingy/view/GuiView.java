@@ -4,6 +4,7 @@ import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
+import com.warsaw42.swingy.ui.menu.GameOverMenu;
 import com.warsaw42.swingy.ui.menu.HeroCreationMenu;
 import com.warsaw42.swingy.ui.menu.MainMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
@@ -13,7 +14,6 @@ import java.awt.*;
 
 
 /* TODO:
-     * game over & game won popups
      * different colors for the input box
      * bigger map scaling
 */
@@ -22,6 +22,7 @@ public class GuiView implements View {
         MAIN_MENU,
         HERO_CREATION_MENU,
         PLAY_WINDOW,
+        GAME_OVER_MENU
     }
 
     private static final int SCREEN_WIDTH = 800;
@@ -32,6 +33,7 @@ public class GuiView implements View {
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
     PlayWindow playWindow = null;
+    GameOverMenu gameOverMenu = null;
 
     public GuiView() {
         initUI();
@@ -53,7 +55,7 @@ public class GuiView implements View {
 
     @Override
     public void drawMenu() {
-        ((CardLayout) cards.getLayout()).show(cards, "MENU");
+        ((CardLayout) cards.getLayout()).show(cards, "MAIN_MENU");
         mainMenu.requestFocusInWindow();
     }
 
@@ -70,18 +72,27 @@ public class GuiView implements View {
             cards.add(playWindow, "PLAY_WINDOW");
             ((CardLayout) cards.getLayout()).show(cards, "PLAY_WINDOW");
             playWindow.requestFocusInWindow();
-            playWindow.repaint();
         }
     }
 
     @Override
     public void runGameWon(Player player) throws InterruptedException {
-
+        if (gameOverMenu == null) {
+            gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
+            cards.add(gameOverMenu, "GAME_WON");
+        }
+        ((CardLayout) cards.getLayout()).show(cards, "GAME_WON");
+        gameOverMenu.requestFocusInWindow();
     }
 
     @Override
     public void runGameOver(Player player) throws InterruptedException {
-
+        if (gameOverMenu == null) {
+            gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
+            cards.add(gameOverMenu, "GAME_OVER");
+        }
+        ((CardLayout) cards.getLayout()).show(cards, "GAME_OVER");
+        gameOverMenu.requestFocusInWindow();
     }
 
     @Override

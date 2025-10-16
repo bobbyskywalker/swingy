@@ -54,6 +54,7 @@ public class HeroCreationMenu extends AbstractMenu {
         }
     }
 
+    @Override
     protected void drawMenuComponents(Graphics2D g2) {
         drawClassSelect(g2);
         drawClassDescriptions(g2);
@@ -120,6 +121,7 @@ public class HeroCreationMenu extends AbstractMenu {
     }
 
     /* SECTION: Accessors */
+    @Override
     public String[] getMenuOptions() {
         return menuOptions;
     }

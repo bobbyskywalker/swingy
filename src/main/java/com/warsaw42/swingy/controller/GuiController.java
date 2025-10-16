@@ -193,6 +193,10 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         Coordinates pos = player.getCoordinates();
         Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
 
+        if (GamePanel.checkGameOver()) {
+            return ;
+        }
+
         if (!player.isInFight()) {
             handleMovementInput(player, input);
             Villain v = currentMap.isPlayerOnEnemyPos(player);
@@ -230,6 +234,12 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
+    private void handleGameOverButton(int keyCode) {
+        if (keyCode == KeyEvent.VK_ENTER) {
+            menuRef.updateGameState(GamePanel.GameState.MENU);
+        }
+    }
+
     @Override
     public void keyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
@@ -245,6 +255,8 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             handleHeroCreationInput(keyCode, numOptions);
         else if (id == GuiView.menuID.PLAY_WINDOW)
             handleInputBox(keyCode);
+        else if (id == GuiView.menuID.GAME_OVER_MENU)
+            handleGameOverButton(keyCode);
         menuRef.repaint();
     }
 
