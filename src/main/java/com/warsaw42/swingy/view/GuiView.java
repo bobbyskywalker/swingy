@@ -1,3 +1,4 @@
+
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.map.Map;
@@ -14,9 +15,10 @@ import java.awt.*;
 
 
 /* TODO:
-     * different colors for the input box
-     * bigger map scaling
-*/
+ * input box unprintable characters removal, basically allow only letters :)
+ * different colors for the input box
+ * bigger map scaling
+ */
 public class GuiView implements View {
     public enum menuID {
         MAIN_MENU,
@@ -55,6 +57,7 @@ public class GuiView implements View {
 
     @Override
     public void drawMenu() {
+        cleanupGamePanels();
         ((CardLayout) cards.getLayout()).show(cards, "MAIN_MENU");
         mainMenu.requestFocusInWindow();
     }
@@ -93,6 +96,17 @@ public class GuiView implements View {
         }
         ((CardLayout) cards.getLayout()).show(cards, "GAME_OVER");
         gameOverMenu.requestFocusInWindow();
+    }
+
+    private void cleanupGamePanels() {
+        if (playWindow != null) {
+            cards.remove(playWindow);
+            playWindow = null;
+        }
+        if (gameOverMenu != null) {
+            cards.remove(gameOverMenu);
+            gameOverMenu = null;
+        }
     }
 
     @Override
