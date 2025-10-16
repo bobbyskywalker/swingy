@@ -75,7 +75,7 @@ public class PlayWindow extends AbstractMenu {
         inputBox.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER || e.getKeyCode() == KeyEvent.VK_BACK_SPACE || e.getKeyCode() == KeyEvent.VK_DELETE) {
                     e.consume();
                     for (KeyListener listener : PlayWindow.this.getKeyListeners()) {
                         listener.keyPressed(e);

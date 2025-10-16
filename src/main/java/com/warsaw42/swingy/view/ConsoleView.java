@@ -102,6 +102,8 @@ public class ConsoleView implements View {
     public void runGame(Player player, Map currentMap) {
         displayMap(player, currentMap);
         displayPlayerStats(player, currentMap);
+        if (GamePanel.checkGameOver())
+            return ;
         getInput(player, currentMap);
     }
 

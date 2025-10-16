@@ -50,15 +50,10 @@ public class GamePanel {
         currentView.runHeroCreation();
     }
 
-    private static void runGame() {
-        if (mapInit) {
-            generateMap();
-            mapInit = false;
-        }
-
+    public static boolean checkGameOver() {
         if (player.getHitPoints() <= 0) {
             currentGameState = GameState.GAME_OVER;
-            return;
+            return true;
         }
 
         Coordinates playerPos = player.getCoordinates();
@@ -66,7 +61,15 @@ public class GamePanel {
         int playerY = playerPos.getY();
         if (playerX == 0 || playerY == 0 || playerY == currentMap.getSize() - 1 || playerX == currentMap.getSize() - 1) {
             currentGameState = GameState.GAME_WON;
-            return;
+            return true;
+        }
+        return false;
+    }
+
+    private static void runGame() {
+        if (mapInit) {
+            generateMap();
+            mapInit = false;
         }
         currentView.runGame(player, currentMap);
     }
@@ -146,7 +149,7 @@ public class GamePanel {
                 playerCombatPower, villainCombatPower);
 
         if (parent == null) {
-            System.out.printf(fightBreakdown);
+            System.out.println(fightBreakdown);
         } else {
             parent.printTextAreaGameMsg(fightBreakdown);
         }
