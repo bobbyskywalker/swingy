@@ -27,6 +27,8 @@ import java.util.Set;
  */
 public record GuiController(AbstractMenu menuRef) implements KeyListener {
 
+    private static Coordinates storedPrevPos;
+
     private static final Validator VALIDATOR;
     static {
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
@@ -191,18 +193,21 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         Coordinates pos = player.getCoordinates();
         Coordinates prevPos = new Coordinates(pos.getX(), pos.getY());
 
-        if (player.isInFight()) {
-            Villain v = currentMap.isPlayerOnEnemyPos(player);
-            if (v != null) {
-                processFightCommand(input, v, player, prevPos, currentMap);
-            } else {
-                player.setInFight(false);
-            }
-        } else {
+        if (!player.isInFight()) {
             handleMovementInput(player, input);
             Villain v = currentMap.isPlayerOnEnemyPos(player);
             if (v != null) {
                 printFightMsg(v);
+                player.setInFight(true);
+                storePrevPos(prevPos);
+            }
+        } else {
+            Villain v = currentMap.isPlayerOnEnemyPos(player);
+            if (v != null) {
+                Coordinates savedPrevPos = getStoredPrevPos();
+                processFightCommand(input, v, player, savedPrevPos, currentMap);
+            } else {
+                player.setInFight(false);
             }
         }
     }
@@ -248,4 +253,12 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
 
     @Override
     public void keyTyped(KeyEvent keyEvent) { /* Unused in the menus */ }
+
+    private static void storePrevPos(Coordinates pos) {
+        storedPrevPos = pos;
+    }
+
+    private static Coordinates getStoredPrevPos() {
+        return storedPrevPos;
+    }
 }
