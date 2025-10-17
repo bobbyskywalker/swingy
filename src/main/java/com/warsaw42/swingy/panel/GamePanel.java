@@ -59,7 +59,7 @@ public class GamePanel {
         Coordinates playerPos = player.getCoordinates();
         int playerX = playerPos.getX();
         int playerY = playerPos.getY();
-        if (playerX == 0 || playerY == 0 || playerY == currentMap.getSize() - 1 || playerX == currentMap.getSize() - 1) {
+        if ((playerX == 0 || playerY == 0 || playerY == currentMap.getSize() - 1 || playerX == currentMap.getSize() - 1) && !player.isInFight()) {
             currentGameState = GameState.GAME_WON;
             return true;
         }

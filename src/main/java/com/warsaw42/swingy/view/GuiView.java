@@ -13,12 +13,6 @@ import com.warsaw42.swingy.ui.play.PlayWindow;
 import javax.swing.*;
 import java.awt.*;
 
-
-/* TODO:
- * input box unprintable characters removal, basically allow only letters :)
- * different colors for the input box
- * bigger map scaling
- */
 public class GuiView implements View {
     public enum menuID {
         MAIN_MENU,
