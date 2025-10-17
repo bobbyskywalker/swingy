@@ -4,7 +4,6 @@ import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
-import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
