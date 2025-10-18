@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.main;
 
 import com.warsaw42.swingy.database.DatabaseManager;
+import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.GuiView;
@@ -25,7 +26,7 @@ public class Main {
                 break;
         }
         try {
-            GamePanel.configLogger();
+            GameLogger.configLogger();
             DatabaseManager.connect();
             GamePanel.setCurrentView(currentView);
             GamePanel.handleGameState();

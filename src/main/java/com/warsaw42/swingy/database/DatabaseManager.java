@@ -1,6 +1,6 @@
 package com.warsaw42.swingy.database;
 
-import com.warsaw42.swingy.panel.GamePanel;
+import com.warsaw42.swingy.log.GameLogger;
 
 import java.io.*;
 import java.sql.Connection;
@@ -14,10 +14,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class DatabaseManager {
-    private static final String DB_NAME = "saves.db";
+    private static final String DB_NAME = "data/saves.db";
     private static final String DB_URL = "jdbc:sqlite:" + DB_NAME;
 
-    static Logger logger = GamePanel.getLogger();
+    static Logger logger = GameLogger.getLogger();
 
     private DatabaseManager() {}
 
@@ -34,25 +34,23 @@ public class DatabaseManager {
     }
 
     public static Connection connect() {
-        boolean exists = new File(DB_NAME).exists();
-
-        if (exists) {
-            logger.info("Database already exists. Proceeding.");
-        } else {
-            logger.info("Database file not found — will be created.");
+        File dir = new File("data");
+        if (!dir.exists()) {
+            dir.mkdirs();
         }
+
+        File db = new File(DB_NAME);
+        boolean exists = db.exists();
 
         try {
             Connection conn = DriverManager.getConnection(DB_URL);
+            assert conn != null;
             if (!exists) {
-                assert conn != null;
                 createTables(conn);
             }
             return conn;
-
         } catch (SQLException e) {
-            logger.setLevel(Level.SEVERE);
-            logger.severe(Arrays.toString(e.getStackTrace()));
+            logger.log(Level.SEVERE, "Database connection failed.", e);
             return null;
         }
     }

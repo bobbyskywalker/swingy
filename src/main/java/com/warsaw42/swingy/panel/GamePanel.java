@@ -2,17 +2,15 @@ package com.warsaw42.swingy.panel;
 
 import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.IOException;
 import java.util.Random;
-import java.util.logging.FileHandler;
 import java.util.logging.Logger;
-import java.util.logging.XMLFormatter;
 
 /**
  * The highest level interface for the game.
@@ -29,7 +27,7 @@ public class GamePanel {
         GAME_WON
     }
 
-    private static final Logger logger = Logger.getLogger(GamePanel.class.getName());
+    private static final Logger logger = GameLogger.getLogger();
 
     private static boolean running = true;
     private static GameState currentGameState = GameState.MENU;
@@ -39,13 +37,6 @@ public class GamePanel {
     private static Map currentMap;
 
     private static final Random randomGen = new Random();
-
-
-    public static void configLogger() throws IOException {
-        FileHandler fileHandler = new FileHandler("log/logs.xml", true);
-        fileHandler.setFormatter(new XMLFormatter());
-        logger.addHandler(fileHandler);
-    }
 
     public static void generateMap() {
         int playerLevel = player.getLevel();
@@ -234,9 +225,5 @@ public class GamePanel {
 
     public static void setPlayer(Player newPlayer) {
         player = newPlayer;
-    }
-
-    public static Logger getLogger() {
-        return logger;
     }
 }
