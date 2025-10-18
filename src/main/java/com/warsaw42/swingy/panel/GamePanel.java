@@ -8,7 +8,11 @@ import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.util.Random;
+import java.util.logging.FileHandler;
+import java.util.logging.Logger;
+import java.util.logging.XMLFormatter;
 
 /**
  * The highest level interface for the game.
@@ -24,6 +28,9 @@ public class GamePanel {
         GAME_OVER,
         GAME_WON
     }
+
+    private static final Logger logger = Logger.getLogger(GamePanel.class.getName());
+
     private static boolean running = true;
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
@@ -32,6 +39,13 @@ public class GamePanel {
     private static Map currentMap;
 
     private static final Random randomGen = new Random();
+
+
+    public static void configLogger() throws IOException {
+        FileHandler fileHandler = new FileHandler("log/logs.xml", true);
+        fileHandler.setFormatter(new XMLFormatter());
+        logger.addHandler(fileHandler);
+    }
 
     public static void generateMap() {
         int playerLevel = player.getLevel();
@@ -220,5 +234,9 @@ public class GamePanel {
 
     public static void setPlayer(Player newPlayer) {
         player = newPlayer;
+    }
+
+    public static Logger getLogger() {
+        return logger;
     }
 }

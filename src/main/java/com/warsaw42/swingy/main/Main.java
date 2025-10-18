@@ -1,5 +1,6 @@
 package com.warsaw42.swingy.main;
 
+import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.GuiView;
@@ -23,8 +24,10 @@ public class Main {
                 System.out.println("Unknown argument: " + args[0]);
                 break;
         }
-        GamePanel.setCurrentView(currentView);
         try {
+            GamePanel.configLogger();
+            DatabaseManager.connect();
+            GamePanel.setCurrentView(currentView);
             GamePanel.handleGameState();
         } catch (Exception e) {
             e.printStackTrace();
