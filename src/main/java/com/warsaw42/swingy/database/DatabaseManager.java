@@ -109,6 +109,8 @@ public class DatabaseManager {
                 stmt.executeUpdate();
             }
             conn.commit();
+            logger.setLevel(Level.INFO);
+            logger.info("Game state saved successfully");
         } catch (Exception e) {
             logger.setLevel(Level.SEVERE);
             logger.severe("Failure during insertion: " + Arrays.toString(e.getStackTrace()));
