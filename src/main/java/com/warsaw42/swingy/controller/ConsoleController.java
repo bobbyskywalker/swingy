@@ -16,6 +16,7 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 
+import java.util.Objects;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -119,7 +120,12 @@ public record ConsoleController(View viewRef, Scanner IN) {
             return;
         }
 
-       GameplayController.heroMove(player, normalized);
+        if (Objects.equals(normalized, "save") || Objects.equals(normalized, "SAVE")) {
+            GamePanel.saveCurrentGameState();
+            System.out.println(AnsiCodes.YELLOW + "Game Saved!" + AnsiCodes.RESET);
+            return ;
+        }
+        GameplayController.heroMove(player, normalized);
     }
 
     private void handleFightInput(Villain villain, Player player, final Coordinates prevPos, Map currentMap) {
