@@ -2,6 +2,7 @@ package com.warsaw42.swingy.panel;
 
 import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
@@ -9,7 +10,9 @@ import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Random;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -37,6 +40,15 @@ public class GamePanel {
     private static Map currentMap;
 
     private static final Random randomGen = new Random();
+
+    public static void saveCurrentGameState() {
+        try {
+            DatabaseManager.saveCurrentGameState(player, currentMap);
+        } catch (Exception e) {
+            logger.setLevel(Level.SEVERE);
+            logger.severe("GamePanel called saveCurrentGameState which finished with failure: " + Arrays.toString(e.getStackTrace()));
+        }
+    }
 
     public static void generateMap() {
         int playerLevel = player.getLevel();

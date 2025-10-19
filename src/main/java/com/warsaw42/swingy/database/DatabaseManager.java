@@ -1,12 +1,11 @@
 package com.warsaw42.swingy.database;
 
 import com.warsaw42.swingy.log.GameLogger;
+import com.warsaw42.swingy.map.Map;
+import com.warsaw42.swingy.player.Player;
 
 import java.io.*;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -19,7 +18,8 @@ public class DatabaseManager {
 
     static Logger logger = GameLogger.getLogger();
 
-    private DatabaseManager() {}
+    private DatabaseManager() {
+    }
 
     static {
         try {
@@ -30,6 +30,88 @@ public class DatabaseManager {
             logger.setLevel(Level.SEVERE);
             logger.severe("SQLite JDBC driver load failed");
             logger.severe(Arrays.toString(e.getStackTrace()));
+        }
+    }
+
+    private static int saveMap(Connection conn, Map currentMap) {
+        String insertMap = "INSERT INTO maps (size) VALUES (?)";
+        int mapId;
+
+        try (PreparedStatement stmt = conn.prepareStatement(insertMap, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setInt(1, currentMap.getSize());
+            stmt.executeUpdate();
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    mapId = rs.getInt(1);
+                } else {
+                    throw new SQLException("Failed to get MapID");
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return mapId;
+    }
+
+    private static int savePlayer(Connection conn, Player player) {
+        String insertPlayer = """
+                    INSERT INTO players (
+                    level, current_xp, required_xp,
+                    attack, defense, hitpoints,
+                    weapon_eq, armor_eq, helm_eq,
+                    name, archetype, pos_x, pos_y
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+
+        int playerId;
+        try (PreparedStatement stmt = conn.prepareStatement(insertPlayer, Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setInt(1, player.getLevel());
+            stmt.setInt(2, player.getCurrentXP());
+            stmt.setInt(3, player.getRequiredXP());
+            stmt.setInt(4, player.getAttackPower());
+            stmt.setInt(5, player.getDefensePoints());
+            stmt.setInt(6, player.getHitPoints());
+            stmt.setBoolean(7, player.isWeaponEquipped());
+            stmt.setBoolean(8, player.isArmorEquipped());
+            stmt.setBoolean(9, player.isHelmEquipped());
+            stmt.setString(10, player.getName());
+            stmt.setString(11, String.valueOf(player.getClassType()));
+            stmt.setInt(12, player.getCoordinates().getX());
+            stmt.setInt(13, player.getCoordinates().getY());
+            stmt.executeUpdate();
+
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    playerId = rs.getInt(1);
+                } else {
+                    throw new SQLException("Failed to get PlayerID");
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return playerId;
+    }
+
+    public static void saveCurrentGameState(Player player, Map currentMap) throws SQLException {
+        String insertGameState = "INSERT INTO game_states (player_id, map_id) VALUES (?, ?)";
+
+        Connection conn = connect();
+        assert conn != null;
+        conn.setAutoCommit(false);
+
+        try {
+            int mapId = saveMap(conn, currentMap);
+            int playerId = savePlayer(conn, player);
+            try (PreparedStatement stmt = conn.prepareStatement(insertGameState)) {
+                stmt.setInt(1, playerId);
+                stmt.setInt(2, mapId);
+                stmt.executeUpdate();
+            }
+            conn.commit();
+        } catch (Exception e) {
+            logger.setLevel(Level.SEVERE);
+            logger.severe("Failure during insertion: " + Arrays.toString(e.getStackTrace()));
         }
     }
 
