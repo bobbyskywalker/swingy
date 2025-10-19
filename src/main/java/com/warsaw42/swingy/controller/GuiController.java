@@ -4,6 +4,7 @@ import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
+import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
@@ -19,6 +20,7 @@ import jakarta.validation.ValidatorFactory;
 import javax.swing.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -144,6 +146,12 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             String msg = violations.iterator().next().getMessage();
             printTextAreaGameMsg(msg);
             return;
+        }
+
+        if (Objects.equals(normalized, "save") || Objects.equals(normalized, "SAVE")) {
+            GamePanel.saveCurrentGameState();
+            printTextAreaGameMsg("Game Saved!");
+            return ;
         }
 
         GameplayController.heroMove(player, normalized);
