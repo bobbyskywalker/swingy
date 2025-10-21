@@ -8,6 +8,7 @@ public interface View {
     Map map = null;
     void drawMenu();
     void runHeroCreation();
+    void runHeroLoading();
     void runGame(Player player, Map currentMap);
     void runGameWon(Player player) throws InterruptedException;
     void runGameOver(Player player) throws InterruptedException;

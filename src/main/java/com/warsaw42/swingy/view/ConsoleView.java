@@ -2,12 +2,15 @@ package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.ConsoleController;
 import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.database.DatabaseManager;
+import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleView implements View {
@@ -64,6 +67,19 @@ public class ConsoleView implements View {
 
                 "\n\n" + AnsiCodes.RESET);
 
+        getInput(null, null);
+    }
+
+    public void runHeroLoading() {
+        List<HeroDisplayRecord> heroList = DatabaseManager.buildHeroList();
+
+        System.out.println(AnsiCodes.CYAN + "Select a hero from the list by typing its ID.\n" + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.UNDERLINE + "ID | NAME | ARCHETYPE | LEVEL\n" + AnsiCodes.RESET);
+
+        assert heroList != null;
+        for (HeroDisplayRecord hero : heroList) {
+            System.out.println(AnsiCodes.BOLD + hero.id() + " | " + hero.name() + " | " + hero.archetype() + " | " + hero.level() + "\n" + AnsiCodes.RESET);
+        }
         getInput(null, null);
     }
 
