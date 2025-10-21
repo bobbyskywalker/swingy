@@ -82,6 +82,10 @@ public class GamePanel {
         return false;
     }
 
+    private static void runHeroSelection() {
+        currentView.runHeroLoading();
+    }
+
     private static void runGame() {
         if (mapInit) {
             generateMap();
@@ -111,6 +115,7 @@ public class GamePanel {
                     runHeroCreation();
                     break;
                 case HERO_SELECTION:
+                    runHeroSelection();
                     break;
                 case GAMEPLAY:
                     runGame();

@@ -6,6 +6,7 @@ import com.warsaw42.swingy.player.Player;
 
 import java.io.*;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -142,6 +143,37 @@ public class DatabaseManager {
     private static String getSQLString(InputStream resource) {
         List<String> lines = new BufferedReader(new InputStreamReader(resource)).lines().toList();
         return String.join("\n", lines);
+    }
+
+    private static List<HeroDisplayRecord> buildHeroListFromSet(ResultSet heroSet) throws SQLException {
+        List<HeroDisplayRecord> heroList = new ArrayList<>();
+
+        while (heroSet.next()) {
+            int id = heroSet.getInt("id");
+            String name = heroSet.getString("name");
+            String archetype = heroSet.getString("archetype");
+            int level = heroSet.getInt("level");
+            heroList.add(new HeroDisplayRecord(id, name, archetype, level));
+        }
+        return heroList;
+    }
+
+    public static List<HeroDisplayRecord> buildHeroList() {
+        try {
+            Connection conn = DriverManager.getConnection(DB_URL);
+            assert conn != null;
+
+            try (Statement stmt = conn.createStatement()) {
+                InputStream qStream = Objects.requireNonNull(DatabaseManager.class.getClassLoader().getResourceAsStream("sql/display_hero.sql"));
+                String getHeroQuery = getSQLString(qStream);
+                ResultSet heroSet = stmt.executeQuery(getHeroQuery);
+                return buildHeroListFromSet(heroSet);
+            }
+
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Database connection failed.", e);
+        }
+        return null;
     }
 
     private static String[] loadSchemaSQL() {
