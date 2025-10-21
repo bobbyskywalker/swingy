@@ -54,7 +54,6 @@ public record ConsoleController(View viewRef, Scanner IN) {
                 viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
             }
             case "L" -> {
-                System.out.println(AnsiCodes.YELLOW + "Loading a hero..." + AnsiCodes.RESET);
                 viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
             }
             case "Q" -> {

@@ -3,6 +3,7 @@ package com.warsaw42.swingy.panel;
 import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.database.DatabaseManager;
+import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
@@ -11,6 +12,7 @@ import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -36,6 +38,8 @@ public class GamePanel {
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
     private static Player player;
+    static List<HeroDisplayRecord> heroList;
+    private static boolean heroListInit = true;
     private static boolean mapInit = true;
     private static Map currentMap;
 
@@ -83,7 +87,11 @@ public class GamePanel {
     }
 
     private static void runHeroSelection() {
-        currentView.runHeroLoading();
+        if (heroListInit) {
+            heroList = DatabaseManager.buildHeroList();
+            heroListInit = false;
+        }
+        currentView.runHeroLoading(heroList);
     }
 
     private static void runGame() {
@@ -119,6 +127,7 @@ public class GamePanel {
                     break;
                 case GAMEPLAY:
                     runGame();
+                    heroListInit = true;
                     break;
                 case GAME_OVER:
                     runGameOver();

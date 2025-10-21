@@ -70,9 +70,7 @@ public class ConsoleView implements View {
         getInput(null, null);
     }
 
-    public void runHeroLoading() {
-        List<HeroDisplayRecord> heroList = DatabaseManager.buildHeroList();
-
+    public void runHeroLoading(List<HeroDisplayRecord> heroList) {
         System.out.println(AnsiCodes.CYAN + "Select a hero from the list by typing its ID.\n" + AnsiCodes.RESET);
         System.out.println(AnsiCodes.UNDERLINE + "ID | NAME | ARCHETYPE | LEVEL\n" + AnsiCodes.RESET);
 

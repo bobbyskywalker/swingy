@@ -1,6 +1,7 @@
 
 package com.warsaw42.swingy.view;
 
+import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
@@ -12,6 +13,7 @@ import com.warsaw42.swingy.ui.play.PlayWindow;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 public class GuiView implements View {
     public enum menuID {
@@ -63,7 +65,7 @@ public class GuiView implements View {
     }
 
     @Override
-    public void runHeroLoading() {
+    public void runHeroLoading(List<HeroDisplayRecord> heroList) {
 
     }
 
