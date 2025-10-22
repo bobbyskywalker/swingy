@@ -45,6 +45,18 @@ public class GamePanel {
 
     private static final Random randomGen = new Random();
 
+    public static boolean isHeroIdInDatabase(int id) {
+        for (HeroDisplayRecord h : heroList) {
+            if (h.id() == id)
+                return true;
+        }
+        return false;
+    }
+
+    public static void loadHero(int id) {
+        System.out.println("loading hero...");
+    }
+
     public static void saveCurrentGameState() {
         try {
             DatabaseManager.saveCurrentGameState(player, currentMap);

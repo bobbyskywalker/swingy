@@ -5,10 +5,7 @@ import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
-import com.warsaw42.swingy.validation.HeroCreationInput;
-import com.warsaw42.swingy.validation.MenuInput;
-import com.warsaw42.swingy.validation.MovementInput;
-import com.warsaw42.swingy.validation.FightInput;
+import com.warsaw42.swingy.validation.*;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import jakarta.validation.ConstraintViolation;
@@ -104,6 +101,32 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
         GamePanel.setPlayer(new Player(heroName, heroClass));
         viewRef.updateGameStateOffInput(GamePanel.GameState.GAMEPLAY);
+    }
+
+    public void handleHeroSelectionInput(final String selection) {
+        Set<ConstraintViolation<HeroSelectionInput>> violations =
+                VALIDATOR.validateValue(HeroSelectionInput.class, "heroID", selection);
+
+        if (!violations.isEmpty()) {
+            String msg = violations.iterator().next().getMessage();
+            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            return;
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(selection);
+        } catch (NumberFormatException e) {
+            System.out.println(AnsiCodes.RED + "Invalid number. Please try again." + AnsiCodes.RESET);
+            return ;
+        }
+
+        if (!GamePanel.isHeroIdInDatabase(id)) {
+            System.out.println(AnsiCodes.RED + "Unknown ID, please try again." + AnsiCodes.RESET);
+            return ;
+        }
+
+        GamePanel.loadHero(id);
     }
 
     /**

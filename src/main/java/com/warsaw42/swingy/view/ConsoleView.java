@@ -159,6 +159,9 @@ public class ConsoleView implements View {
             case HERO_CREATION:
                 inputHandler.handleHeroCreationInput(normalized);
                 break;
+            case HERO_SELECTION:
+                inputHandler.handleHeroSelectionInput(normalized);
+                break;
             case GAMEPLAY:
                 assert player != null;
                 assert currentMap != null;
