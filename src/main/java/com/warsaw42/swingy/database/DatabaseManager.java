@@ -3,6 +3,7 @@ package com.warsaw42.swingy.database;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
+import org.sqlite.core.DB;
 
 import java.io.*;
 import java.sql.*;
@@ -170,6 +171,48 @@ public class DatabaseManager {
                 return buildHeroListFromSet(heroSet);
             }
 
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Database connection failed.", e);
+        }
+        return null;
+    }
+
+    private static SelectedGameStateRecord buildGameStateRecord(ResultSet gameStateSet) throws SQLException {
+        if (!gameStateSet.next())
+            return null;
+
+        int id = gameStateSet.getInt("id");
+        String name = gameStateSet.getString("name");
+        String archetype = gameStateSet.getString("archetype");
+        int level = gameStateSet.getInt("level");
+        int currentXp = gameStateSet.getInt("current_xp");
+        int requiredXp = gameStateSet.getInt("required_xp");
+        int defense = gameStateSet.getInt("defense");
+        int attack = gameStateSet.getInt("attack");
+        int hp = gameStateSet.getInt("hp");
+        boolean armorEq = gameStateSet.getBoolean("armor_eq");
+        boolean helmEq = gameStateSet.getBoolean("helm_eq");
+        boolean weaponEq = gameStateSet.getBoolean("weapon_eq");
+        int posX = gameStateSet.getInt("pos_x");
+        int posY = gameStateSet.getInt("pos_y");
+        int mapSize = gameStateSet.getInt("map_size");
+
+        return new SelectedGameStateRecord(id, name, archetype, level, currentXp, requiredXp, defense, attack, hp, armorEq, helmEq, weaponEq, posX, posY, mapSize);
+    }
+
+    public static SelectedGameStateRecord buildFullGameState(int id) {
+        try {
+            Connection conn = DriverManager.getConnection(DB_URL);
+            assert conn != null;
+
+            InputStream qStream = Objects.requireNonNull(DatabaseManager.class.getClassLoader().getResourceAsStream("sql/select_hero.sql"));
+            String getGameStateQuery = getSQLString(qStream);
+
+            try (PreparedStatement stmt = conn.prepareStatement(getGameStateQuery)) {
+                stmt.setInt(1, id);
+                ResultSet gameStateSet = stmt.executeQuery(getGameStateQuery);
+                return buildGameStateRecord(gameStateSet);
+            }
         } catch (SQLException e) {
             logger.log(Level.SEVERE, "Database connection failed.", e);
         }

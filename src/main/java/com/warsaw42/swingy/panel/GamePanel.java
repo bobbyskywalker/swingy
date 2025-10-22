@@ -4,6 +4,7 @@ import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
+import com.warsaw42.swingy.database.SelectedGameStateRecord;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
@@ -54,7 +55,8 @@ public class GamePanel {
     }
 
     public static void loadHero(int id) {
-        System.out.println("loading hero...");
+        SelectedGameStateRecord state = DatabaseManager.buildFullGameState(id);
+//        player = new Player(state.name())
     }
 
     public static void saveCurrentGameState() {
