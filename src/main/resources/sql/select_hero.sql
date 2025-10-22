@@ -1,4 +1,4 @@
-SELECT gs.id, int p.name, p.archetype, p."level", p.current_xp, p.required_xp,
+SELECT gs.id, p.name, p.archetype, p."level", p.current_xp, p.required_xp,
        p.defense, p.attack, p.hitpoints, p.armor_eq, p.helm_eq, p.weapon_eq,
        p.pos_x, p.pos_y, m."size"
 FROM game_states gs
