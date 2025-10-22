@@ -8,6 +8,7 @@ import com.warsaw42.swingy.database.SelectedGameStateRecord;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.player.PlayerBuilder;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
@@ -56,7 +57,27 @@ public class GamePanel {
 
     public static void loadHero(int id) {
         SelectedGameStateRecord state = DatabaseManager.buildFullGameState(id);
-//        player = new Player(state.name())
+
+        assert state != null;
+        player = new PlayerBuilder()
+                .setName(state.name())
+                .setClassType(state.archetype())
+                .setLevel(state.level())
+                .setCurrentXP(state.currentXp())
+                .setRequiredXP(state.requiredXp())
+                .setDefensePoints(state.defense())
+                .setAttackPower(state.attack())
+                .setHitPoints(state.hp())
+                .setArmorEquipped(state.armor_eq())
+                .setHelmEquipped(state.helm_eq())
+                .setWeaponEquipped(state.weapon_eq())
+                .setCoordinates(new Coordinates(state.posX(), state.posY()))
+                .build();
+
+        currentMap = new Map(state.mapSize());
+        currentMap.spawnVillains(player.getLevel());
+        mapInit = false;
+        currentGameState = GameState.GAMEPLAY;
     }
 
     public static void saveCurrentGameState() {

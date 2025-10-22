@@ -189,13 +189,13 @@ public class DatabaseManager {
         int requiredXp = gameStateSet.getInt("required_xp");
         int defense = gameStateSet.getInt("defense");
         int attack = gameStateSet.getInt("attack");
-        int hp = gameStateSet.getInt("hp");
+        int hp = gameStateSet.getInt("hitpoints");
         boolean armorEq = gameStateSet.getBoolean("armor_eq");
         boolean helmEq = gameStateSet.getBoolean("helm_eq");
         boolean weaponEq = gameStateSet.getBoolean("weapon_eq");
         int posX = gameStateSet.getInt("pos_x");
         int posY = gameStateSet.getInt("pos_y");
-        int mapSize = gameStateSet.getInt("map_size");
+        int mapSize = gameStateSet.getInt("size");
 
         return new SelectedGameStateRecord(id, name, archetype, level, currentXp, requiredXp, defense, attack, hp, armorEq, helmEq, weaponEq, posX, posY, mapSize);
     }
@@ -210,7 +210,7 @@ public class DatabaseManager {
 
             try (PreparedStatement stmt = conn.prepareStatement(getGameStateQuery)) {
                 stmt.setInt(1, id);
-                ResultSet gameStateSet = stmt.executeQuery(getGameStateQuery);
+                ResultSet gameStateSet = stmt.executeQuery();
                 return buildGameStateRecord(gameStateSet);
             }
         } catch (SQLException e) {
