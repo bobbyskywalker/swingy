@@ -4,7 +4,6 @@ import com.warsaw42.swingy.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
-import com.warsaw42.swingy.util.AnsiCodes;
 import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
@@ -248,6 +247,8 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
+    private void handleSelectionInput(int keyCode, int numOptions) {}
+
     @Override
     public void keyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
@@ -261,6 +262,8 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             handleMainMenuInput(keyCode, numOptions);
         else if (id == GuiView.menuID.HERO_CREATION_MENU)
             handleHeroCreationInput(keyCode, numOptions);
+        else if (id == GuiView.menuID.HERO_SELECTION_MENU)
+            handleSelectionInput(keyCode, numOptions);
         else if (id == GuiView.menuID.PLAY_WINDOW)
             handleInputBox(keyCode);
         else if (id == GuiView.menuID.GAME_OVER_MENU)

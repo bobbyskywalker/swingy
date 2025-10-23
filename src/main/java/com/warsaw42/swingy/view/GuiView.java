@@ -5,10 +5,7 @@ import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.player.Player;
-import com.warsaw42.swingy.ui.menu.AbstractMenu;
-import com.warsaw42.swingy.ui.menu.GameOverMenu;
-import com.warsaw42.swingy.ui.menu.HeroCreationMenu;
-import com.warsaw42.swingy.ui.menu.MainMenu;
+import com.warsaw42.swingy.ui.menu.*;
 import com.warsaw42.swingy.ui.play.PlayWindow;
 
 import javax.swing.*;
@@ -19,6 +16,7 @@ public class GuiView implements View {
     public enum menuID {
         MAIN_MENU,
         HERO_CREATION_MENU,
+        HERO_SELECTION_MENU,
         PLAY_WINDOW,
         GAME_OVER_MENU
     }
@@ -30,6 +28,7 @@ public class GuiView implements View {
     JPanel cards = new JPanel(new CardLayout());
     AbstractMenu mainMenu = new MainMenu(this, menuID.MAIN_MENU);
     AbstractMenu heroCreationMenu = new HeroCreationMenu(this, menuID.HERO_CREATION_MENU);
+    AbstractMenu heroSelectionMenu = null;
     PlayWindow playWindow = null;
     GameOverMenu gameOverMenu = null;
 
@@ -66,7 +65,12 @@ public class GuiView implements View {
 
     @Override
     public void runHeroLoading(List<HeroDisplayRecord> heroList) {
-
+        if (heroSelectionMenu == null) {
+            heroSelectionMenu = new HeroSelectionMenu(this, menuID.HERO_SELECTION_MENU, heroList);
+            cards.add(heroSelectionMenu, "HERO_SELECTION_MENU");
+            ((CardLayout) cards.getLayout()).show(cards, "HERO_SELECTION_MENU");
+            heroSelectionMenu.requestFocusInWindow();
+        }
     }
 
     @Override
