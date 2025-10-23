@@ -3,6 +3,7 @@ package com.warsaw42.swingy.ui.menu;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.view.GuiView;
 
+import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,8 @@ public class HeroSelectionMenu extends AbstractMenu {
 
     private final List<String> menuOptions = new ArrayList<>();
     private final transient List<HeroDisplayRecord> heroList;
+    private JScrollPane scrollPane;
+    private JList<String> heroJList;
 
     private void initMenuOptions() {
         for (HeroDisplayRecord h : heroList) {
@@ -18,12 +21,40 @@ public class HeroSelectionMenu extends AbstractMenu {
         }
     }
 
+    private void setupScrollableList() {
+        DefaultListModel<String> listModel = new DefaultListModel<>();
+        for (String option : menuOptions) {
+            listModel.addElement(option);
+        }
+
+        heroJList = new JList<>(listModel);
+        heroJList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        heroJList.setLayoutOrientation(JList.VERTICAL);
+
+        heroJList.setFont(buttonFont);
+        heroJList.setBackground(Color.BLACK);
+        heroJList.setForeground(Color.WHITE);
+        heroJList.setSelectionBackground(Color.BLUE);
+        heroJList.setSelectionForeground(Color.WHITE);
+
+        scrollPane = new JScrollPane(heroJList);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+
+        scrollPane.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Color.DARK_GRAY, 2),
+                BorderFactory.createEmptyBorder(5, 5, 5, 5)
+        ));
+
+        setLayout(null);
+        add(scrollPane);
+    }
+
     public HeroSelectionMenu(GuiView pViewRef, GuiView.menuID pMenuID, List<HeroDisplayRecord> heroList) {
         super(pViewRef, pMenuID);
         this.heroList = heroList;
         initMenuOptions();
-        for (String o : menuOptions)
-            System.out.println(o);
+        setupScrollableList();
     }
 
     private void drawInstructions(Graphics2D g2) {
@@ -40,18 +71,30 @@ public class HeroSelectionMenu extends AbstractMenu {
         g2.drawString(title, titleX + 3, titleY + 3);
         g2.setFont(signatureFont);
         g2.drawString(legend, titleX + 100, titleY + fm.getHeight() + 3);
-    }
 
-    private void drawOptions(Graphics2D g2) {}
+        int scrollX = getWidth() / 6;
+        int scrollY = titleY + fm.getHeight() + 40;
+        int scrollWidth = getWidth() * 2 / 3;
+        int scrollHeight = getHeight() / 2;
+
+        scrollPane.setBounds(scrollX, scrollY, scrollWidth, scrollHeight);
+    }
 
     @Override
     protected void drawMenuComponents(Graphics2D g2) {
         drawInstructions(g2);
-//        drawOptions();
     }
 
     @Override
     public String[] getMenuOptions() {
-        return new String[0];
+        return menuOptions.toArray(new String[0]);
+    }
+
+    public HeroDisplayRecord getSelectedHero() {
+        int selectedIndex = heroJList.getSelectedIndex();
+        if (selectedIndex != -1) {
+            return heroList.get(selectedIndex);
+        }
+        return null;
     }
 }
