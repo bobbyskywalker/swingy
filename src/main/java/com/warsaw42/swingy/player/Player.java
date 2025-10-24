@@ -3,12 +3,21 @@ package com.warsaw42.swingy.player;
 import com.warsaw42.swingy.coordinates.Coordinates;
 
 public class Player {
+    public int getDbId() {
+        return dbId;
+    }
+
+    public void setDbId(int dbId) {
+        this.dbId = dbId;
+    }
+
     public enum Archetype {
         KNIGHT,
         ROGUE,
         NECROMANCER
     }
 
+    private int dbId;
     private int level;
     private int currentXP;
     private int requiredXP;
@@ -60,6 +69,7 @@ public class Player {
     }
 
     public Player(final String pName, final String pClassType) {
+        dbId = -1;
         level = 1;
         currentXP = 0;
         requiredXP = 1000;

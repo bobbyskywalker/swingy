@@ -3,6 +3,7 @@ package com.warsaw42.swingy.player;
 import com.warsaw42.swingy.coordinates.Coordinates;
 
 public class PlayerBuilder {
+    private int dbId;
     private String name;
     private Player.Archetype classType;
     private int level = 1;
@@ -14,16 +15,15 @@ public class PlayerBuilder {
     private boolean weaponEquipped = false;
     private boolean armorEquipped = false;
     private boolean helmEquipped = false;
-    private boolean inFight = false;
     private Coordinates coordinates = new Coordinates(5, 5);
 
-    public PlayerBuilder setName(String name) {
-        this.name = name;
+    public PlayerBuilder setDbId(int dbId) {
+        this.dbId = dbId;
         return this;
     }
 
-    public PlayerBuilder setClassType(Player.Archetype classType) {
-        this.classType = classType;
+    public PlayerBuilder setName(String name) {
+        this.name = name;
         return this;
     }
 
@@ -82,18 +82,8 @@ public class PlayerBuilder {
         return this;
     }
 
-    public PlayerBuilder setInFight(boolean inFight) {
-        this.inFight = inFight;
-        return this;
-    }
-
     public PlayerBuilder setCoordinates(Coordinates coordinates) {
         this.coordinates = coordinates;
-        return this;
-    }
-
-    public PlayerBuilder setCoordinates(int x, int y) {
-        this.coordinates = new Coordinates(x, y);
         return this;
     }
 
@@ -107,6 +97,7 @@ public class PlayerBuilder {
 
         Player player = new Player(name, classType.name());
 
+        player.setDbId(dbId);
         player.setLevel(level);
         player.setCurrentXP(currentXP);
         player.setRequiredXP(requiredXP);
@@ -118,7 +109,6 @@ public class PlayerBuilder {
         player.setWeaponEquipped(weaponEquipped);
         player.setArmorEquipped(armorEquipped);
         player.setHelmEquipped(helmEquipped);
-        player.setInFight(inFight);
         player.setCoordinates(coordinates);
 
         return player;
