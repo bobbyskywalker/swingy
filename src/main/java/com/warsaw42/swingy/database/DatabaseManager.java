@@ -84,6 +84,7 @@ public class DatabaseManager {
             try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
                     playerId = rs.getInt(1);
+                    player.setDbId(playerId);
                 } else {
                     throw new SQLException("Failed to get PlayerID");
                 }
@@ -94,29 +95,103 @@ public class DatabaseManager {
         return playerId;
     }
 
+    private static void updatePlayer(Connection conn, Player player) {
+        InputStream uStream = Objects.requireNonNull(DatabaseManager.class.getClassLoader().getResourceAsStream("sql/update_player.sql"));
+        String updateQuery = getSQLString(uStream);
+
+        try (PreparedStatement stmt = conn.prepareStatement(updateQuery)) {
+            stmt.setInt(1, player.getLevel());
+            stmt.setInt(2, player.getCurrentXP());
+            stmt.setInt(3, player.getRequiredXP());
+            stmt.setInt(4, player.getAttackPower());
+            stmt.setInt(5, player.getDefensePoints());
+            stmt.setInt(6, player.getHitPoints());
+            stmt.setBoolean(7, player.isWeaponEquipped());
+            stmt.setBoolean(8, player.isArmorEquipped());
+            stmt.setBoolean(9, player.isHelmEquipped());
+            stmt.setString(10, player.getName());
+            stmt.setString(11, String.valueOf(player.getClassType()));
+            stmt.setInt(12, player.getCoordinates().getX());
+            stmt.setInt(13, player.getCoordinates().getY());
+            stmt.setInt(14, player.getDbId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Failed to update player in database.", e);
+        }
+    }
+
+    private static void updateMap(Connection conn, Map currentMap, int id) {
+        InputStream uStream = Objects.requireNonNull(DatabaseManager.class.getClassLoader().getResourceAsStream("sql/update_map.sql"));
+        String updateQuery = getSQLString(uStream);
+
+        try (PreparedStatement stmt = conn.prepareStatement(updateQuery)) {
+            stmt.setInt(1, currentMap.getSize());
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            logger.log(Level.SEVERE, "Failed to update map in database.", e);
+        }
+    }
+
     public static void saveCurrentGameState(Player player, Map currentMap) throws SQLException {
         String insertGameState = "INSERT INTO game_states (player_id, map_id) VALUES (?, ?)";
+        String updateGameState = "UPDATE game_states SET map_id = ? WHERE player_id = ?";
 
         Connection conn = connect();
         assert conn != null;
         conn.setAutoCommit(false);
 
         try {
-            int mapId = saveMap(conn, currentMap);
-            int playerId = savePlayer(conn, player);
-            try (PreparedStatement stmt = conn.prepareStatement(insertGameState)) {
-                stmt.setInt(1, playerId);
-                stmt.setInt(2, mapId);
-                stmt.executeUpdate();
+            int playerId = player.getDbId();
+            int mapId;
+
+            if (playerId == -1) {
+                playerId = savePlayer(conn, player);
+                mapId = saveMap(conn, currentMap);
+
+                try (PreparedStatement stmt = conn.prepareStatement(insertGameState)) {
+                    stmt.setInt(1, playerId);
+                    stmt.setInt(2, mapId);
+                    stmt.executeUpdate();
+                }
+            } else {
+                updatePlayer(conn, player);
+
+                try (PreparedStatement stmt = conn.prepareStatement(
+                        "SELECT map_id FROM game_states WHERE player_id = ?")) {
+                    stmt.setInt(1, playerId);
+                    ResultSet rs = stmt.executeQuery();
+
+                    if (rs.next()) {
+                        mapId = rs.getInt("map_id");
+                        updateMap(conn, currentMap, mapId);
+
+                        try (PreparedStatement updateStmt = conn.prepareStatement(updateGameState)) {
+                            updateStmt.setInt(1, mapId);
+                            updateStmt.setInt(2, playerId);
+                            updateStmt.executeUpdate();
+                        }
+                    } else {
+                        mapId = saveMap(conn, currentMap);
+                        try (PreparedStatement insertStmt = conn.prepareStatement(insertGameState)) {
+                            insertStmt.setInt(1, playerId);
+                            insertStmt.setInt(2, mapId);
+                            insertStmt.executeUpdate();
+                        }
+                    }
+                }
             }
+
             conn.commit();
-            logger.setLevel(Level.INFO);
             logger.info("Game state saved successfully");
         } catch (Exception e) {
-            logger.setLevel(Level.SEVERE);
-            logger.severe("Failure during insertion: " + Arrays.toString(e.getStackTrace()));
+            conn.rollback();
+            logger.log(Level.SEVERE, "Failure during save", e);
+        } finally {
+            conn.setAutoCommit(true);
         }
     }
+
 
     public static Connection connect() {
         File dir = new File("data");

@@ -60,6 +60,7 @@ public class GamePanel {
 
         assert state != null;
         player = new PlayerBuilder()
+                .setDbId(state.id())
                 .setName(state.name())
                 .setClassType(state.archetype())
                 .setLevel(state.level())

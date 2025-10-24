@@ -2,7 +2,6 @@ package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.controller.ConsoleController;
 import com.warsaw42.swingy.coordinates.Coordinates;
-import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
