@@ -84,7 +84,7 @@ public class GuiView implements View {
     }
 
     @Override
-    public void runGameWon(Player player) throws InterruptedException {
+    public void runGameWon(Player player) {
         if (gameOverMenu == null) {
             gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
             cards.add(gameOverMenu, "GAME_WON");
@@ -94,7 +94,7 @@ public class GuiView implements View {
     }
 
     @Override
-    public void runGameOver(Player player) throws InterruptedException {
+    public void runGameOver(Player player) {
         if (gameOverMenu == null) {
             gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
             cards.add(gameOverMenu, "GAME_OVER");
@@ -104,6 +104,10 @@ public class GuiView implements View {
     }
 
     private void cleanupGamePanels() {
+        if (heroSelectionMenu != null) {
+            cards.remove(heroSelectionMenu);
+            heroSelectionMenu = null;
+        }
         if (playWindow != null) {
             cards.remove(playWindow);
             playWindow = null;

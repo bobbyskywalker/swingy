@@ -1,10 +1,15 @@
 package com.warsaw42.swingy.ui.menu;
 
 import com.warsaw42.swingy.database.HeroDisplayRecord;
+import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,6 +41,32 @@ public class HeroSelectionMenu extends AbstractMenu {
         heroJList.setForeground(Color.WHITE);
         heroJList.setSelectionBackground(Color.BLUE);
         heroJList.setSelectionForeground(Color.WHITE);
+
+        heroJList.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    int selectedIndex = heroJList.getSelectedIndex();
+                    if (selectedIndex != -1) {
+                        int heroId = heroList.get(selectedIndex).id();
+                        GamePanel.loadHero(heroId);
+                    }
+                }
+            }
+        });
+
+        heroJList.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    int index = heroJList.locationToIndex(e.getPoint());
+                    if (index != -1) {
+                        int heroId = heroList.get(index).id();
+                        GamePanel.loadHero(heroId);
+                    }
+                }
+            }
+        });
 
         scrollPane = new JScrollPane(heroJList);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -90,11 +121,11 @@ public class HeroSelectionMenu extends AbstractMenu {
         return menuOptions.toArray(new String[0]);
     }
 
-    public HeroDisplayRecord getSelectedHero() {
+    public int getSelectedHeroId() {
         int selectedIndex = heroJList.getSelectedIndex();
         if (selectedIndex != -1) {
-            return heroList.get(selectedIndex);
+            return heroList.get(selectedIndex).id();
         }
-        return null;
+        return -1;
     }
 }
