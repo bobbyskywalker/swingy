@@ -5,6 +5,7 @@ import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.view.GuiView;
 
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -19,6 +20,18 @@ public class HeroSelectionMenu extends AbstractMenu {
     private final transient List<HeroDisplayRecord> heroList;
     private JScrollPane scrollPane;
     private JList<String> heroJList;
+
+    private static final Color LIST_BG_COLOR = new Color(20, 20, 30, 200);
+    private static final Color LIST_FG_COLOR = new Color(230, 230, 250);
+    private static final Color LIST_SELECTION_BG_COLOR = new Color(16, 147, 87, 255);
+    private static final Color LIST_SELECTION_FG_COLOR = new Color(255, 255, 255);
+    private static final Color LIST_BORDER_COLOR = new Color(218, 165, 32, 180);
+    private static final Color LIST_SELECTION_BORDER_COLOR = new Color(100, 255, 185);
+    private static final Color LIST_SEPARATOR_COLOR = new Color(50, 50, 50, 100);
+    private static final Color SCROLLBAR_THUMB_COLOR = new Color(218, 165, 32, 180);
+    private static final Color SCROLLBAR_TRACK_COLOR = new Color(20, 20, 30);
+    private static final Color SCROLLBAR_BG_COLOR = new Color(30, 30, 40);
+
 
     private void initMenuOptions() {
         for (HeroDisplayRecord h : heroList) {
@@ -37,10 +50,42 @@ public class HeroSelectionMenu extends AbstractMenu {
         heroJList.setLayoutOrientation(JList.VERTICAL);
 
         heroJList.setFont(buttonFont);
-        heroJList.setBackground(Color.BLACK);
-        heroJList.setForeground(Color.WHITE);
-        heroJList.setSelectionBackground(Color.BLUE);
-        heroJList.setSelectionForeground(Color.WHITE);
+        heroJList.setBackground(LIST_BG_COLOR);
+        heroJList.setForeground(LIST_FG_COLOR);
+        heroJList.setSelectionBackground(LIST_SELECTION_BG_COLOR);
+        heroJList.setSelectionForeground(LIST_SELECTION_FG_COLOR);
+
+        // pad
+        heroJList.setFixedCellHeight(40);
+        heroJList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                                                          int index, boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(
+                        list, value, index, isSelected, cellHasFocus);
+
+                label.setFont(buttonFont);
+                label.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 0, LIST_SEPARATOR_COLOR),
+                        BorderFactory.createEmptyBorder(8, 15, 8, 15)
+                ));
+
+                if (isSelected) {
+                    label.setBackground(LIST_SELECTION_BG_COLOR);
+                    label.setForeground(LIST_SELECTION_FG_COLOR);
+                    label.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createLineBorder(LIST_SELECTION_BORDER_COLOR, 2),
+                            BorderFactory.createEmptyBorder(6, 13, 6, 13)
+                    ));
+                } else {
+                    label.setBackground(LIST_BG_COLOR);
+                    label.setForeground(LIST_FG_COLOR);
+                }
+
+                label.setOpaque(true);
+                return label;
+            }
+        });
 
         heroJList.addKeyListener(new KeyAdapter() {
             @Override
@@ -73,9 +118,20 @@ public class HeroSelectionMenu extends AbstractMenu {
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 
         scrollPane.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.DARK_GRAY, 2),
+                BorderFactory.createLineBorder(LIST_BORDER_COLOR, 3),
                 BorderFactory.createEmptyBorder(5, 5, 5, 5)
         ));
+        scrollPane.setBackground(LIST_BG_COLOR);
+        scrollPane.getViewport().setBackground(LIST_BG_COLOR);
+
+        scrollPane.getVerticalScrollBar().setBackground(SCROLLBAR_BG_COLOR);
+        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = SCROLLBAR_THUMB_COLOR;
+                this.trackColor = SCROLLBAR_TRACK_COLOR;
+            }
+        });
 
         setLayout(null);
         add(scrollPane);

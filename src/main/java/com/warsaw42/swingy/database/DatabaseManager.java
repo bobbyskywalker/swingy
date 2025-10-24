@@ -3,7 +3,6 @@ package com.warsaw42.swingy.database;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
-import org.sqlite.core.DB;
 
 import java.io.*;
 import java.sql.*;

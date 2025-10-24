@@ -1,4 +1,3 @@
-
 package com.warsaw42.swingy.view;
 
 import com.warsaw42.swingy.database.HeroDisplayRecord;
