@@ -247,8 +247,6 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         }
     }
 
-    private void handleSelectionInput(int keyCode, int numOptions) {}
-
     @Override
     public void keyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
@@ -262,8 +260,6 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             handleMainMenuInput(keyCode, numOptions);
         else if (id == GuiView.menuID.HERO_CREATION_MENU)
             handleHeroCreationInput(keyCode, numOptions);
-        else if (id == GuiView.menuID.HERO_SELECTION_MENU)
-            handleSelectionInput(keyCode, numOptions);
         else if (id == GuiView.menuID.PLAY_WINDOW)
             handleInputBox(keyCode);
         else if (id == GuiView.menuID.GAME_OVER_MENU)
