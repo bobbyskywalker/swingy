@@ -32,19 +32,27 @@ public class ConsoleView implements View {
 
     private static final Scanner IN = new Scanner(System.in);
     private final ConsoleController inputHandler = new ConsoleController(this, IN);
+    private volatile boolean active = true;
+
+
+    public void dispose() {
+        active = false;
+        System.out.println("[ConsoleView] Disposed.");
+    }
 
     @Override
     public void drawMenu() {
+        if (!active) return;
         System.out.println(AnsiCodes.PURPLE + GAME_SIGNATURE + AnsiCodes.RESET);
         System.out.println("Welcome to swingy!");
         System.out.println("Type commands to perform actions!");
         System.out.println(" N) New Hero\n L) Load Hero\n Q) Quit");
-
         getInput(null, null);
     }
 
     @Override
     public void runHeroCreation() {
+        if (!active) return;
         System.out.println(AnsiCodes.CYAN + "Select hero class by typing its name:" + AnsiCodes.RESET +
                 AnsiCodes.UNDERLINE +
                 "\n* KNIGHT" + AnsiCodes.RESET + " → Balanced fighter, excels in defense." +
@@ -65,24 +73,24 @@ public class ConsoleView implements View {
                 "\n    • Hit Points: 5*" +
 
                 "\n\n" + AnsiCodes.RESET);
-
         getInput(null, null);
     }
 
     public void runHeroLoading(List<HeroDisplayRecord> heroList) {
+        if (!active) return;
         System.out.println(AnsiCodes.CYAN + "Select a hero from the list by typing its ID.\n" + AnsiCodes.RESET);
         System.out.println(AnsiCodes.UNDERLINE + "ID | NAME | ARCHETYPE | LEVEL\n" + AnsiCodes.RESET);
-
         assert heroList != null;
-        for (HeroDisplayRecord hero : heroList) {
-            System.out.println(AnsiCodes.BOLD + hero.id() + " | " + hero.name() + " | " + hero.archetype() + " | " + hero.level() + "\n" + AnsiCodes.RESET);
-        }
+        for (HeroDisplayRecord hero : heroList)
+            System.out.println(AnsiCodes.BOLD + hero.id() + " | " + hero.name() + " | " + hero.archetype()
+                    + " | " + hero.level() + "\n" + AnsiCodes.RESET);
         getInput(null, null);
     }
 
     private void displayPlayerStats(Player player, Map currentMap) {
         System.out.println(AnsiCodes.PURPLE + player.getName() + ", the " + player.getClassType() + AnsiCodes.RESET);
-        System.out.println(AnsiCodes.GREEN + "LEVEL " + player.getLevel() + " (" + player.getCurrentXP() + " / " + player.getRequiredXP() + "XP)" + AnsiCodes.RESET);
+        System.out.println(AnsiCodes.GREEN + "LEVEL " + player.getLevel() + " (" + player.getCurrentXP()
+                + " / " + player.getRequiredXP() + "XP)" + AnsiCodes.RESET);
         String weaponBonus = player.isWeaponEquipped() ? " (Sword)" : "";
         System.out.println(AnsiCodes.CYAN + "Attack: " + player.getAttackPower() + weaponBonus + AnsiCodes.RESET);
         String armorBonus = player.isArmorEquipped() ? " (Armor)" : "";
@@ -90,51 +98,48 @@ public class ConsoleView implements View {
         String helmBonus = player.isHelmEquipped() ? "(Helm)" : "";
         System.out.println(AnsiCodes.CYAN + "HP: " + player.getHitPoints() + helmBonus + AnsiCodes.RESET);
         Coordinates coords = player.getCoordinates();
-        System.out.println(AnsiCodes.BOLD + "CURRENT MAP SIZE: " + currentMap.getSize() + " | " + "HERO POSITION: " + coords.getX() + ", " + coords.getY());
+        System.out.println(AnsiCodes.BOLD + "CURRENT MAP SIZE: " + currentMap.getSize()
+                + " | HERO POSITION: " + coords.getX() + ", " + coords.getY());
     }
 
     private void displayMap(Player player, Map currentMap) {
         final int mapSize = currentMap.getSize();
-        final Coordinates playerPos = player.getCoordinates();
-        final int pX = playerPos.getX();
-        final int pY = playerPos.getY();
-
+        final Coordinates pos = player.getCoordinates();
         for (int y = 0; y < mapSize; y++) {
-            for (int x = 0; x < mapSize; x++) {
-                if (pY == y && pX == x) {
-                    System.out.print("H ");
-                } else {
-                    System.out.print(". ");
-                }
-            }
+            for (int x = 0; x < mapSize; x++)
+                System.out.print((pos.getY() == y && pos.getX() == x) ? "H " : ". ");
             System.out.println();
         }
     }
 
     @Override
     public void runGame(Player player, Map currentMap) {
+        if (!active) return;
         displayMap(player, currentMap);
         displayPlayerStats(player, currentMap);
-        if (GamePanel.checkGameOver())
-            return ;
+        if (GamePanel.checkGameOver()) return;
         getInput(player, currentMap);
     }
 
     @Override
     public void runGameWon(Player player) throws InterruptedException {
-        System.out.println(AnsiCodes.BOLD + "After years of journey " + player.getName() + " has finally reached his new home....." + AnsiCodes.RESET);
+        if (!active) return;
+        System.out.println(AnsiCodes.BOLD + "After years of journey " + player.getName()
+                + " has finally reached his new home....." + AnsiCodes.RESET);
         System.out.println(AnsiCodes.GREEN + "Congratulations! You have completed the game." + AnsiCodes.RESET);
         System.out.println("Credits: https://github.com/bobbyskywalker");
-        Thread.sleep(6000);
+        Thread.sleep(4000);
         updateGameStateOffInput(GamePanel.GameState.MENU);
     }
 
     @Override
     public void runGameOver(Player player) throws InterruptedException {
-        System.out.println(AnsiCodes.BOLD + "Unfortunately, " + player.getName() + " has fallen into the void of eternity...." + AnsiCodes.RESET);
+        if (!active) return;
+        System.out.println(AnsiCodes.BOLD + "Unfortunately, " + player.getName()
+                + " has fallen into the void of eternity...." + AnsiCodes.RESET);
         System.out.println(AnsiCodes.RED + "GAME OVER" + AnsiCodes.RESET);
         System.out.println("Credits: https://github.com/bobbyskywalker");
-        Thread.sleep(6000);
+        Thread.sleep(4000);
         updateGameStateOffInput(GamePanel.GameState.MENU);
     }
 
@@ -143,31 +148,25 @@ public class ConsoleView implements View {
         GamePanel.setCurrentGameState(newState);
     }
 
-    /**
-     * Gets & validates the input
-     * Performs the suitable actions & updates by delegating the logic to the InputHandler.
-     */
     private void getInput(@Nullable Player player, @Nullable Map currentMap) {
-        String raw = IN.nextLine();
-        String normalized = raw == null ? "" : raw.trim().toUpperCase();
+        if (!active) return;
+        String raw;
+        try {
+            raw = IN.nextLine();
+        } catch (Exception e) {
+            return; // scanner closed
+        }
 
+        String normalized = raw == null ? "" : raw.trim().toUpperCase();
         switch (GamePanel.getCurrentGameState()) {
-            case MENU:
-                inputHandler.handleMenuInput(normalized);
-                break;
-            case HERO_CREATION:
-                inputHandler.handleHeroCreationInput(normalized);
-                break;
-            case HERO_SELECTION:
-                inputHandler.handleHeroSelectionInput(normalized);
-                break;
-            case GAMEPLAY:
+            case MENU -> inputHandler.handleMenuInput(normalized);
+            case HERO_CREATION -> inputHandler.handleHeroCreationInput(normalized);
+            case HERO_SELECTION -> inputHandler.handleHeroSelectionInput(normalized);
+            case GAMEPLAY -> {
                 assert player != null;
-                assert currentMap != null;
                 inputHandler.handleGameplayInput(normalized, player, currentMap);
-                break;
-            default:
-                break;
+            }
+            default -> { /**/ }
         }
     }
 }

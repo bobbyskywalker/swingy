@@ -15,6 +15,7 @@ import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
+import javax.swing.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -28,15 +29,11 @@ import java.util.logging.Logger;
  */
 public class GamePanel {
     public enum GameState {
-        MENU,
-        HERO_CREATION,
-        HERO_SELECTION,
-        GAMEPLAY,
-        GAME_OVER,
-        GAME_WON
+        MENU, HERO_CREATION, HERO_SELECTION, GAMEPLAY, GAME_OVER, GAME_WON
     }
 
     private static final Logger logger = GameLogger.getLogger();
+    private static final Random randomGen = new Random();
 
     private static boolean running = true;
     private static GameState currentGameState = GameState.MENU;
@@ -47,14 +44,35 @@ public class GamePanel {
     private static boolean mapInit = true;
     private static Map currentMap;
 
-    private static final Random randomGen = new Random();
 
     public static void switchViewMode() {
         if (currentView instanceof GuiView) {
             ((GuiView) currentView).dispose();
             currentView = new ConsoleView();
         } else {
-            currentView = new GuiView();
+            // Dispose old console view to stop blocking Scanner thread
+            if (currentView instanceof ConsoleView cv)
+                cv.dispose();
+
+            SwingUtilities.invokeLater(() -> currentView = new GuiView());
+        }
+
+        // Resync immediately with current state
+        resyncCurrentState();
+    }
+
+    private static void resyncCurrentState() {
+        try {
+            switch (currentGameState) {
+                case MENU -> currentView.drawMenu();
+                case HERO_CREATION -> currentView.runHeroCreation();
+                case HERO_SELECTION -> currentView.runHeroLoading(heroList);
+                case GAMEPLAY -> currentView.runGame(player, currentMap);
+                case GAME_OVER -> currentView.runGameOver(player);
+                case GAME_WON -> currentView.runGameWon(player);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -68,7 +86,6 @@ public class GamePanel {
 
     public static void loadHero(int id) {
         SelectedGameStateRecord state = DatabaseManager.buildFullGameState(id);
-
         assert state != null;
         player = new PlayerBuilder()
                 .setDbId(state.id())
@@ -97,7 +114,7 @@ public class GamePanel {
             DatabaseManager.saveCurrentGameState(player, currentMap);
         } catch (Exception e) {
             logger.setLevel(Level.SEVERE);
-            logger.severe("GamePanel called saveCurrentGameState which finished with failure: " + Arrays.toString(e.getStackTrace()));
+            logger.severe("saveCurrentGameState failed: " + Arrays.toString(e.getStackTrace()));
         }
     }
 
@@ -163,29 +180,12 @@ public class GamePanel {
     public static void handleGameState() throws InterruptedException {
         while (running) {
             switch (currentGameState) {
-                case MENU:
-                    runMenu();
-                    break;
-                case HERO_CREATION:
-                    runHeroCreation();
-                    break;
-                case HERO_SELECTION:
-                    runHeroSelection();
-                    break;
-                case GAMEPLAY:
-                    runGame();
-                    heroListInit = true;
-                    break;
-                case GAME_OVER:
-                    runGameOver();
-                    mapInit = true;
-                    break;
-                case GAME_WON:
-                    runGameWon();
-                    mapInit = true;
-                    break;
-                default:
-                    break;
+                case MENU -> runMenu();
+                case HERO_CREATION -> runHeroCreation();
+                case HERO_SELECTION -> runHeroSelection();
+                case GAMEPLAY -> { runGame(); heroListInit = true; }
+                case GAME_OVER -> { runGameOver(); mapInit = true; }
+                case GAME_WON -> { runGameWon(); mapInit = true; }
             }
         }
     }
