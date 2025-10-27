@@ -84,20 +84,12 @@ public class GuiView implements View {
 
     @Override
     public void runGameWon(Player player) {
-        if (gameOverMenu == null) {
-            gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
-            cards.add(gameOverMenu, "GAME_WON");
-        }
         ((CardLayout) cards.getLayout()).show(cards, "GAME_WON");
         gameOverMenu.requestFocusInWindow();
     }
 
     @Override
     public void runGameOver(Player player) {
-        if (gameOverMenu == null) {
-            gameOverMenu = new GameOverMenu(this, menuID.GAME_OVER_MENU);
-            cards.add(gameOverMenu, "GAME_OVER");
-        }
         ((CardLayout) cards.getLayout()).show(cards, "GAME_OVER");
         gameOverMenu.requestFocusInWindow();
     }
@@ -115,6 +107,11 @@ public class GuiView implements View {
             cards.remove(gameOverMenu);
             gameOverMenu = null;
         }
+    }
+
+    public void dispose() {
+        cleanupGamePanels();
+        window.dispose();
     }
 
     @Override

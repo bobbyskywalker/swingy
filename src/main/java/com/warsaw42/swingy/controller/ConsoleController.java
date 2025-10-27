@@ -147,6 +147,12 @@ public record ConsoleController(View viewRef, Scanner IN) {
             System.out.println(AnsiCodes.YELLOW + "Game Saved!" + AnsiCodes.RESET);
             return ;
         }
+
+        if (Objects.equals(normalized, "WINDOW") || Objects.equals(normalized, "window")) {
+            GamePanel.switchViewMode();
+            return;
+        }
+
         GameplayController.heroMove(player, normalized);
     }
 

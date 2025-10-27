@@ -9,6 +9,8 @@ import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.player.Player;
 import com.warsaw42.swingy.player.PlayerBuilder;
+import com.warsaw42.swingy.view.ConsoleView;
+import com.warsaw42.swingy.view.GuiView;
 import com.warsaw42.swingy.view.View;
 import com.warsaw42.swingy.villain.Villain;
 import org.jetbrains.annotations.Nullable;
@@ -46,6 +48,15 @@ public class GamePanel {
     private static Map currentMap;
 
     private static final Random randomGen = new Random();
+
+    public static void switchViewMode() {
+        if (currentView instanceof GuiView) {
+            ((GuiView) currentView).dispose();
+            currentView = new ConsoleView();
+        } else {
+            currentView = new GuiView();
+        }
+    }
 
     public static boolean isHeroIdInDatabase(int id) {
         for (HeroDisplayRecord h : heroList) {

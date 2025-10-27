@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Pattern;
 public class MovementInput {
     @NotBlank(message = "Please type a direction (N, S, W, E) or 'SAVE' to save the game")
     @Pattern(
-            regexp = "^(?i)([NSWE]|SAVE)$",
+            regexp = "^(?i)([NSWE]|SAVE|WINDOW)$",
             message = "Please type a direction (N, S, W, E) or 'SAVE' to save the game"
     )
     private final String heroMovementDir;

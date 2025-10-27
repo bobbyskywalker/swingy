@@ -153,6 +153,11 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             return ;
         }
 
+        if (Objects.equals(normalized, "window") || Objects.equals(normalized, "WINDOW")) {
+            GamePanel.switchViewMode();
+            return ;
+        }
+
         GameplayController.heroMove(player, normalized);
     }
 
