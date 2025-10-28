@@ -159,7 +159,7 @@ public class ConsoleView implements View {
         if (!active) return;
         String raw;
         try {
-            raw = IN.nextLine();
+            raw = in.nextLine();
         } catch (Exception e) {
             return; // scanner closed
         }
