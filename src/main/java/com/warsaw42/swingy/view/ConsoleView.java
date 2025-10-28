@@ -30,10 +30,17 @@ public class ConsoleView implements View {
     42 Warsaw 2025                                  
     """;
 
-    private static final Scanner IN = new Scanner(System.in);
-    private final ConsoleController inputHandler = new ConsoleController(this, IN);
+    private final Scanner in;
+    private final ConsoleController inputHandler;
     private volatile boolean active = true;
 
+    public ConsoleView() {
+        in = new Scanner(System.in);
+        /* buf flush on view change */
+        if (in.hasNextLine())
+            in.nextLine();
+        inputHandler = new ConsoleController(this, in);
+    }
 
     public void dispose() {
         active = false;
