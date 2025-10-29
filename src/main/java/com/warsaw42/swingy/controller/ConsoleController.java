@@ -1,13 +1,14 @@
 package com.warsaw42.swingy.controller;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
+import com.warsaw42.swingy.util.GameMessenger;
 import com.warsaw42.swingy.validation.*;
 import com.warsaw42.swingy.view.View;
-import com.warsaw42.swingy.villain.Villain;
+import com.warsaw42.swingy.entity.villain.Villain;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -42,17 +43,17 @@ public record ConsoleController(View viewRef, Scanner IN) {
         Set<ConstraintViolation<MenuInput>> violations = VALIDATOR.validate(req);
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.FAIL_MARKER + msg + AnsiCodes.RESET);
         }
 
         switch (normalized) {
             case "N" -> {
-                System.out.println(AnsiCodes.GREEN + "Starting a new hero...\n" + AnsiCodes.RESET);
+                GameMessenger.println(AnsiCodes.GREEN + GameMessenger.STARTING_NEW_HERO + AnsiCodes.RESET);
                 viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
             }
             case "L" -> viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
             case "Q" -> {
-                System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
+                GameMessenger.println(AnsiCodes.PURPLE + GameMessenger.GOODBYE + AnsiCodes.RESET);
                 System.exit(1);
             }
             default -> { /**/ }
@@ -71,11 +72,11 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.FAIL_MARKER + msg + AnsiCodes.RESET);
             return;
         }
 
-        System.out.println(AnsiCodes.CYAN + "Class selected! Now enter your hero's name:" + AnsiCodes.RESET);
+        GameMessenger.println(AnsiCodes.CYAN + GameMessenger.CLASS_SELECTED + AnsiCodes.RESET);
         String raw = IN.nextLine();
         String normalizedName = raw == null ? "" : raw.trim();
 
@@ -84,7 +85,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
             return;
         }
 
@@ -93,7 +94,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
         String heroName = fullInput.getHeroName();
         String heroClass = fullInput.getHeroClass();
 
-        System.out.println(AnsiCodes.GREEN + "✔ Hero created: "
+        GameMessenger.println(AnsiCodes.GREEN + GameMessenger.HERO_CREATED
                 + heroName + " the "
                 + heroClass + AnsiCodes.RESET + "\n\n");
 
@@ -107,7 +108,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.FAIL_MARKER + msg + AnsiCodes.RESET);
             return;
         }
 
@@ -115,12 +116,12 @@ public record ConsoleController(View viewRef, Scanner IN) {
         try {
             id = Integer.parseInt(selection);
         } catch (NumberFormatException e) {
-            System.out.println(AnsiCodes.RED + "Invalid number. Please try again." + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.INVALID_ID + AnsiCodes.RESET);
             return ;
         }
 
         if (!GamePanel.isHeroIdInDatabase(id)) {
-            System.out.println(AnsiCodes.RED + "Unknown ID, please try again." + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.UNKNOWN_ID + AnsiCodes.RESET);
             return ;
         }
 
@@ -136,13 +137,13 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
         if (!violations.isEmpty()) {
             String msg = violations.iterator().next().getMessage();
-            System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.FAIL_MARKER + msg + AnsiCodes.RESET);
             return;
         }
 
         if (Objects.equals(normalized, "save") || Objects.equals(normalized, "SAVE")) {
             GamePanel.saveCurrentGameState();
-            System.out.println(AnsiCodes.YELLOW + "Game Saved!" + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.YELLOW + GameMessenger.GAME_SAVED + AnsiCodes.RESET);
             return ;
         }
 
@@ -158,8 +159,8 @@ public record ConsoleController(View viewRef, Scanner IN) {
         boolean fightResolved = false;
 
         while (!fightResolved) {
-            System.out.println(AnsiCodes.RED + "A villain has attacked you! Do you want to FIGHT or RUN?" + AnsiCodes.RESET);
-            System.out.println(AnsiCodes.UNDERLINE + "Villain power: " + villain.getPower() + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.RED + GameMessenger.VILLAIN_ATTACKED + AnsiCodes.RESET);
+            GameMessenger.println(AnsiCodes.UNDERLINE + GameMessenger.VILLAIN_POWER + villain.getPower() + AnsiCodes.RESET);
             String raw = IN.nextLine();
             String normalized = raw == null ? "" : raw.trim().toUpperCase();
 
@@ -168,7 +169,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
 
             if (!violations.isEmpty()) {
                 String msg = violations.iterator().next().getMessage();
-                System.out.println(AnsiCodes.RED + "✖ " + msg + AnsiCodes.RESET);
+                GameMessenger.println(AnsiCodes.RED + GameMessenger.FAIL_MARKER + msg + AnsiCodes.RESET);
             }
 
             FightInput fightInput = new FightInput(normalized);
@@ -176,17 +177,17 @@ public record ConsoleController(View viewRef, Scanner IN) {
             switch (cmd) {
                 case "RUN":
                     if (GamePanel.simPlayerRun()) {
-                        System.out.println(AnsiCodes.BLUE + "You sucessfully ran away!" + AnsiCodes.RESET);
+                        GameMessenger.println(AnsiCodes.BLUE + GameMessenger.RUN_SUCCESS + AnsiCodes.RESET);
                         player.setCoordinates(prevPos);
                     } else {
-                        System.out.println(AnsiCodes.BLUE + "You failed to run away, you need to fight!" + AnsiCodes.RESET);
+                        GameMessenger.println(AnsiCodes.BLUE + GameMessenger.RUN_FAIL + AnsiCodes.RESET);
                         GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
                     }
                     fightResolved = true;
                     player.setInFight(false);
                     break;
                 case "FIGHT":
-                    System.out.println(AnsiCodes.BLUE + "Let the games begin..." + AnsiCodes.RESET);
+                    GameMessenger.println(AnsiCodes.BLUE + GameMessenger.FIGHT_START + AnsiCodes.RESET);
                     GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
                     fightResolved = true;
                     player.setInFight(false);

@@ -1,8 +1,8 @@
 package com.warsaw42.swingy.map;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
-import com.warsaw42.swingy.player.Player;
-import com.warsaw42.swingy.villain.Villain;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.player.Player;
+import com.warsaw42.swingy.entity.villain.Villain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -91,32 +91,5 @@ public class Map {
 
     public void setVillains(List<Villain> villains) {
         this.villains = villains;
-    }
-
-    /* DEBUG */
-    public void printMap(Coordinates heroPos) {
-        for (int y = 0; y < size; y++) {
-            for (int x = 0; x < size; x++) {
-                boolean found = false;
-
-                if (heroPos.getX() == x && heroPos.getY() == y) {
-                    System.out.print("H ");
-                    found = true;
-                }
-                if (!found) {
-                    for (Villain v : villains) {
-                        Coordinates c = v.getCoordinates();
-                        if (c.getX() == x && c.getY() == y) {
-                            System.out.print("V ");
-                            found = true;
-                            break;
-                        }
-                    }
-                }
-                if (!found)
-                    System.out.print(". ");
-            }
-            System.out.println();
-        }
     }
 }

@@ -1,12 +1,13 @@
 package com.warsaw42.swingy.controller;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.util.AnsiCodes;
+import com.warsaw42.swingy.util.GameMessenger;
 import com.warsaw42.swingy.validation.MovementInput;
-import com.warsaw42.swingy.villain.Villain;
+import com.warsaw42.swingy.entity.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
 public class GameplayController {
@@ -36,35 +37,35 @@ public class GameplayController {
             if (item != null) {
 
                 if (parent == null)
-                    System.out.println(AnsiCodes.CYAN + "You obtain a " + item + "!" + AnsiCodes.RESET);
+                    GameMessenger.println(AnsiCodes.CYAN + GameMessenger.ITEM_OBTAIN + item + "!" + AnsiCodes.RESET);
                 else
-                    parent.printTextAreaGameMsg("You obtain a " + item + "!");
+                    parent.printTextAreaGameMsg(GameMessenger.ITEM_OBTAIN + item + "!");
 
                 player.tryEquip(item);
             }
             int xp = GamePanel.calcRewardXP(villain);
 
             if (parent == null)
-                System.out.println(AnsiCodes.GREEN + "You won! Congratulations. You gained " + xp + " experience." + AnsiCodes.RESET);
+                GameMessenger.println(AnsiCodes.GREEN + GameMessenger.FIGHT_WON + xp + " experience." + AnsiCodes.RESET);
             else
-                parent.printTextAreaGameMsg("You won! Congratulations. You gained " + xp + " experience.");
+                parent.printTextAreaGameMsg(GameMessenger.FIGHT_WON + xp + " experience.");
 
             player.setCurrentXP(player.getCurrentXP() + xp);
             if (player.getCurrentXP() >= player.getRequiredXP()) {
                 GamePanel.levelPlayerUp();
 
                 if (parent == null)
-                    System.out.println(AnsiCodes.PURPLE + "Congratulations! You reached level " + player.getLevel() + "!" + AnsiCodes.RESET);
+                    GameMessenger.println(AnsiCodes.PURPLE + GameMessenger.LVL_UP + player.getLevel() + "!" + AnsiCodes.RESET);
                 else
-                    parent.printTextAreaGameMsg("Congratulations! You reached level " + player.getLevel() + "!");
+                    parent.printTextAreaGameMsg(GameMessenger.LVL_UP + player.getLevel() + "!");
             }
             currentMap.getVillains().remove(villain);
         } else {
 
             if (parent == null)
-                System.out.println(AnsiCodes.RED + "Defeat! You lose one HP point." + AnsiCodes.RESET);
+                GameMessenger.println(AnsiCodes.RED + GameMessenger.DEFEAT + AnsiCodes.RESET);
             else
-                parent.printTextAreaGameMsg("Defeat! You lose one HP point.");
+                parent.printTextAreaGameMsg(GameMessenger.DEFEAT);
 
             player.setCoordinates(prevPos);
             player.setHitPoints(player.getHitPoints() - 1);

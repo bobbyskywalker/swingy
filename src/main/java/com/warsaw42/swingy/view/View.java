@@ -3,7 +3,7 @@ package com.warsaw42.swingy.view;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.map.Map;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 
 import java.util.List;
 

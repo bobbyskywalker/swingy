@@ -1,7 +1,7 @@
 package com.warsaw42.swingy.ui.menu;
 
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.view.GuiView;
 
 import java.awt.*;

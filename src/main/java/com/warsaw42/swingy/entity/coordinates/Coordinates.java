@@ -1,4 +1,4 @@
-package com.warsaw42.swingy.coordinates;
+package com.warsaw42.swingy.entity.coordinates;
 
 /**
  * Player class attribute utility.

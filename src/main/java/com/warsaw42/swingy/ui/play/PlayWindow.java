@@ -3,9 +3,9 @@ package com.warsaw42.swingy.ui.play;
 import com.warsaw42.swingy.panel.GamePanel;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.view.GuiView;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.map.Map;
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

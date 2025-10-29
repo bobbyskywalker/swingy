@@ -1,6 +1,6 @@
-package com.warsaw42.swingy.player;
+package com.warsaw42.swingy.entity.player;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 
 public class Player {
     public int getDbId() {

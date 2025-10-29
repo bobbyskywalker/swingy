@@ -1,6 +1,6 @@
-package com.warsaw42.swingy.villain;
+package com.warsaw42.swingy.entity.villain;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 
 public class Villain {
     private int power;

@@ -1,16 +1,17 @@
 package com.warsaw42.swingy.controller;
 
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
+import com.warsaw42.swingy.util.GameMessenger;
 import com.warsaw42.swingy.validation.FightInput;
 import com.warsaw42.swingy.validation.HeroCreationInput;
 import com.warsaw42.swingy.panel.GamePanel;
-import com.warsaw42.swingy.player.Player;
+import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.validation.MovementInput;
 import com.warsaw42.swingy.view.GuiView;
-import com.warsaw42.swingy.villain.Villain;
+import com.warsaw42.swingy.entity.villain.Villain;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -113,7 +114,7 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
 
             case KeyEvent.VK_ENTER:
                 int selectedOption = menuRef.getSelectedOption();
-                String name = JOptionPane.showInputDialog(null, "Enter your hero's name:");
+                String name = JOptionPane.showInputDialog(null, GameMessenger.GUI_ENTER_NAME);
                 String selectedArchetype = verifySelectedArchetype(selectedOption);
                 if (validatePlayerName(selectedArchetype, name)) {
                     GamePanel.setPlayer(new Player(name, selectedArchetype));
@@ -149,7 +150,7 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
 
         if (Objects.equals(normalized, "save") || Objects.equals(normalized, "SAVE")) {
             GamePanel.saveCurrentGameState();
-            printTextAreaGameMsg("Game Saved!");
+            printTextAreaGameMsg(GameMessenger.GAME_SAVED);
             return ;
         }
 
@@ -162,8 +163,8 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
     }
 
     private void printFightMsg(Villain villain) {
-        printTextAreaGameMsg("A villain has attacked you! Do you want to FIGHT or RUN?");
-        printTextAreaGameMsg("Villain power: " + villain.getPower());
+        printTextAreaGameMsg(GameMessenger.VILLAIN_ATTACKED);
+        printTextAreaGameMsg(GameMessenger.VILLAIN_POWER + villain.getPower());
     }
 
     private void processFightCommand(String normalized, Villain villain, Player player, Coordinates prevPos, Map currentMap) {
@@ -181,21 +182,21 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         switch (cmd) {
             case "RUN":
                 if (GamePanel.simPlayerRun()) {
-                    printTextAreaGameMsg("You successfully ran away!");
+                    printTextAreaGameMsg(GameMessenger.RUN_SUCCESS);
                     player.setCoordinates(prevPos);
                 } else {
-                    printTextAreaGameMsg("You failed to run away, you need to fight!");
+                    printTextAreaGameMsg(GameMessenger.RUN_FAIL);
                     GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
                 }
                 player.setInFight(false);
                 break;
             case "FIGHT":
-                printTextAreaGameMsg("Let the games begin...");
+                printTextAreaGameMsg(GameMessenger.FIGHT_START);
                 GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
                 player.setInFight(false);
                 break;
             default:
-                printTextAreaGameMsg("Invalid command. Please enter FIGHT or RUN.");
+                printTextAreaGameMsg(GameMessenger.GUI_INVALID_FIGHT_CMD);
         }
     }
 

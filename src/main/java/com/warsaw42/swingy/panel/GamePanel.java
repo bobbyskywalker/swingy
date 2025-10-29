@@ -1,18 +1,19 @@
 package com.warsaw42.swingy.panel;
 
 import com.warsaw42.swingy.controller.GuiController;
-import com.warsaw42.swingy.coordinates.Coordinates;
+import com.warsaw42.swingy.entity.coordinates.Coordinates;
 import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
 import com.warsaw42.swingy.database.SelectedGameStateRecord;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
-import com.warsaw42.swingy.player.Player;
-import com.warsaw42.swingy.player.PlayerBuilder;
+import com.warsaw42.swingy.entity.player.Player;
+import com.warsaw42.swingy.entity.player.PlayerBuilder;
+import com.warsaw42.swingy.util.GameMessenger;
 import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.GuiView;
 import com.warsaw42.swingy.view.View;
-import com.warsaw42.swingy.villain.Villain;
+import com.warsaw42.swingy.entity.villain.Villain;
 import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
@@ -222,11 +223,11 @@ public class GamePanel {
         playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
         villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
 
-        String fightBreakdown = String.format("Fight breakdown: Hero %.2f vs Villain %.2f",
+        String fightBreakdown = String.format(GameMessenger.FIGHT_BREAKDOWN,
                 playerCombatPower, villainCombatPower);
 
         if (parent == null) {
-            System.out.println(fightBreakdown);
+            GameMessenger.println(fightBreakdown);
         } else {
             parent.printTextAreaGameMsg(fightBreakdown);
         }
