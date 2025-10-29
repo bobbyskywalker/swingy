@@ -16,20 +16,13 @@ import java.util.Scanner;
 
 public class ConsoleView implements View {
     private static final String GAME_SIGNATURE = """
-                             __                              \s
-                            |                               s
-      _______  __   __   __  $$ _______    ______   __    __s
-     /       |   |   |  |  |         /       |    |  
-    |  $$$$$$$| $$ | $$ | $$| $$| $$$$$$$|  $$$$$$| $$  | $$
-     $$     | $$ | $$ | $$| $$| $$  | $$| $$  | $$| $$  | $$
-     _$$$$$$| $$_/ $$_/ $$| $$| $$  | $$| $$__| $$| $$__/ $$
-    |       $$ $$   $$   $$| $$| $$  | $$ $$    $$ $$    $$
-     $$$$$$$   $$$$$$$$$  $$ $$   $$ _$$$$$$$ _$$$$$$$
-                                          |  __| $$|  __| $$
-                                           $$    $$ $$    $$
-                                            $$$$$$   $$$$$$\s
+                             __                   \s
+            .-----.--.--.--.|__|.-----.-----.--.--.
+            |__ --|  |  |  ||  ||     |  _  |  |  |
+            |_____|________||__||__|__|___  |___  |
+                                      |_____|_____|\s
     Created by agarbacz
-    42 Warsaw 2025                                  
+    42 Warsaw 2025
     """;
 
     private final Scanner in;
@@ -39,11 +32,13 @@ public class ConsoleView implements View {
     public ConsoleView() {
         in = new Scanner(System.in);
         /* buf flush on view change */
+        GameMessenger.println("Press enter to start");
         if (in.hasNextLine())
             in.nextLine();
         inputHandler = new ConsoleController(this, in);
     }
 
+    @Override
     public void dispose() {
         active = false;
         GameLogger.getLogger().info("[ConsoleView] Disposed.");

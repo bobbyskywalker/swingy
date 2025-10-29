@@ -117,6 +117,7 @@ public class GuiView implements View {
         }
     }
 
+    @Override
     public void dispose() {
         cleanupGamePanels();
         window.dispose();

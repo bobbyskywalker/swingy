@@ -16,4 +16,5 @@ public interface View {
     void runGameWon(Player player) throws InterruptedException;
     void runGameOver(Player player) throws InterruptedException;
     void updateGameStateOffInput(GamePanel.GameState newState); // Note: to be called by the controller
+    void dispose();
 }
