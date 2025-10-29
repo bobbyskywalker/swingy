@@ -1,6 +1,7 @@
 package com.warsaw42.swingy.controller;
 
 import com.warsaw42.swingy.entity.coordinates.Coordinates;
+import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.ui.menu.AbstractMenu;
 import com.warsaw42.swingy.ui.play.PlayWindow;
@@ -22,6 +23,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Objects;
 import java.util.Set;
+import java.util.logging.Level;
 
 /**
  * Key Input-based Menu controller.
@@ -237,8 +239,14 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             String fullText = inputBox.getText();
             int lastPos = playWindow.getLastInputPosition();
 
-            String input = fullText.substring(lastPos).trim().toUpperCase();
-            handleGameplayInput(input);
+            try {
+                String input = fullText.substring(lastPos).trim().toUpperCase();
+                handleGameplayInput(input);
+            } catch (StringIndexOutOfBoundsException e) {
+                inputBox.setText("");
+                playWindow.setLastInputPosition(0);
+                GameLogger.getLogger().log(Level.WARNING, "User cleared the input box, resetting.");
+            }
 
             inputBox.append("\n> ");
             playWindow.setLastInputPosition(inputBox.getText().length());
