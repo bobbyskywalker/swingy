@@ -1,5 +1,7 @@
 package com.warsaw42.swingy.database;
 
+import com.warsaw42.swingy.exception.MapPersistenceException;
+import com.warsaw42.swingy.exception.PlayerPersistenceException;
 import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.entity.player.Player;
@@ -34,6 +36,7 @@ public class DatabaseManager {
             logger.setLevel(Level.SEVERE);
             logger.severe("SQLite JDBC driver load failed");
             logger.severe(Arrays.toString(e.getStackTrace()));
+            System.exit(1);
         }
     }
 
@@ -48,13 +51,31 @@ public class DatabaseManager {
                 if (rs.next()) {
                     mapId = rs.getInt(1);
                 } else {
+                    logger.severe(() -> "Failed to retrieve generated map ID for map: ");
                     throw new SQLException("Failed to get MapID");
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            logger.severe("Error saving map to database: " + e);
+            throw new MapPersistenceException("Error saving map to database.", e);
         }
         return mapId;
+    }
+
+    private static void setPlayerColumns(PreparedStatement stmt, Player player) throws SQLException {
+        stmt.setInt(1, player.getLevel());
+        stmt.setInt(2, player.getCurrentXP());
+        stmt.setInt(3, player.getRequiredXP());
+        stmt.setInt(4, player.getAttackPower());
+        stmt.setInt(5, player.getDefensePoints());
+        stmt.setInt(6, player.getHitPoints());
+        stmt.setBoolean(7, player.isWeaponEquipped());
+        stmt.setBoolean(8, player.isArmorEquipped());
+        stmt.setBoolean(9, player.isHelmEquipped());
+        stmt.setString(10, player.getName());
+        stmt.setString(11, String.valueOf(player.getClassType()));
+        stmt.setInt(12, player.getCoordinates().getX());
+        stmt.setInt(13, player.getCoordinates().getY());
     }
 
     private static int savePlayer(Connection conn, Player player) {
@@ -69,19 +90,7 @@ public class DatabaseManager {
 
         int playerId;
         try (PreparedStatement stmt = conn.prepareStatement(insertPlayer, Statement.RETURN_GENERATED_KEYS)) {
-            stmt.setInt(1, player.getLevel());
-            stmt.setInt(2, player.getCurrentXP());
-            stmt.setInt(3, player.getRequiredXP());
-            stmt.setInt(4, player.getAttackPower());
-            stmt.setInt(5, player.getDefensePoints());
-            stmt.setInt(6, player.getHitPoints());
-            stmt.setBoolean(7, player.isWeaponEquipped());
-            stmt.setBoolean(8, player.isArmorEquipped());
-            stmt.setBoolean(9, player.isHelmEquipped());
-            stmt.setString(10, player.getName());
-            stmt.setString(11, String.valueOf(player.getClassType()));
-            stmt.setInt(12, player.getCoordinates().getX());
-            stmt.setInt(13, player.getCoordinates().getY());
+            setPlayerColumns(stmt, player);
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -89,11 +98,13 @@ public class DatabaseManager {
                     playerId = rs.getInt(1);
                     player.setDbId(playerId);
                 } else {
-                    throw new SQLException("Failed to get PlayerID");
+                    logger.severe(() -> "Failed to retrieve generated player ID for player: " + player.getName());
+                    throw new PlayerPersistenceException("Failed to retrieve generated player ID from database.");
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            logger.severe("Error saving player to database: " + player.getName() + e);
+            throw new PlayerPersistenceException("Error saving player to database.", e);
         }
         return playerId;
     }
@@ -103,19 +114,7 @@ public class DatabaseManager {
         String updateQuery = getSQLString(uStream);
 
         try (PreparedStatement stmt = conn.prepareStatement(updateQuery)) {
-            stmt.setInt(1, player.getLevel());
-            stmt.setInt(2, player.getCurrentXP());
-            stmt.setInt(3, player.getRequiredXP());
-            stmt.setInt(4, player.getAttackPower());
-            stmt.setInt(5, player.getDefensePoints());
-            stmt.setInt(6, player.getHitPoints());
-            stmt.setBoolean(7, player.isWeaponEquipped());
-            stmt.setBoolean(8, player.isArmorEquipped());
-            stmt.setBoolean(9, player.isHelmEquipped());
-            stmt.setString(10, player.getName());
-            stmt.setString(11, String.valueOf(player.getClassType()));
-            stmt.setInt(12, player.getCoordinates().getX());
-            stmt.setInt(13, player.getCoordinates().getY());
+            setPlayerColumns(stmt, player);
             stmt.setInt(14, player.getDbId());
             stmt.executeUpdate();
         } catch (SQLException e) {
@@ -186,7 +185,7 @@ public class DatabaseManager {
             }
 
             conn.commit();
-            logger.info("Game state saved successfully");
+            logger.log(Level.INFO, "Game state saved successfully");
         } catch (Exception e) {
             conn.rollback();
             logger.log(Level.SEVERE, "Failure during save", e);
@@ -195,27 +194,21 @@ public class DatabaseManager {
         }
     }
 
-
-    public static Connection connect() {
+    public static Connection connect() throws SQLException {
         File dir = new File("data");
         if (!dir.exists()) {
             dir.mkdirs();
         }
 
-        File db = new File(DB_NAME);
-        boolean exists = db.exists();
+        boolean exists = new File(DB_NAME).exists();
+        Connection conn = DriverManager.getConnection(DB_URL);
 
-        try {
-            Connection conn = DriverManager.getConnection(DB_URL);
-            assert conn != null;
-            if (!exists) {
-                createTables(conn);
-            }
-            return conn;
-        } catch (SQLException e) {
-            logger.log(Level.SEVERE, DB_CONN_FAIL, e);
-            return null;
+        if (!exists) {
+            createTables(conn);
         }
+
+        logger.info("Database connection initialized.");
+        return conn;
     }
 
     private static String getSQLString(InputStream resource) {
@@ -316,6 +309,7 @@ public class DatabaseManager {
         } catch (SQLException e) {
             logger.setLevel(Level.SEVERE);
             logger.severe(Arrays.toString(e.getStackTrace()));
+            System.exit(1);
         }
     }
 }
