@@ -32,23 +32,22 @@ public class Map {
         return (int) Math.max(1, base * distFactor * randFactor);
     }
 
-    public void spawnVillains(final int heroLevel) {
-        int center = size / 2;
-
-        // border villains
+    private void spawnBorderVillains(int heroLevel, int center) {
         for (int i = 1; i < size - 1; i++) {
             villains.add(new Villain(scaleVillainPower(heroLevel, center), new Coordinates(i, 0)));
             villains.add(new Villain(scaleVillainPower(heroLevel, center), new Coordinates(i, size - 1)));
             villains.add(new Villain(scaleVillainPower(heroLevel, center), new Coordinates(0, i)));
             villains.add(new Villain(scaleVillainPower(heroLevel, center), new Coordinates(size - 1, i)));
         }
+    }
 
+    private void spawnInnerVillains(int heroLevel, int center) {
         for (int y = 1; y < size - 1; y++) {
             for (int x = 1; x < size - 1; x++) {
                 if (x == center && y == center)
                     continue;
 
-                if (rand.nextDouble() < 0.30) {
+                if (heroLevel == 1 || rand.nextDouble() < 0.30) {
                     double distance = distanceFromCenter(x, y, center);
                     int villainPower = scaleVillainPower(heroLevel, distance);
                     if (rand.nextDouble() < 0.08) {
@@ -58,6 +57,13 @@ public class Map {
                 }
             }
         }
+    }
+
+    public void spawnVillains(final int heroLevel) {
+        int center = size / 2;
+
+        spawnBorderVillains(heroLevel, center);
+        spawnInnerVillains(heroLevel, center);
     }
 
     public Villain isPlayerOnEnemyPos(Player player) {
