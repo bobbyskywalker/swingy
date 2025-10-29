@@ -24,15 +24,17 @@ public class PlayWindow extends AbstractMenu {
     private int lastInputPosition = 0;
 
     // fonts
-    private static final Font MAP_FONT = new Font("Serif", Font.BOLD, 18);
-    private static final Font MAP_SIZE_FONT = new Font("Serif", Font.ITALIC, 12);
-    private static final Font HERO_STATS_TITLE_FONT = new Font("Serif", Font.BOLD, 20);
-    private static final Font PLAYER_NAME_FONT = new Font("Serif", Font.BOLD | Font.ITALIC, 16);
-    private static final Font ARCHETYPE_FONT = new Font("Serif", Font.ITALIC, 14);
-    private static final Font LVL_FONT = new Font("SansSerif", Font.BOLD, 14);
-    private static final Font XP_FONT = new Font("SansSerif", Font.PLAIN, 12);
-    private static final Font STAT_FONT = new Font("SansSerif", Font.BOLD, 13);
-    private static final Font POS_FONT = new Font("SansSerif", Font.ITALIC, 11);
+    private static final String SERIF_ID = "Serif";
+    private static final String SANS_SERIF_ID = "SansSerif";
+    private static final Font MAP_FONT = new Font(SERIF_ID, Font.BOLD, 18);
+    private static final Font MAP_SIZE_FONT = new Font(SERIF_ID, Font.ITALIC, 12);
+    private static final Font HERO_STATS_TITLE_FONT = new Font(SERIF_ID, Font.BOLD, 20);
+    private static final Font PLAYER_NAME_FONT = new Font(SERIF_ID, Font.BOLD | Font.ITALIC, 16);
+    private static final Font ARCHETYPE_FONT = new Font(SERIF_ID, Font.ITALIC, 14);
+    private static final Font LVL_FONT = new Font(SANS_SERIF_ID, Font.BOLD, 14);
+    private static final Font XP_FONT = new Font(SANS_SERIF_ID, Font.PLAIN, 12);
+    private static final Font STAT_FONT = new Font(SANS_SERIF_ID, Font.BOLD, 13);
+    private static final Font POS_FONT = new Font(SANS_SERIF_ID, Font.ITALIC, 11);
     private static final Font INPUT_FONT = new Font("Monospaced", Font.PLAIN, 12);
 
     // map colors
@@ -143,6 +145,7 @@ public class PlayWindow extends AbstractMenu {
                 int cellY = startY + (y * cellSize);
 
                 boolean isPlayer = (playerX == x && playerY == y);
+                @SuppressWarnings("java:S2589") /* sonar false positive */
                 boolean isBorder = (x == 0 || y == 0 || x == mapSize - 1 || y == mapSize - 1);
 
                 if (isBorder) {

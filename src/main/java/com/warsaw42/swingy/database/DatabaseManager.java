@@ -8,6 +8,7 @@ import java.io.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
@@ -16,6 +17,8 @@ import java.util.logging.Logger;
 public class DatabaseManager {
     private static final String DB_NAME = "data/saves.db";
     private static final String DB_URL = "jdbc:sqlite:" + DB_NAME;
+
+    private static final String DB_CONN_FAIL = "Database connection failed";
 
     static Logger logger = GameLogger.getLogger();
 
@@ -210,7 +213,7 @@ public class DatabaseManager {
             }
             return conn;
         } catch (SQLException e) {
-            logger.log(Level.SEVERE, "Database connection failed.", e);
+            logger.log(Level.SEVERE, DB_CONN_FAIL, e);
             return null;
         }
     }
@@ -246,9 +249,9 @@ public class DatabaseManager {
             }
 
         } catch (SQLException e) {
-            logger.log(Level.SEVERE, "Database connection failed.", e);
+            logger.log(Level.SEVERE, DB_CONN_FAIL, e);
         }
-        return null;
+        return Collections.emptyList();
     }
 
     private static SelectedGameStateRecord buildGameStateRecord(ResultSet gameStateSet) throws SQLException {
@@ -288,7 +291,7 @@ public class DatabaseManager {
                 return buildGameStateRecord(gameStateSet);
             }
         } catch (SQLException e) {
-            logger.log(Level.SEVERE, "Database connection failed.", e);
+            logger.log(Level.SEVERE, DB_CONN_FAIL, e);
         }
         return null;
     }

@@ -46,8 +46,8 @@ public class GamePanel {
 
 
     public static void switchViewMode() {
-        if (currentView instanceof GuiView) {
-            ((GuiView) currentView).dispose();
+        if (currentView instanceof GuiView guiView) {
+            guiView.dispose();
             currentView = new ConsoleView();
         } else {
             // Dispose old console view to stop blocking Scanner thread

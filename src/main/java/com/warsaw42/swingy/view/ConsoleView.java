@@ -87,7 +87,6 @@ public class ConsoleView implements View {
         if (!active) return;
         System.out.println(AnsiCodes.CYAN + "Select a hero from the list by typing its ID.\n" + AnsiCodes.RESET);
         System.out.println(AnsiCodes.UNDERLINE + "ID | NAME | ARCHETYPE | LEVEL\n" + AnsiCodes.RESET);
-        assert heroList != null;
         for (HeroDisplayRecord hero : heroList)
             System.out.println(AnsiCodes.BOLD + hero.id() + " | " + hero.name() + " | " + hero.archetype()
                     + " | " + hero.level() + "\n" + AnsiCodes.RESET);

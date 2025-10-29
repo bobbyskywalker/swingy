@@ -50,9 +50,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
                 System.out.println(AnsiCodes.GREEN + "Starting a new hero...\n" + AnsiCodes.RESET);
                 viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_CREATION);
             }
-            case "L" -> {
-                viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
-            }
+            case "L" -> viewRef.updateGameStateOffInput(GamePanel.GameState.HERO_SELECTION);
             case "Q" -> {
                 System.out.println(AnsiCodes.PURPLE + "Goodbye!" + AnsiCodes.RESET);
                 System.exit(1);
