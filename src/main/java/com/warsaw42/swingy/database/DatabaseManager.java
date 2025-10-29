@@ -56,7 +56,6 @@ public class DatabaseManager {
                 }
             }
         } catch (SQLException e) {
-            logger.severe("Error saving map to database: " + e);
             throw new MapPersistenceException("Error saving map to database.", e);
         }
         return mapId;
@@ -103,7 +102,6 @@ public class DatabaseManager {
                 }
             }
         } catch (SQLException e) {
-            logger.severe("Error saving player to database: " + player.getName() + e);
             throw new PlayerPersistenceException("Error saving player to database.", e);
         }
         return playerId;

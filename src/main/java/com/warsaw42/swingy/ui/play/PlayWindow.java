@@ -115,6 +115,7 @@ public class PlayWindow extends AbstractMenu {
         return null;
     }
 
+    @SuppressWarnings("java:S3776")
     private void drawMap(Graphics2D g2) {
         Map currentMap = GamePanel.getCurrentMap();
 

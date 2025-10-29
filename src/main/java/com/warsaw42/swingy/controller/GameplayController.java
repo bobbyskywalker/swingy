@@ -31,6 +31,7 @@ public class GameplayController {
     }
 
     /* null shall be passed as parent from the console controller */
+    @SuppressWarnings("java:S3776")
     public static void simulateFight(Player player, Villain villain, Coordinates prevPos, Map currentMap, @Nullable GuiController parent) {
         if (GamePanel.simFight(player, villain, parent)) {
             String item = GamePanel.simItemDrop();

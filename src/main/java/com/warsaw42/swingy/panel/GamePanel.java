@@ -36,7 +36,6 @@ public class GamePanel {
     private static final Logger logger = GameLogger.getLogger();
     private static final Random randomGen = new Random();
 
-    private static boolean running = true;
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
     private static Player player;
@@ -51,29 +50,27 @@ public class GamePanel {
             guiView.dispose();
             currentView = new ConsoleView();
         } else {
-            // Dispose old console view to stop blocking Scanner thread
             if (currentView instanceof ConsoleView cv)
                 cv.dispose();
-
             SwingUtilities.invokeLater(() -> currentView = new GuiView());
         }
 
-        // Resync immediately with current state
-        resyncCurrentState();
+        try {
+            resyncCurrentState();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            logger.log(Level.SEVERE, "Fatal error: ", e);
+        }
     }
 
-    private static void resyncCurrentState() {
-        try {
-            switch (currentGameState) {
-                case MENU -> currentView.drawMenu();
-                case HERO_CREATION -> currentView.runHeroCreation();
-                case HERO_SELECTION -> currentView.runHeroLoading(heroList);
-                case GAMEPLAY -> currentView.runGame(player, currentMap);
-                case GAME_OVER -> currentView.runGameOver(player);
-                case GAME_WON -> currentView.runGameWon(player);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    private static void resyncCurrentState() throws InterruptedException {
+        switch (currentGameState) {
+            case MENU -> currentView.drawMenu();
+            case HERO_CREATION -> currentView.runHeroCreation();
+            case HERO_SELECTION -> currentView.runHeroLoading(heroList);
+            case GAMEPLAY -> currentView.runGame(player, currentMap);
+            case GAME_OVER -> currentView.runGameOver(player);
+            case GAME_WON -> currentView.runGameWon(player);
         }
     }
 
@@ -179,6 +176,7 @@ public class GamePanel {
      * The game state handler delegates the logic to the currently selected View instance.
      */
     public static void handleGameState() throws InterruptedException {
+        boolean running = true;
         while (running) {
             switch (currentGameState) {
                 case MENU -> runMenu();
@@ -187,6 +185,7 @@ public class GamePanel {
                 case GAMEPLAY -> { runGame(); heroListInit = true; }
                 case GAME_OVER -> { runGameOver(); mapInit = true; }
                 case GAME_WON -> { runGameWon(); mapInit = true; }
+                default -> running = false;
             }
         }
     }

@@ -56,6 +56,7 @@ public abstract class AbstractMenu extends JPanel {
 
     protected abstract void drawMenuComponents(Graphics2D g2);
 
+    @SuppressWarnings("java:S107")
     protected void drawMenuButton(
             Graphics2D g2,
             FontMetrics fm,
