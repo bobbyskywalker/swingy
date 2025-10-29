@@ -10,31 +10,32 @@ import java.util.logging.Logger;
 import java.util.logging.XMLFormatter;
 
 public class GameLogger {
-
-    private static final Logger logger = Logger.getLogger(GameLogger.class.getName());
-
-    private GameLogger() {
-    }
+    private GameLogger() {}
 
     public static void configLogger() throws IOException {
         Path logDir = Path.of("log");
         Files.createDirectories(logDir);
 
-        String uniqueId = UUID.randomUUID().toString();
-        String logFileName = "log/log-" + uniqueId + ".xml";
+        String logFileName = "log/log-" + UUID.randomUUID() + ".xml";
 
         FileHandler fileHandler = new FileHandler(logFileName, true);
         fileHandler.setFormatter(new XMLFormatter());
         fileHandler.setLevel(Level.ALL);
 
-        logger.addHandler(fileHandler);
-        logger.setLevel(Level.ALL);
+        Logger root = Logger.getLogger("");
+        for (var h : root.getHandlers()) root.removeHandler(h);
+        root.setLevel(Level.WARNING);
 
-        String message = "Logger configured. Writing to " + logFileName;
-        logger.log(Level.INFO, () -> message);
+        Logger gameLogger = Logger.getLogger("com.warsaw42.swingy");
+        gameLogger.addHandler(fileHandler);
+        gameLogger.setUseParentHandlers(false);
+        gameLogger.setLevel(Level.INFO);
+
+        gameLogger.info(() -> "Logger configured. Writing to " + logFileName);
     }
 
     public static Logger getLogger() {
-        return logger;
+        return Logger.getLogger(GameLogger.class.getPackageName());
     }
 }
+
