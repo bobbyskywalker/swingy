@@ -161,7 +161,7 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
             return ;
         }
 
-        GameplayController.heroMove(player, normalized);
+        GameplayManager.heroMove(player, normalized);
     }
 
     private void printFightMsg(Villain villain) {
@@ -183,18 +183,18 @@ public record GuiController(AbstractMenu menuRef) implements KeyListener {
         String cmd = fightInput.getHeroFightCommand();
         switch (cmd) {
             case "RUN":
-                if (GamePanel.simPlayerRun()) {
+                if (GameplayManager.simPlayerRun()) {
                     printTextAreaGameMsg(GameMessenger.RUN_SUCCESS);
                     player.setCoordinates(prevPos);
                 } else {
                     printTextAreaGameMsg(GameMessenger.RUN_FAIL);
-                    GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
+                    GameplayManager.simulateFight(player, villain, prevPos, currentMap, this);
                 }
                 player.setInFight(false);
                 break;
             case "FIGHT":
                 printTextAreaGameMsg(GameMessenger.FIGHT_START);
-                GameplayController.simulateFight(player, villain, prevPos, currentMap, this);
+                GameplayManager.simulateFight(player, villain, prevPos, currentMap, this);
                 player.setInFight(false);
                 break;
             default:

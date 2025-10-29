@@ -1,6 +1,5 @@
 package com.warsaw42.swingy.panel;
 
-import com.warsaw42.swingy.controller.GuiController;
 import com.warsaw42.swingy.entity.coordinates.Coordinates;
 import com.warsaw42.swingy.database.DatabaseManager;
 import com.warsaw42.swingy.database.HeroDisplayRecord;
@@ -9,17 +8,13 @@ import com.warsaw42.swingy.log.GameLogger;
 import com.warsaw42.swingy.map.Map;
 import com.warsaw42.swingy.entity.player.Player;
 import com.warsaw42.swingy.entity.player.PlayerBuilder;
-import com.warsaw42.swingy.util.GameMessenger;
 import com.warsaw42.swingy.view.ConsoleView;
 import com.warsaw42.swingy.view.GuiView;
 import com.warsaw42.swingy.view.View;
-import com.warsaw42.swingy.entity.villain.Villain;
-import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -34,7 +29,6 @@ public class GamePanel {
     }
 
     private static final Logger logger = GameLogger.getLogger();
-    private static final Random randomGen = new Random();
 
     private static GameState currentGameState = GameState.MENU;
     private static View currentView;
@@ -190,59 +184,6 @@ public class GamePanel {
         }
     }
 
-    /**
-     * @return true means a successful run, false means fight
-     */
-    public static boolean simPlayerRun() {
-        return randomGen.nextBoolean();
-    }
-
-    /**
-     * @return true means a fight won, false - lost
-     */
-    public static boolean simFight(Player player, Villain villain, @Nullable GuiController parent) {
-        int playerAttack = player.getAttackPower();
-        int playerDefense = player.getDefensePoints();
-        int playerLevel = player.getLevel();
-        int villainPower = villain.getPower();
-
-        double playerLuck = 0.9 + randomGen.nextDouble() * 0.2;
-        double villainLuck = 0.9 + randomGen.nextDouble() * 0.2;
-
-        // steady growth as they call it
-        double playerScaling = 1.1 + (playerLevel * 0.10);
-        double playerCombatPower = ((playerAttack * 1.1) + (playerDefense * 0.9))
-                * playerScaling * playerLuck;
-
-        // villain growth
-        double villainScaling = 1.6 + (playerLevel * 0.15);
-        double villainCombatPower = villainPower * villainScaling * villainLuck;
-
-        // unpredictability ;)
-        playerCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
-        villainCombatPower *= 0.9 + randomGen.nextDouble() * 0.2;
-
-        String fightBreakdown = String.format(GameMessenger.FIGHT_BREAKDOWN,
-                playerCombatPower, villainCombatPower);
-
-        if (parent == null) {
-            GameMessenger.println(fightBreakdown);
-        } else {
-            parent.printTextAreaGameMsg(fightBreakdown);
-        }
-
-        return playerCombatPower >= villainCombatPower;
-    }
-
-    public static String simItemDrop() {
-        final String[] options = {"SWORD", "ARMOR", "HELM"};
-        double dropChance = 0.15;
-        if (randomGen.nextDouble() < dropChance) {
-            return options[randomGen.nextInt(options.length)];
-        }
-        return null;
-    }
-
     public static void levelPlayerUp() {
         int newLevel = player.getLevel() + 1;
         player.setLevel(newLevel);
@@ -255,25 +196,6 @@ public class GamePanel {
         player.setHitPoints(player.getHitPoints() + 3);
 
         generateMap();
-    }
-
-
-    public static int calcRewardXP(Villain villain) {
-        int heroLevel = player.getLevel();
-        int villainPower = villain.getPower();
-
-        int xpNext = (heroLevel + 1) * 1000 + heroLevel * heroLevel * 450;
-        int xpCurrent = heroLevel * 1000 + (heroLevel - 1) * (heroLevel - 1) * 450;
-        int xpGap = xpNext - xpCurrent;
-
-        // ~(level + 1) fights to level up
-        double baseXP = xpGap / (double) (heroLevel + 1);
-
-        double difficultyFactor = Math.min(1.5, villainPower / (heroLevel * 3.5));
-
-        double xp = baseXP * difficultyFactor * (0.9 + randomGen.nextDouble() * 0.2);
-
-        return (int) Math.max(20, xp);
     }
 
     public static void setCurrentView(View currentView) {

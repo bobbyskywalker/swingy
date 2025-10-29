@@ -152,7 +152,7 @@ public record ConsoleController(View viewRef, Scanner IN) {
             return;
         }
 
-        GameplayController.heroMove(player, normalized);
+        GameplayManager.heroMove(player, normalized);
     }
 
     private void handleFightInput(Villain villain, Player player, final Coordinates prevPos, Map currentMap) {
@@ -176,19 +176,19 @@ public record ConsoleController(View viewRef, Scanner IN) {
             String cmd = fightInput.getHeroFightCommand();
             switch (cmd) {
                 case "RUN":
-                    if (GamePanel.simPlayerRun()) {
+                    if (GameplayManager.simPlayerRun()) {
                         GameMessenger.println(AnsiCodes.BLUE + GameMessenger.RUN_SUCCESS + AnsiCodes.RESET);
                         player.setCoordinates(prevPos);
                     } else {
                         GameMessenger.println(AnsiCodes.BLUE + GameMessenger.RUN_FAIL + AnsiCodes.RESET);
-                        GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
+                        GameplayManager.simulateFight(player, villain, prevPos, currentMap, null);
                     }
                     fightResolved = true;
                     player.setInFight(false);
                     break;
                 case "FIGHT":
                     GameMessenger.println(AnsiCodes.BLUE + GameMessenger.FIGHT_START + AnsiCodes.RESET);
-                    GameplayController.simulateFight(player, villain, prevPos, currentMap, null);
+                    GameplayManager.simulateFight(player, villain, prevPos, currentMap, null);
                     fightResolved = true;
                     player.setInFight(false);
                     break;
