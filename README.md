@@ -15,6 +15,23 @@ As a result, the game can be played seamlessly either in the console or via the 
 ## 🎲 The game
 
 ### Run
+Build the .jar file:
+```bash
+mvn clean package
+```
+**OR**
+
+Simply, use the spring-boot Maven plugin to run the game:
+
+bash:
+```bash
+mvn spring-boot:run -Dspring-boot.run.arguments=gui  
+```
+powershell:
+```powershell
+mvn spring-boot:run -D'spring-boot.run.arguments=gui'  
+```
+
 Run the game with a command-line argument specifying the starting viewport:
 * *gui* for gui
 * *console* for console
